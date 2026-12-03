@@ -134,8 +134,9 @@ class TestPluginAndHooks(unittest.TestCase):
 
     def test_no_hardcoded_user_paths(self) -> None:
         forbidden_re = re.compile(r"/(Users|home)/[A-Za-z0-9._-]+/")
+        skip_parts = {"__pycache__", ".git", ".pytest_cache"}
         for path in PLUGIN_ROOT.rglob("*"):
-            if path.is_file() and "__pycache__" not in path.parts:
+            if path.is_file() and not (skip_parts & set(path.parts)) and path.name != ".DS_Store":
                 text = path.read_text(encoding="utf-8")
                 self.assertIsNone(forbidden_re.search(text), f"Hardcoded user path in {path}")
 
