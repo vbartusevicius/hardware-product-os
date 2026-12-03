@@ -1,0 +1,79 @@
+# hardware-product-os
+
+Self-contained **Claude-format plugin** (`.claude-plugin/plugin.json`) compatible with both **Claude Code** and **Devin CLI / Devin Desktop**. It turns physical-product repositories into a governed, multi-agent manufacturing and commercialization pipeline without coupling any target repo to a sibling checkout path.
+
+## Install
+
+### Claude Code (Per-Project via GitHub Marketplace)
+In any target hardware repo's `.claude/settings.json`:
+```json
+{
+  "extraKnownMarketplaces": {
+    "hardware-product-os": {
+      "source": {
+        "source": "github",
+        "repo": "vbartusevicius/hardware-product-os"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "hardware-product-os@hardware-product-os": true
+  }
+}
+```
+Then once per clone, run inside that repo:
+```bash
+claude plugin install hardware-product-os@hardware-product-os --scope project
+```
+
+### Devin CLI / Devin Desktop
+```bash
+devin plugins install vbartusevicius/hardware-product-os
+```
+*(Or for local development before pushing: `devin plugins install --local ./hardware-product-os`.)*
+
+## Target Repo Contract
+
+Target hardware repositories remain completely standalone — they only need two pure data files:
+- `product/state.yaml` — current stage, physical proof count, gate criteria, open blockers, next action
+- `product/economics.yaml` — landed COGS & gross margin across volume tiers (`qty_5`, `qty_50`, `qty_500`)
+
+Validate any product repo against the contract:
+```bash
+python3 scripts/validate_product_repo.py /path/to/product-repo
+```
+
+## Components
+
+### Custom Subagents (`agents/`)
+| Agent | Role | Write Access |
+| --- | --- | --- |
+| `chief-product-officer` | Stage-gate orchestrator (`max-nesting: 2`), portfolio ROI, GO/FIX/KILL calls | State & memos |
+| `ee-designer` | SKiDL, OR-Tools CP-SAT placement, FastRoute, SPICE, isolation/EMC | `hardware/**` |
+| `mech-designer` | CadQuery enclosures, tolerance stackups, DFM/DFA, JLC3DP/JLCCNC/molding | `mechanical/**` |
+| `fw-dsp-engineer` | C++17/ESP-IDF, FPGA/Verilator/cocotb, WASM DSP, WebUI, MQTT/HA | Firmware/DSP |
+| `adversarial-hw-auditor` | Independent pre-fab datasheet, SPICE, DRC, 3D solid & physics auditor | **Read-only** |
+| `supply-chain-buyer` | Live stock/price, dual-sourcing, JLC extended-fee cuts, RFQs, carts | BOM/procurement |
+| `compliance-legal` | EU CE/RED/LVD/EMC/RoHS/WEEE/GPSR, OSS licenses, trademarks/patents | Compliance docs |
+| `bench-test-engineer` | Bring-up scripts, EOL/ICT test jigs, real measurement capture -> `bench/results/` | Bench/tests |
+| `finance-gtm-analyst` | Landed COGS @ 5/25/100/500, gross margin, break-even, EU pricing & GTM | Commercial docs |
+| `container-engineer` | Dockerfiles, `compose.yaml` profiles, multi-arch pinning, host-leakage elimination | Docker/CI |
+
+### Orchestrator Skills (`skills/`)
+- `/hardware-product-os:docker-env` — Audit, standardize, or execute workflows inside Docker via `scripts/drun.py`.
+- `/hardware-product-os:product-pulse` — Audit current stage, blockers, and economics; refresh `product/state.yaml`.
+- `/hardware-product-os:gate-review` — Run 4 parallel adversarial reviewers -> dated `GO / CONDITIONAL-FIX / NO-GO` memo.
+- `/hardware-product-os:design-change` — Cross-domain ECO orchestrator (EE -> Mech -> FW -> Verification -> Margin delta).
+- `/hardware-product-os:bom-cost-down` — Autonomous DFM & COGS optimization loop targeting Extended fees, single sources, and hand-fit labor.
+- `/hardware-product-os:procure-pilot` — Generate verified JLCPCB/JLC3DP/JLCCNC/Mouser/DigiKey/TME order packs + Playwright DFM check (stops before payment).
+- `/hardware-product-os:bench-bringup` — Scripted EVT/DVT bring-up & EOL test plan, logging measured evidence into `bench/results/`.
+- `/hardware-product-os:compliance-dossier` — EU Technical File gap analysis, RoHS/WEEE/GPSR/RED/LVD/EMC roadmap, test-house RFQ.
+- `/hardware-product-os:launch-gtm` — Pricing tiers, channel plan (Tindie/CrowdSupply/direct/B2B), launch assets, RMA/support policy.
+
+### Plugin Lifecycle Hooks (`hooks/hooks.json` + `hooks.json`)
+Bundled directly inside the plugin via `${CLAUDE_PLUGIN_ROOT}/hooks/*.py` (no per-repo hook config required):
+- `session_brief.py` (`SessionStart`): Injects a concise stage, blocker, and margin brief when `product/state.yaml` is present (silent no-op in non-hardware repos).
+- `guard_generated_edits.py` (`PreToolUse` on edits): Blocks accidental hand-edits to generated artifacts (`WebAssets.h*`, `BuildVersion.h`, `compile_commands.json`, `hardware/releases/**`, `.kicad_pcb`) and flags `.kicad_dru` changes.
+- `enforce_docker_first.py` (`PreToolUse` on shell): Mechanically blocks bare host invocations of `pio`, `pytest`, `ruff`, `clang-tidy`, `kicad-cli`, `ngspice`, `verilator`, `yosys`, `npm`, `pip`, `brew`, etc. when a repo has Docker config — suggesting the repo's exact compose service (`HOST_OK=1` escape hatch for physical USB flashing).
+- `compact_tool_log.py` (`PostToolUse`): Offloads oversized tool output (> 8 KB) to a temp log directory to prevent UI freezes and context bloat without dirtying `git status`.
+- `stop_gate_check.py` (`Stop`): Checks uncommitted generated junk or modified `.kicad_dru` files before finishing.
