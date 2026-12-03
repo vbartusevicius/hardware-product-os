@@ -14,8 +14,57 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
+
+
+def check_svg_text_overlaps(svg_path: Path) -> list[dict[str, object]]:
+    """Detect overlapping <text> labels in generated engineering SVG drawings."""
+    root = ET.fromstring(svg_path.read_text(encoding="utf-8"))
+    boxes: list[tuple[str, float, float, float, float]] = []
+    for elem in root.iter():
+        if not elem.tag.endswith("text"):
+            continue
+        txt = "".join(elem.itertext()).strip()
+        if not txt:
+            continue
+        try:
+            x = float(elem.attrib.get("x", "0"))
+            y = float(elem.attrib.get("y", "0"))
+        except ValueError:
+            continue
+        fs = 10.5
+        cls = elem.attrib.get("class", "")
+        if "t" == cls:
+            fs = 16.0
+        elif "font-size" in elem.attrib:
+            m = re.match(r"[\d.]+", elem.attrib["font-size"])
+            if m:
+                fs = float(m.group(0))
+        width = max(len(txt) * fs * 0.54, fs)
+        height = fs * 1.05
+        anchor = elem.attrib.get("text-anchor", "start")
+        if anchor == "middle":
+            x0, x1 = x - width / 2.0, x + width / 2.0
+        elif anchor == "end":
+            x0, x1 = x - width, x
+        else:
+            x0, x1 = x, x + width
+        y0, y1 = y - height * 0.85, y + height * 0.15
+        boxes.append((txt, x0, y0, x1, y1))
+
+    overlaps: list[dict[str, object]] = []
+    for i in range(len(boxes)):
+        t1, ax0, ay0, ax1, ay1 = boxes[i]
+        for j in range(i + 1, len(boxes)):
+            t2, bx0, by0, bx1, by1 = boxes[j]
+            ox = min(ax1, bx1) - max(ax0, bx0)
+            oy = min(ay1, by1) - max(ay0, by0)
+            if ox > 2.0 and oy > 2.0:
+                overlaps.append({"a": t1, "b": t2, "overlap_px": [round(ox, 1), round(oy, 1)]})
+    return overlaps
 
 
 def _bbox_dict(shape) -> dict[str, float]:
@@ -215,8 +264,9 @@ def _render_md(report: dict[str, object]) -> str:
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Audit STEP parts for single-solid, interference, and attachment load paths.")
-    parser.add_argument("target", help="STEP file or directory of STEP files")
+    parser = argparse.ArgumentParser(description="Audit STEP parts (single-solid, interference, load paths) or SVG text overlaps.")
+    parser.add_argument("target", help="STEP/SVG file or directory of STEP/SVG files")
+    parser.add_argument("--check-svg", action="store_true", help="Audit SVG drawing(s) for overlapping <text> labels (pure stdlib)")
     parser.add_argument("--ignore-prefix", action="append", default=["exploded", "assembly"], help="Filename prefixes to skip")
     parser.add_argument("--contact-tol", type=float, default=0.25, help="Max gap (mm) considered physical contact")
     parser.add_argument("--overlap-tol", type=float, default=0.05, help="Max allowed solid overlap (mm^3)")
@@ -224,6 +274,27 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
 
     target = Path(args.target).resolve()
+    if args.check_svg:
+        svgs = [target] if target.is_file() else sorted(target.glob("*.svg")) if target.is_dir() else []
+        if not svgs:
+            print(f"No SVG files found in {target}", file=sys.stderr)
+            return 2
+        svg_report = {}
+        any_fail = False
+        for svg in svgs:
+            ov = check_svg_text_overlaps(svg)
+            svg_report[svg.name] = {"overlaps": ov, "status": "FAIL" if ov else "PASS"}
+            if ov:
+                any_fail = True
+        if args.as_json:
+            print(json.dumps(svg_report, indent=2))
+        else:
+            for name, info in svg_report.items():
+                print(f"{info['status']}: {name} ({len(info['overlaps'])} text overlaps)")
+                for o in info["overlaps"]:
+                    print(f"  OVERLAP {o['overlap_px']}: {o['a']!r} <-> {o['b']!r}")
+        return 1 if any_fail else 0
+
     if target.is_file():
         files = [target]
     elif target.is_dir():

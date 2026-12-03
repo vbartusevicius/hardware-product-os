@@ -429,6 +429,29 @@ class TestPluginAndHooks(unittest.TestCase):
         )
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertIn("--contact-tol", res.stdout)
+        self.assertIn("--check-svg", res.stdout)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            clean_svg = Path(tmp) / "clean.svg"
+            clean_svg.write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg">'
+                '<text x="10" y="20">Label A</text>'
+                '<text x="10" y="60">Label B</text></svg>',
+                encoding="utf-8",
+            )
+            r_ok = subprocess.run([sys.executable, str(cad_audit), "--check-svg", str(clean_svg)], capture_output=True, text=True, check=False)
+            self.assertEqual(r_ok.returncode, 0, r_ok.stdout)
+
+            bad_svg = Path(tmp) / "bad.svg"
+            bad_svg.write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg">'
+                '<text x="10" y="20">Overlapping Label One</text>'
+                '<text x="15" y="22">Overlapping Label Two</text></svg>',
+                encoding="utf-8",
+            )
+            r_bad = subprocess.run([sys.executable, str(cad_audit), "--check-svg", str(bad_svg)], capture_output=True, text=True, check=False)
+            self.assertEqual(r_bad.returncode, 1, r_bad.stdout)
+            self.assertIn("OVERLAP", r_bad.stdout)
 
 
 if __name__ == "__main__":

@@ -11,11 +11,15 @@ Run a rigorous **3D Mechanical Placement & Load-Path Audit** on `$ARGUMENTS`.
 
 ## Steps
 
-1. **Run Quantitative 3D Audit inside Docker `cad`:**
-   ```bash
-   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/drun.py" cad -- python3 "${CLAUDE_PLUGIN_ROOT}/scripts/cad_audit.py" <step_dir>
-   ```
-   *(If `drun.py` cannot mount `${CLAUDE_PLUGIN_ROOT}`, copy/pipe `cad_audit.py` or run via `docker compose run --rm -T -v "${CLAUDE_PLUGIN_ROOT}/scripts:/audit:ro" cad ...`.)*
+1. **Run Quantitative 3D & Drawing Audits:**
+   - Inside Docker `cad` (STEP single-solid, interference, attachment load-path graph):
+     ```bash
+     docker compose run --rm -T -v "${CLAUDE_PLUGIN_ROOT}/scripts:/audit:ro" cad /audit/cad_audit.py <step_dir>
+     ```
+   - On engineering drawings (zero overlapping `<text>` labels):
+     ```bash
+     python3 "${CLAUDE_PLUGIN_ROOT}/scripts/cad_audit.py" --check-svg <drawings_dir>
+     ```
 2. **Inspect CAD Source & Assembly Reasoning** (using `hardware-product-os:adversarial-hw-auditor` or `hardware-product-os:mech-designer`):
    - **Single-solid integrity:** Every manufactured part MUST have `solid_count == 1`. Any `solid_count > 1` (floating posts, unattached tabs, loose ribs) is an immediate **`FAIL`**.
    - **Physical load-path graph:** Trace EVERY internal PCB, sensor, transducer, battery, and connector back to the main chassis via a real physical attachment (wall-tied boss, metal standoff, 360° ledge, snap, or mated B2B header). Flag every floating or friction-only part as **`FAIL`**.
