@@ -105,20 +105,21 @@ class TestPluginAndHooks(unittest.TestCase):
 
     def test_agents_frontmatter_and_auditor_readonly(self) -> None:
         agents = sorted((PLUGIN_ROOT / "agents").glob("*.md"))
-        self.assertEqual(len(agents), 10)
+        self.assertEqual(len(agents), 11)
+        readonly_agents = {"adversarial-hw-auditor", "first-principles-architect"}
         for agent_file in agents:
             fm = _parse_frontmatter(agent_file)
             self.assertEqual(fm.get("name"), agent_file.stem)
             self.assertTrue(fm.get("description"), f"Empty description in {agent_file}")
             tools = fm.get("allowed-tools")
             self.assertIsInstance(tools, list)
-            if agent_file.stem == "adversarial-hw-auditor":
+            if agent_file.stem in readonly_agents:
                 for forbidden in ("edit", "write", "apply_patch"):
                     self.assertNotIn(forbidden, tools)
 
     def test_skills_frontmatter(self) -> None:
         skills = sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 9)
+        self.assertEqual(len(skills), 10)
         for skill_file in skills:
             fm = _parse_frontmatter(skill_file)
             self.assertEqual(fm.get("name"), skill_file.parent.name)
@@ -375,6 +376,44 @@ class TestPluginAndHooks(unittest.TestCase):
                 res.stdout.strip(),
                 "docker compose -f docker-compose.yml run --rm -T pcb -m pytest",
             )
+
+    def test_design_xray_analyzer(self) -> None:
+        xray = PLUGIN_ROOT / "scripts" / "design_xray.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / "product").mkdir()
+            (repo / "product" / "state.yaml").write_text(SAMPLE_STATE, encoding="utf-8")
+            (repo / "product" / "economics.yaml").write_text(SAMPLE_ECON, encoding="utf-8")
+            rel = repo / "hardware" / "releases" / "v1"
+            (rel / "main").mkdir(parents=True)
+            (rel / "ui").mkdir(parents=True)
+            (rel / "main" / "main.kicad_pcb").write_text("(kicad_pcb)\n", encoding="utf-8")
+            (rel / "ui" / "ui.kicad_pcb").write_text("(kicad_pcb)\n", encoding="utf-8")
+            (rel / "main" / "main_cpl_jlc.csv").write_text(
+                "Designator,Mid X,Mid Y,Layer,Rotation\nU1,1,1,Top,0\nR1,2,2,Bottom,0\n",
+                encoding="utf-8",
+            )
+            chk_rows = ["Ref,LCSC,MPN,FP,Side,Rot,X,Stock,Library,Status"]
+            for i in range(16):
+                chk_rows.append(f"R{i},C{1000+i},MPN,0805,Top,0,0,500,expand,OK")
+            (rel / "main" / "main_assembly_check.csv").write_text("\n".join(chk_rows) + "\n", encoding="utf-8")
+
+            res = subprocess.run(
+                [sys.executable, str(xray), "--json", str(repo)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["pcb"]["board_count"], 2)
+            self.assertTrue(data["pcb"]["double_sided_smt"])
+            self.assertEqual(data["pcb"]["jlc_extended_parts"], 16)
+            joined_flags = "\n".join(data["structural_red_flags"])
+            self.assertIn("DOUBLE_SIDED_PCBA", joined_flags)
+            self.assertIn("EXTENDED_FEEDER_TAX", joined_flags)
+            self.assertIn("MULTI_BOARD_SPRAWL", joined_flags)
+            self.assertIn("MARGIN_PRESSURE", joined_flags)
 
 
 if __name__ == "__main__":
