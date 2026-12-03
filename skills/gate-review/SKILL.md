@@ -18,9 +18,10 @@ Read `product/state.yaml`, `product/economics.yaml`, `AGENTS.md`, and locate the
 Spawn **four independent subagents in parallel** (keep prompts self-contained with exact file paths, variant, and Docker commands):
 
 1. **`hardware-product-os:adversarial-hw-auditor`** (READ-ONLY):
-   - Run the repo's automated EDA/CAD/firmware verification suites + any repo-local mesh/fit audit scripts.
+   - Run the repo's automated EDA/CAD/firmware verification suites + `scripts/cad_audit.py` (single-solid & attachment-graph check) + any repo-local mesh/fit audit scripts.
    - Audit `.kicad_dru` exclusions, xfails, datasheet abs-max/pinouts/heights (fetching PDFs/specs), isolation/safety, assembly paths, and sensor/acoustic physics.
    - Return PASS/RISK/FAIL table + GO/NO-GO.
+   - *(For outdoor, weatherproof, or submerged products, ALSO spawn **`hardware-product-os:sealing-waterproofing-engineer`** in parallel to audit every O-ring, wall permeability, potting slot, CTE shear, and cable penetration!)*
 2. **`hardware-product-os:supply-chain-buyer`**:
    - Check live stock, Extended vs. Basic part counts, single-source risks, lifecycle/NRND, and landed cost at qty 5 / 25 / 100 / 500 across JLCPCB/LCSC + external distributors.
 3. **`hardware-product-os:compliance-legal`**:

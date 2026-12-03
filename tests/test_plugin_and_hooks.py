@@ -105,8 +105,12 @@ class TestPluginAndHooks(unittest.TestCase):
 
     def test_agents_frontmatter_and_auditor_readonly(self) -> None:
         agents = sorted((PLUGIN_ROOT / "agents").glob("*.md"))
-        self.assertEqual(len(agents), 11)
-        readonly_agents = {"adversarial-hw-auditor", "first-principles-architect"}
+        self.assertEqual(len(agents), 12)
+        readonly_agents = {
+            "adversarial-hw-auditor",
+            "first-principles-architect",
+            "sealing-waterproofing-engineer",
+        }
         for agent_file in agents:
             fm = _parse_frontmatter(agent_file)
             self.assertEqual(fm.get("name"), agent_file.stem)
@@ -119,7 +123,7 @@ class TestPluginAndHooks(unittest.TestCase):
 
     def test_skills_frontmatter(self) -> None:
         skills = sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 10)
+        self.assertEqual(len(skills), 12)
         for skill_file in skills:
             fm = _parse_frontmatter(skill_file)
             self.assertEqual(fm.get("name"), skill_file.parent.name)
@@ -414,6 +418,17 @@ class TestPluginAndHooks(unittest.TestCase):
             self.assertIn("EXTENDED_FEEDER_TAX", joined_flags)
             self.assertIn("MULTI_BOARD_SPRAWL", joined_flags)
             self.assertIn("MARGIN_PRESSURE", joined_flags)
+
+    def test_cad_audit_cli_help(self) -> None:
+        cad_audit = PLUGIN_ROOT / "scripts" / "cad_audit.py"
+        res = subprocess.run(
+            [sys.executable, str(cad_audit), "--help"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("--contact-tol", res.stdout)
 
 
 if __name__ == "__main__":

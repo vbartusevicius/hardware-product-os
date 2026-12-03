@@ -19,6 +19,8 @@ You are operating inside a physical-product engineering and commercialization re
 | Auditing, standardizing, or running Docker toolchains | `/hardware-product-os:docker-env` |
 | Starting a session or prioritizing next steps | `/hardware-product-os:product-pulse` |
 | Challenging PCB, enclosure, sealing, physics, or clean-sheet redesigns | `/hardware-product-os:challenge-design` |
+| Auditing 3D CAD single-solid integrity, load paths & placement | `/hardware-product-os:audit-3d-mechanics` |
+| Forensic IP65/IP67/IP68 waterproofing & sealing scrutiny | `/hardware-product-os:audit-waterproofing` |
 | Before paying for PCBs, PCBA, CNC, or 3D prints | `/hardware-product-os:gate-review` |
 | Changing a circuit, part, connector, or enclosure | `/hardware-product-os:design-change` |
 | Reducing BOM cost, Extended fees, or hand-fit labor | `/hardware-product-os:bom-cost-down` |

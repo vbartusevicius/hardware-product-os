@@ -54,6 +54,7 @@ python3 scripts/validate_product_repo.py /path/to/product-repo
 | `fw-dsp-engineer` | C++17/ESP-IDF, FPGA/Verilator/cocotb, WASM DSP, WebUI, MQTT/HA | Firmware/DSP |
 | `adversarial-hw-auditor` | Independent pre-fab datasheet, SPICE, DRC, 3D solid & physics auditor | **Read-only** |
 | `first-principles-architect` | Radical cross-domain challenger (PCB, enclosure, sealing/IP, physics, clean-sheet redesigns) | **Read-only** |
+| `sealing-waterproofing-engineer` | Forensic IP65/IP67/IP68 waterproofing, O-ring, potting & CTE-shear auditor | **Read-only** |
 | `supply-chain-buyer` | Live stock/price, dual-sourcing, JLC extended-fee cuts, RFQs, carts | BOM/procurement |
 | `compliance-legal` | EU CE/RED/LVD/EMC/RoHS/WEEE/GPSR, OSS licenses, trademarks/patents | Compliance docs |
 | `bench-test-engineer` | Bring-up scripts, EOL/ICT test jigs, real measurement capture -> `bench/results/` | Bench/tests |
@@ -64,6 +65,8 @@ python3 scripts/validate_product_repo.py /path/to/product-repo
 - `/hardware-product-os:docker-env` — Audit, standardize, or execute workflows inside Docker via `scripts/drun.py`.
 - `/hardware-product-os:product-pulse` — Audit current stage, blockers, and economics; refresh `product/state.yaml`.
 - `/hardware-product-os:challenge-design` — Run `scripts/design_xray.py` + `first-principles-architect` for high-value, zero-noise PCB/enclosure/sealing/physics challenges & ground-up clean-sheet redesign blueprints.
+- `/hardware-product-os:audit-3d-mechanics` — Run `scripts/cad_audit.py` inside Docker `cad` to verify single-solid integrity, interference, and physical attachment load paths.
+- `/hardware-product-os:audit-waterproofing` — Spawn `sealing-waterproofing-engineer` for forensic IP65/IP67/IP68 waterproofing, O-ring stackup, potting & cable-entry scrutiny.
 - `/hardware-product-os:gate-review` — Run 4 parallel adversarial reviewers -> dated `GO / CONDITIONAL-FIX / NO-GO` memo.
 - `/hardware-product-os:design-change` — Cross-domain ECO orchestrator (EE -> Mech -> FW -> Verification -> Margin delta).
 - `/hardware-product-os:bom-cost-down` — Autonomous DFM & COGS optimization loop targeting Extended fees, single sources, and hand-fit labor.
