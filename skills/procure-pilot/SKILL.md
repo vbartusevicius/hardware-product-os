@@ -13,7 +13,7 @@ Prepare a complete, error-proof **Manufacturing Procurement Pack** for `$ARGUMEN
 ## Steps
 
 1. **Gate Check**: Read `product/state.yaml` and the latest file in `product/reviews/`. If there is NO recent `GO` review (or sources changed since the review), STOP and recommend running `/hardware-product-os:gate-review` first.
-2. **Release Freshness**: Verify frozen release outputs match current sources (`test_release_current.py` or equivalent build/release check). Confirm `SHA256SUMS.txt` or artifact paths exist.
+2. **Release Freshness & JLCPCB CPL Audit**: Verify frozen release outputs match current sources (`test_release_current.py` or equivalent build/release check), confirm `SHA256SUMS.txt` or artifact paths exist, and run `scripts/jlc_cpl_audit.py <board.kicad_pcb> <bom_jlc.csv> <cpl_jlc.csv>` (must return `PASS` with `0` FAILs on BOM↔CPL parity, `B.Cu` `180°` flip transform, Pin-1 rotation vectors, package pad spans, and connector centroids).
 3. **Live Supply & Cost Verification** via **`hardware-product-os:supply-chain-buyer`**:
    - Re-verify live stock >= 2x build qty + spare attrition (recommend +10% passives, +1–2 spare active/hand-fit units).
    - Split procurement cleanly by supplier:

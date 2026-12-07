@@ -43,6 +43,11 @@ Validate any product repo against the contract:
 python3 scripts/validate_product_repo.py /path/to/product-repo
 ```
 
+Audit any KiCad PCB + JLCPCB BOM/CPL release pack for `B.Cu` `180°` flip bugs, Pin-1 rotation mismatches, undersized custom footprints, and shifted connector centroids:
+```bash
+python3 scripts/jlc_cpl_audit.py path/to/board.kicad_pcb path/to/bom_jlc.csv path/to/cpl_jlc.csv
+```
+
 ## Components
 
 ### Custom Subagents (`agents/`)

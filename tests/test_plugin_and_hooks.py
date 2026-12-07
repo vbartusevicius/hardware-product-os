@@ -453,6 +453,104 @@ class TestPluginAndHooks(unittest.TestCase):
             self.assertEqual(r_bad.returncode, 1, r_bad.stdout)
             self.assertIn("OVERLAP", r_bad.stdout)
 
+    def test_jlc_cpl_audit_catches_rotations_centroids_and_package_bugs(self) -> None:
+        audit = PLUGIN_ROOT / "scripts" / "jlc_cpl_audit.py"
+        # Minimal synthetic KiCad 10 board with:
+        #  - U3 (SOIC-8 on B.Cu with KiCad Flip rot=180)
+        #  - J2 (USB-C with edge-origin offset local Y=-1.5 at rot=90)
+        #  - SW1 (4-pad TS-1187A vs 2-pad broken version)
+        #  - R1, R2, R3 (B.Cu passives at KiCad rot=180 to test bottom_180_flip_bug)
+        pcb_good = """\
+(kicad_pcb (version 20241229)
+  (footprint "Package_SO:SOIC-8" (layer "B.Cu") (at 80 90 180)
+    (property "Reference" "U3")
+    (pad "1" smd rect (at -1.91 -2.7) (size 0.65 1.3))
+    (pad "4" smd rect (at 1.91 -2.7) (size 0.65 1.3))
+    (pad "5" smd rect (at 1.91 2.7) (size 0.65 1.3))
+    (pad "8" smd rect (at -1.91 2.7) (size 0.65 1.3))
+  )
+  (footprint "Connector_USB:TYPE-C" (layer "F.Cu") (at 125.75 109 90)
+    (property "Reference" "J2")
+    (pad "A1" smd rect (at -3.25 -4.04) (size 0.6 1.45))
+    (pad "A4" smd rect (at -2.45 -4.04) (size 0.6 1.45))
+    (pad "A5" smd rect (at -1.25 -4.04) (size 0.3 1.45))
+    (pad "A6" smd rect (at -0.25 -4.04) (size 0.3 1.45))
+    (pad "A7" smd rect (at 0.25 -4.04) (size 0.3 1.45))
+    (pad "A8" smd rect (at 1.25 -4.04) (size 0.3 1.45))
+    (pad "A9" smd rect (at 2.45 -4.04) (size 0.6 1.45))
+    (pad "A12" smd rect (at 3.25 -4.04) (size 0.6 1.45))
+    (pad "B1" smd rect (at 3.25 -4.04) (size 0.6 1.45))
+    (pad "B4" smd rect (at 2.45 -4.04) (size 0.6 1.45))
+    (pad "B5" smd rect (at 1.75 -4.04) (size 0.3 1.45))
+    (pad "B6" smd rect (at 0.75 -4.04) (size 0.3 1.45))
+    (pad "B7" smd rect (at -0.75 -4.04) (size 0.3 1.45))
+    (pad "B8" smd rect (at -1.75 -4.04) (size 0.3 1.45))
+    (pad "B9" smd rect (at -2.45 -4.04) (size 0.6 1.45))
+    (pad "B12" smd rect (at -3.25 -4.04) (size 0.6 1.45))
+    (pad "SH" thru_hole oval (at -4.32 1.05) (size 1.0 1.6))
+    (pad "SH" thru_hole oval (at 4.32 1.05) (size 1.0 1.6))
+  )
+  (footprint "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A" (layer "F.Cu") (at 124.4 100.5 90)
+    (property "Reference" "SW1")
+    (pad "1" smd rect (at -3.0 -1.88) (size 1.0 0.75))
+    (pad "1" smd rect (at 3.0 -1.88) (size 1.0 0.75))
+    (pad "2" smd rect (at -3.0 1.88) (size 1.0 0.75))
+    (pad "2" smd rect (at 3.0 1.88) (size 1.0 0.75))
+  )
+  (footprint "R_0603" (layer "B.Cu") (at 90 90 180) (property "Reference" "R1") (pad "1" smd rect (at -0.8 0) (size 0.6 0.8)) (pad "2" smd rect (at 0.8 0) (size 0.6 0.8)))
+  (footprint "R_0603" (layer "B.Cu") (at 95 90 180) (property "Reference" "R2") (pad "1" smd rect (at -0.8 0) (size 0.6 0.8)) (pad "2" smd rect (at 0.8 0) (size 0.6 0.8)))
+  (footprint "R_0603" (layer "B.Cu") (at 100 90 180) (property "Reference" "R3") (pad "1" smd rect (at -0.8 0) (size 0.6 0.8)) (pad "2" smd rect (at 0.8 0) (size 0.6 0.8)))
+)
+"""
+        bom_csv = (
+            "Comment,Designator,Footprint,LCSC Part #\n"
+            "TJA1462AT,U3,SOIC-8,C3234095\n"
+            "TYPE-C-31-M-12,J2,USB_C,C165948\n"
+            "TS-1187A,SW1,SW_TS1187A,C318884\n"
+            "10k,\"R1,R2,R3\",R_0603,C25804\n"
+        )
+        cpl_good = (
+            "Designator,Mid X,Mid Y,Layer,Rotation\n"
+            "U3,80.000mm,-90.000mm,Bottom,0\n"
+            "J2,124.255mm,-109.000mm,Top,90\n"
+            "SW1,124.400mm,-100.500mm,Top,90\n"
+            "R1,90.000mm,-90.000mm,Bottom,0\n"
+            "R2,95.000mm,-90.000mm,Bottom,0\n"
+            "R3,100.000mm,-90.000mm,Bottom,0\n"
+        )
+        cpl_bad = (
+            "Designator,Mid X,Mid Y,Layer,Rotation\n"
+            "U3,80.000mm,-90.000mm,Bottom,180\n"
+            "J2,125.750mm,-109.000mm,Top,90\n"
+            "SW1,124.400mm,-100.500mm,Top,90\n"
+            "R1,90.000mm,-90.000mm,Bottom,180\n"
+            "R2,95.000mm,-90.000mm,Bottom,180\n"
+            "R3,100.000mm,-90.000mm,Bottom,180\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p / "b.kicad_pcb").write_text(pcb_good, encoding="utf-8")
+            (p / "bom.csv").write_text(bom_csv, encoding="utf-8")
+            (p / "cpl_ok.csv").write_text(cpl_good, encoding="utf-8")
+            (p / "cpl_bad.csv").write_text(cpl_bad, encoding="utf-8")
+
+            r_ok = subprocess.run(
+                [sys.executable, str(audit), "--json", str(p / "b.kicad_pcb"), str(p / "bom.csv"), str(p / "cpl_ok.csv")],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(r_ok.returncode, 0, r_ok.stdout)
+            self.assertEqual(json.loads(r_ok.stdout)["verdict"], "PASS")
+
+            r_bad = subprocess.run(
+                [sys.executable, str(audit), "--json", str(p / "b.kicad_pcb"), str(p / "bom.csv"), str(p / "cpl_bad.csv")],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(r_bad.returncode, 1, r_bad.stdout)
+            checks = {f["check"] for f in json.loads(r_bad.stdout)["findings"]}
+            self.assertIn("pin1_orientation", checks)
+            self.assertIn("centroid_offset", checks)
+            self.assertIn("bottom_180_flip_bug", checks)
+
 
 if __name__ == "__main__":
     unittest.main()
