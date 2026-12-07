@@ -251,6 +251,7 @@ JLC_NATIVE_PIN1_BY_LCSC: dict[str, tuple[tuple[str, ...], float, float, str]] = 
     "C97522":   (("1",), -0.707, +0.707, "W25Q256JVEIQ WSON-8 8x6 (vertical Pin1 BL at JLC rot=0)"),
     "C97521":   (("1",), -0.707, +0.707, "W25Q128JVSIQ Basic SOIC-8-208mil (Pin1 BL at JLC rot=0)"),
     "C471870":  (("1",), -0.707, +0.707, "TS3A24159DRCR VSON-10 (Pin1 BL at JLC rot=0)"),
+    "C11355":   (("1",), -0.707, +0.707, "onsemi FSUSB42MUX MSOP-10 USB 2.0 Switch (Pin1 BL at JLC rot=0)"),
     "C2906272": (("1",), +0.781, +0.625, "SHOU HAN 1.0-6P WT JST-SH 6P Horizontal (Pin1 BR at JLC rot=0)"),
 }
 
@@ -262,6 +263,7 @@ PACKAGE_SANITY_BY_LCSC: dict[str, tuple[int, float, float, str]] = {
     "C318884":  (4, 5.5, 7.2, "XKB TS-1187A 4-pad SMD tactile switch"),
     "C97522":   (8, 7.0, 8.2, "W25Q256JVEIQ WSON-8 8x6mm (pad span 7.5 mm, not 6x5)"),
     "C97521":   (8, 6.8, 7.6, "W25Q128JVSIQ Basic SOIC-8-208mil (pad span ~7.18 mm)"),
+    "C11355":   (10, 3.8, 4.6, "onsemi FSUSB42MUX MSOP-10 USB 2.0 Switch (10 pads)"),
     "C2906272": (8, 7.2, 8.0, "SHOU HAN 1.0-6P WT JST-SH 6P Horizontal (6 signal + 2 MP)"),
     "C165948":  (16, 7.5, 9.8, "HRO TYPE-C-31-M-12 16-pin + 4-shield USB-C"),
     "C2982926": (8, 7.0, 8.5, "Omron G6K-2F-Y 8-pad DPDT relay"),
