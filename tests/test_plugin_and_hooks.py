@@ -551,6 +551,15 @@ class TestPluginAndHooks(unittest.TestCase):
             self.assertIn("centroid_offset", checks)
             self.assertIn("bottom_180_flip_bug", checks)
 
+            bom_dup = bom_csv.replace('10k,"R1,R2,R3",R_0603,C25804', '10k,"R1,R2",R_0603,C25804\n10k_1%,R3,R_0603,C25804')
+            (p / "bom_dup.csv").write_text(bom_dup, encoding="utf-8")
+            r_dup = subprocess.run(
+                [sys.executable, str(audit), "--json", str(p / "b.kicad_pcb"), str(p / "bom_dup.csv"), str(p / "cpl_ok.csv")],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(r_dup.returncode, 1, r_dup.stdout)
+            self.assertIn("duplicate_lcsc_bom_row", {f["check"] for f in json.loads(r_dup.stdout)["findings"]})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -267,19 +267,22 @@ def _parse_mm(val: str) -> float:
     return float(re.sub(r"mm$", "", val.strip(), flags=re.IGNORECASE))
 
 
-def _load_bom(bom_path: Path) -> dict[str, tuple[str, str, str]]:
-    """Return ref -> (comment, footprint, lcsc)."""
+def _load_bom(bom_path: Path) -> tuple[dict[str, tuple[str, str, str]], dict[str, int]]:
+    """Return (ref -> (comment, footprint, lcsc), lcsc -> bom_row_count)."""
     out: dict[str, tuple[str, str, str]] = {}
+    lcsc_rows: dict[str, int] = {}
     with bom_path.open("r", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             lcsc = (row.get("LCSC Part #") or row.get("LCSC") or "").strip()
             comment = (row.get("Comment") or row.get("Value") or "").strip()
             fp = (row.get("Footprint") or "").strip()
+            if lcsc:
+                lcsc_rows[lcsc] = lcsc_rows.get(lcsc, 0) + 1
             for ref in (row.get("Designator") or "").split(","):
                 r = ref.strip()
                 if r:
                     out[r] = (comment, fp, lcsc)
-    return out
+    return out, lcsc_rows
 
 
 def _load_cpl(cpl_path: Path) -> dict[str, tuple[float, float, str, float]]:
@@ -313,10 +316,20 @@ def audit_jlc_release(
     centroid_tol_mm: float = 1.0,
 ) -> dict[str, Any]:
     fps = parse_kicad_pcb_footprints(pcb_path)
-    bom = _load_bom(bom_path)
+    bom, lcsc_rows = _load_bom(bom_path)
     cpl = _load_cpl(cpl_path)
 
     findings: list[dict[str, str]] = []
+
+    # 0. Duplicate LCSC part number split across multiple BOM rows (triggers JLCPCB matching warnings)
+    for lcsc, cnt in sorted(lcsc_rows.items()):
+        if cnt > 1:
+            findings.append({
+                "severity": "FAIL",
+                "ref": lcsc,
+                "check": "duplicate_lcsc_bom_row",
+                "detail": f"LCSC {lcsc} appears on {cnt} separate BOM lines — group BOM strictly by LCSC Part #",
+            })
 
     # 1. BOM <-> CPL parity
     bom_only = sorted(set(bom) - set(cpl))
