@@ -230,6 +230,7 @@ JLC_NATIVE_PIN1_BY_LCSC: dict[str, tuple[tuple[str, ...], float, float, str]] = 
     "C41355205": (("1",), -0.707, +0.707, "SP60P11P8 SOP-8L"),
     # SOT-23 (JLC 0 deg: 2 pins right, 1 pin left, Pin 1 = bottom-right)
     "C78284":   (("1",), +0.707, +0.707, "BSS138 SOT-23"),
+    "C8545":    (("1",), +0.707, +0.707, "2N7002 Basic SOT-23"),
     "C15127":   (("1",), +0.707, +0.707, "AO3401A SOT-23"),
     "C37704":   (("1",), +0.707, +0.707, "BAT54C SOT-23"),
     "C181201":  (("1",), +0.707, +0.707, "BAT54S SOT-23"),
@@ -239,6 +240,7 @@ JLC_NATIVE_PIN1_BY_LCSC: dict[str, tuple[tuple[str, ...], float, float, str]] = 
     "C7519":    (("1",), -0.707, +0.707, "USBLC6-2SC6 SOT-23-6"),
     # Diodes SMA / SOD-123 (JLC 0 deg: Pin 1 Cathode = left, Pin 2 Anode = right)
     "C2099":    (("1",), -1.0, 0.0, "1N4148W SOD-123"),
+    "C81598":   (("1",), -1.0, 0.0, "1N4148W Basic SOD-123"),
     "C43491":   (("1",), -1.0, 0.0, "BZT52C12 SOD-123"),
     "C65009":   (("1",), -1.0, 0.0, "SS56 SMA"),
     # Special / multi-pin packages verified against JLCPCB 3D placement viewer
@@ -247,6 +249,7 @@ JLC_NATIVE_PIN1_BY_LCSC: dict[str, tuple[tuple[str, ...], float, float, str]] = 
     "C621425":  (("1",), -0.707, +0.707, "LAN8742AI VQFN-24 (Pin1 BL at JLC rot=0)"),
     "C2890036": (("1",), +0.707, +0.707, "SK6805-EC20 (+ VDD Pin1 BR at JLC rot=0)"),
     "C97522":   (("1",), -0.707, +0.707, "W25Q256JVEIQ WSON-8 8x6 (vertical Pin1 BL at JLC rot=0)"),
+    "C97521":   (("1",), -0.707, +0.707, "W25Q128JVSIQ Basic SOIC-8-208mil (Pin1 BL at JLC rot=0)"),
     "C471870":  (("1",), -0.707, +0.707, "TS3A24159DRCR VSON-10 (Pin1 BL at JLC rot=0)"),
 }
 
@@ -257,6 +260,7 @@ PACKAGE_SANITY_BY_LCSC: dict[str, tuple[int, float, float, str]] = {
     "C3720939": (2, 6.0, 8.0, "5.0SMDJ24CA SMC/DO-214AB (pad span ~6.8 mm)"),
     "C318884":  (4, 5.5, 7.2, "XKB TS-1187A 4-pad SMD tactile switch"),
     "C97522":   (8, 7.0, 8.2, "W25Q256JVEIQ WSON-8 8x6mm (pad span 7.5 mm, not 6x5)"),
+    "C97521":   (8, 6.8, 7.6, "W25Q128JVSIQ Basic SOIC-8-208mil (pad span ~7.18 mm)"),
     "C165948":  (16, 7.5, 9.8, "HRO TYPE-C-31-M-12 16-pin + 4-shield USB-C"),
     "C2982926": (8, 7.0, 8.5, "Omron G6K-2F-Y 8-pad DPDT relay"),
     "C9363":    (16, 8.4, 10.0, "Pulse HX1188NLT 16-pin DoIP magnetics"),
