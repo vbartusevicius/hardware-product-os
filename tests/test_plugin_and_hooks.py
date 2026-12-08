@@ -105,11 +105,12 @@ class TestPluginAndHooks(unittest.TestCase):
 
     def test_agents_frontmatter_and_auditor_readonly(self) -> None:
         agents = sorted((PLUGIN_ROOT / "agents").glob("*.md"))
-        self.assertEqual(len(agents), 12)
+        self.assertEqual(len(agents), 13)
         readonly_agents = {
             "adversarial-hw-auditor",
             "first-principles-architect",
             "sealing-waterproofing-engineer",
+            "ui-ux-brand-designer",
         }
         for agent_file in agents:
             fm = _parse_frontmatter(agent_file)
@@ -123,7 +124,7 @@ class TestPluginAndHooks(unittest.TestCase):
 
     def test_skills_frontmatter(self) -> None:
         skills = sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 12)
+        self.assertEqual(len(skills), 13)
         for skill_file in skills:
             fm = _parse_frontmatter(skill_file)
             self.assertEqual(fm.get("name"), skill_file.parent.name)

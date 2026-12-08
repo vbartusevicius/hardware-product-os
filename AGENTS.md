@@ -28,3 +28,4 @@ You are operating inside a physical-product engineering and commercialization re
 | Bringing up real boards or designing EOL test jigs | `/hardware-product-os:bench-bringup` |
 | Preparing EU CE/RED/LVD/EMC/RoHS/WEEE/GPSR & licensing | `/hardware-product-os:compliance-dossier` |
 | Pricing, storefront, pilot sales, and GTM | `/hardware-product-os:launch-gtm` |
+| UI/UX research, cognitive-load audit, intuitive layout, brand & color palette | `/hardware-product-os:design-ui-ux` |
