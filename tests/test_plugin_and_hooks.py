@@ -105,10 +105,11 @@ class TestPluginAndHooks(unittest.TestCase):
 
     def test_agents_frontmatter_and_auditor_readonly(self) -> None:
         agents = sorted((PLUGIN_ROOT / "agents").glob("*.md"))
-        self.assertEqual(len(agents), 13)
+        self.assertEqual(len(agents), 14)
         readonly_agents = {
             "adversarial-hw-auditor",
             "first-principles-architect",
+            "readme-architect",
             "sealing-waterproofing-engineer",
             "ui-ux-brand-designer",
         }
@@ -124,7 +125,7 @@ class TestPluginAndHooks(unittest.TestCase):
 
     def test_skills_frontmatter(self) -> None:
         skills = sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 13)
+        self.assertEqual(len(skills), 14)
         for skill_file in skills:
             fm = _parse_frontmatter(skill_file)
             self.assertEqual(fm.get("name"), skill_file.parent.name)
@@ -560,6 +561,92 @@ class TestPluginAndHooks(unittest.TestCase):
             )
             self.assertEqual(r_dup.returncode, 1, r_dup.stdout)
             self.assertIn("duplicate_lcsc_bom_row", {f["check"] for f in json.loads(r_dup.stdout)["findings"]})
+
+    def test_readme_audit_scores_good_and_catches_bad_readmes(self) -> None:
+        audit = PLUGIN_ROOT / "scripts" / "readme_audit.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            good_repo = Path(tmp) / "good"
+            (good_repo / "docs" / "assets").mkdir(parents=True)
+            (good_repo / "docs" / "assets" / "hero-dark.svg").write_text("<svg/>", encoding="utf-8")
+            (good_repo / "docs" / "assets" / "hero-light.svg").write_text("<svg/>", encoding="utf-8")
+            (good_repo / "docs" / "guide.md").write_text("# Guide\n", encoding="utf-8")
+            (good_repo / "README.md").write_text(
+                '<p align="center">\n'
+                '  <picture>\n'
+                '    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">\n'
+                '    <img alt="Acme Sensor hero banner" src="docs/assets/hero-light.svg" width="720">\n'
+                '  </picture>\n'
+                '</p>\n\n'
+                '# Acme Sensor\n\n'
+                '<p align="center">\n'
+                '  <a href="#quickstart">Quickstart</a> · <a href="#how-it-works">How It Works</a> · <a href="docs/guide.md">Docs</a>\n'
+                '</p>\n\n'
+                'Monitor industrial pumps locally in 60 seconds with zero cloud lock-in.\n\n'
+                '## Quickstart\n\n'
+                '```bash\n'
+                'docker compose up\n'
+                '```\n\n'
+                '## How It Works\n\n'
+                '```mermaid\n'
+                'graph LR; Sensor-->Gateway-->Dashboard;\n'
+                '```\n\n'
+                '<details>\n<summary>Build from source</summary>\n\nRun `make build`.\n\n</details>\n\n'
+                '## License\n\nMIT\n',
+                encoding="utf-8",
+            )
+            r_good = subprocess.run(
+                [sys.executable, str(audit), "--json", "--strict", str(good_repo)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(r_good.returncode, 0, r_good.stdout + r_good.stderr)
+            good_data = json.loads(r_good.stdout)
+            self.assertEqual(good_data["verdict"], "PASS")
+            self.assertGreaterEqual(good_data["score"], 90)
+            self.assertEqual(good_data["grade"], "A")
+
+            bad_repo = Path(tmp) / "bad"
+            (bad_repo / "product").mkdir(parents=True)
+            (bad_repo / "product" / "state.yaml").write_text(SAMPLE_STATE, encoding="utf-8")
+            (bad_repo / "assets").mkdir()
+            (bad_repo / "assets" / "unused_render.png").write_bytes(b"\x89PNG\r\n")
+            dense_para = " ".join(["telemetry"] * 110)
+            badges = "\n".join(
+                f"![b{i}](https://img.shields.io/badge/check{i}-ok-blue)" for i in range(8)
+            )
+            (bad_repo / "README.md").write_text(
+                "# Broken Product\n\n"
+                f"{badges}\n\n"
+                "This device is CE certified and production-ready today.\n\n"
+                f"{dense_para}\n\n"
+                "#### Skipped Heading\n\n"
+                "See [missing file](docs/does-not-exist.md) and [missing section](#no-such-anchor).\n\n"
+                "![](assets/missing.png)\n",
+                encoding="utf-8",
+            )
+            r_bad = subprocess.run(
+                [sys.executable, str(audit), "--json", str(bad_repo)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(r_bad.returncode, 1, r_bad.stdout)
+            bad_data = json.loads(r_bad.stdout)
+            checks = {f["check"] for f in bad_data["findings"]}
+            for expected in (
+                "BADGE_SOUP",
+                "WALL_OF_TEXT",
+                "HEADING_SKIP",
+                "BROKEN_LOCAL_LINK",
+                "BROKEN_ANCHOR",
+                "BROKEN_LOCAL_IMAGE",
+                "MISSING_ALT_TEXT",
+                "UNVERIFIED_HW_CLAIM",
+                "UNUSED_VISUAL_ASSETS",
+            ):
+                self.assertIn(expected, checks, f"Missing expected check {expected}; got {checks}")
+            self.assertIn("assets/unused_render.png", bad_data["unused_visual_assets"])
 
 
 if __name__ == "__main__":

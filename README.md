@@ -48,6 +48,11 @@ Audit any KiCad PCB + JLCPCB BOM/CPL release pack for `B.Cu` `180°` flip bugs, 
 python3 scripts/jlc_cpl_audit.py path/to/board.kicad_pcb path/to/bom_jlc.csv path/to/cpl_jlc.csv
 ```
 
+Audit any repository's `README.md` for above-the-fold clarity, cognitive load, broken local links/images/anchors, dark/light `<picture>` support, unverified hardware claims, and unused repo visual assets:
+```bash
+python3 scripts/readme_audit.py /path/to/repo
+```
+
 ## Components
 
 ### Custom Subagents (`agents/`)
@@ -66,6 +71,7 @@ python3 scripts/jlc_cpl_audit.py path/to/board.kicad_pcb path/to/bom_jlc.csv pat
 | `finance-gtm-analyst` | Landed COGS @ 5/25/100/500, gross margin, break-even, EU pricing & GTM | Commercial docs |
 | `container-engineer` | Dockerfiles, `compose.yaml` profiles, multi-arch pinning, host-leakage elimination | Docker/CI |
 | `ui-ux-brand-designer` | Hardware UI/UX, cognitive-load audit, intuitive layout, brand & enclosure CMF systems | **Read-only** |
+| `readme-architect` | Product README mini-landing-page architecture, cognitive-load audit & DX storytelling | **Read-only** |
 
 ### Orchestrator Skills (`skills/`)
 - `/hardware-product-os:docker-env` — Audit, standardize, or execute workflows inside Docker via `scripts/drun.py`.
@@ -81,6 +87,7 @@ python3 scripts/jlc_cpl_audit.py path/to/board.kicad_pcb path/to/bom_jlc.csv pat
 - `/hardware-product-os:compliance-dossier` — EU Technical File gap analysis, RoHS/WEEE/GPSR/RED/LVD/EMC roadmap, test-house RFQ.
 - `/hardware-product-os:launch-gtm` — Pricing tiers, channel plan (Tindie/CrowdSupply/direct/B2B), launch assets, RMA/support policy.
 - `/hardware-product-os:design-ui-ux` — Forensic UI/UX & cognitive-load audit, online instrument benchmarking, interactive side-by-side visual-direction studio, brand/color-palette + enclosure CMF design system rollout, visual QA & SSOT documentation.
+- `/hardware-product-os:craft-readme` — Run `scripts/readme_audit.py` + `readme-architect` to craft a zero-cognitive-load product mini-landing-page `README.md` with dark/light `<picture>` visuals, frictionless quickstart, progressive disclosure, live Dark/Light GitHub preview QA, and link/claim verification.
 
 ### Plugin Lifecycle Hooks (`hooks/hooks.json` + `hooks.json`)
 Bundled directly inside the plugin via `${CLAUDE_PLUGIN_ROOT}/hooks/*.py` (no per-repo hook config required):

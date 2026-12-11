@@ -29,3 +29,4 @@ You are operating inside a physical-product engineering and commercialization re
 | Preparing EU CE/RED/LVD/EMC/RoHS/WEEE/GPSR & licensing | `/hardware-product-os:compliance-dossier` |
 | Pricing, storefront, pilot sales, and GTM | `/hardware-product-os:launch-gtm` |
 | UI/UX research, cognitive-load audit, intuitive layout, brand & color palette | `/hardware-product-os:design-ui-ux` |
+| Crafting a zero-cognitive-load product mini-landing-page README.md | `/hardware-product-os:craft-readme` |
