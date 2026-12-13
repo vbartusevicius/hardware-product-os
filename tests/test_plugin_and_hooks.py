@@ -125,7 +125,7 @@ class TestPluginAndHooks(unittest.TestCase):
 
     def test_skills_frontmatter(self) -> None:
         skills = sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 14)
+        self.assertEqual(len(skills), 15)
         for skill_file in skills:
             fm = _parse_frontmatter(skill_file)
             self.assertEqual(fm.get("name"), skill_file.parent.name)
@@ -647,6 +647,75 @@ class TestPluginAndHooks(unittest.TestCase):
             ):
                 self.assertIn(expected, checks, f"Missing expected check {expected}; got {checks}")
             self.assertIn("assets/unused_render.png", bad_data["unused_visual_assets"])
+
+    def test_portfolio_procure_consolidates_boms_and_models_eu_landed_cost(self) -> None:
+        tool = PLUGIN_ROOT / "scripts" / "portfolio_procure.py"
+        sys.path.insert(0, str(PLUGIN_ROOT / "scripts"))
+        import portfolio_procure  # type: ignore
+
+        # Verify EU post-July-2026 landed-cost math: EU vs CN_DDP vs CN_DAP
+        eu = portfolio_procure.eu_landed_cost_eur(100.0, 10.0, category="3dp_plastic", region="EU", vat_rate=0.21)
+        cn_small = portfolio_procure.eu_landed_cost_eur(100.0, 10.0, category="3dp_plastic", region="CN_DDP", vat_rate=0.21)
+        cn_big_3dp = portfolio_procure.eu_landed_cost_eur(200.0, 20.0, category="3dp_plastic", region="CN_DAP", vat_rate=0.21)
+        self.assertEqual(eu["duty_eur"], 0.0)
+        self.assertEqual(eu["landed_total_eur"], 133.10)
+        self.assertEqual(cn_small["duty_eur"], 3.0)
+        self.assertEqual(cn_small["handling_eur"], 2.0)
+        self.assertAlmostEqual(cn_big_3dp["duty_eur"], 14.30, places=2)
+        self.assertEqual(cn_big_3dp["brokerage_eur"], 15.0)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            for idx, (rname, extra_lcsc) in enumerate((("proj-a", "C99999"), ("proj-b", "C88888"))):
+                repo = t / rname
+                rel = repo / "hardware" / "releases" / "v1"
+                (repo / "product").mkdir(parents=True)
+                (repo / "product" / "state.yaml").write_text(
+                    f"repo: {rname}\nactive_variant: v1\nstage: P2_EVT\n", encoding="utf-8"
+                )
+                (rel / "main").mkdir(parents=True)
+                (rel / "enclosure").mkdir(parents=True)
+                (rel / "enclosure" / "case.stl").write_text("solid x\nendsolid x\n", encoding="utf-8")
+                (rel / "main" / "main_gerbers.zip").write_bytes(b"PK\x05\x06" + b"\x00" * 18)
+                (rel / "main" / "main_cpl_jlc.csv").write_text("Designator,Mid X,Mid Y,Layer,Rotation\nR1,1,1,Top,0\n", encoding="utf-8")
+                # Include duplicate LCSC row + C1206 footprint-misparse bug in proj-a
+                bom_rows = [
+                    "Comment,Designator,Footprint,LCSC Part #",
+                    '10k,"R1,R2",R_0603,C25804',
+                    "10k_dup,R3,R_0603,C25804",
+                    f"IC1,U1,SOIC-8,{extra_lcsc}",
+                ]
+                if idx == 0:
+                    bom_rows.append("100nF,C1,C_1206,C1206")
+                (rel / "main" / "main_bom_jlc.csv").write_text("\n".join(bom_rows) + "\n", encoding="utf-8")
+                (rel / "order_lcsc.csv").write_text(
+                    "LCSC Part #,Quantity,MPN,Description\n"
+                    "C25804,3,0603WAF1002T5E,10k 0603\n"
+                    f"{extra_lcsc},1,MPN-{idx},IC\n",
+                    encoding="utf-8",
+                )
+                (rel / "order_elsewhere.csv").write_text(
+                    "Item,Quantity,Part,Mouser,Digi-Key,TME\n"
+                    "MCU,1,Seeed XIAO ESP32C6,713-102010636,1597-102010636-ND,\n",
+                    encoding="utf-8",
+                )
+
+            out_dir = t / "out"
+            res = subprocess.run(
+                [sys.executable, str(tool), "--qty", "5", "--out", str(out_dir), "--json", str(t / "proj-a"), str(t / "proj-b")],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["consolidation"]["raw_lcsc_lines_sum"], 4)
+            self.assertEqual(data["consolidation"]["unique_lcsc_lines"], 3)
+            self.assertEqual(data["consolidation"]["shared_lcsc_parts"], 1)
+            self.assertEqual(data["consolidation"]["external_shared_lines"], 1)
+            warns = "\n".join(data["projects"][0]["boards"][0]["warnings"])
+            self.assertIn("SUSPECT LCSC 'C1206'", warns)
+            self.assertIn("merged 1 duplicate LCSC row", warns)
+            self.assertTrue((out_dir / "lcsc_combined_qty5.csv").is_file())
+            self.assertTrue((out_dir / "external_consolidated_qty5.csv").is_file())
 
 
 if __name__ == "__main__":

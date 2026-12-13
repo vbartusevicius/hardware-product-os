@@ -1,0 +1,69 @@
+---
+name: procure-portfolio
+description: Multi-product hardware procurement optimizer — consolidates Gerbers, BOMs, CPLs, STLs, STEPs, and external parts across multiple repos; runs live China + EU Playwright vendor quotes (JLCPCB, LCSC, PCBWay, AISLER, Eurocircuits, JLC3DP, JLCCNC, Craftcloud, TME); compares PCBA vs manual soldering with post-July-2026 EU VAT/customs/brokerage math. Stops strictly before payment.
+argument-hint: "<qty, e.g. 5> <repo1> <repo2> ..."
+triggers:
+  - user
+---
+
+Run a complete, evidence-backed **Multi-Product Hardware Procurement & Landed-Cost Optimization** across multiple hardware repositories for `$ARGUMENTS` (default qty `<= 5` per product).
+
+**Hard Safety Rule:** NEVER submit payment, confirm checkout, or send external RFQs/emails automatically. Always stop strictly before payment confirmation, and never self-certify a build — require `/hardware-product-os:gate-review` before spending.
+
+## Steps
+
+### 1. Portfolio Artifact Audit & Consolidated Pack Generation
+Run the bundled zero-dependency packager across all target repos:
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/portfolio_procure.py" --qty <N> --vat 0.21 --out /tmp/procure-pack <repo1> <repo2> ...
+```
+Verify and resolve before quoting:
+- **Missing manufacturing artifacts:** Every repo must have frozen `*_gerbers.zip`, `*_bom_jlc.csv`, `*_cpl_jlc.csv`, `assembly_parts.csv`, `order_lcsc.csv`, `order_elsewhere.csv`, enclosure `*.stl`, and (for EU AISLER/Eurocircuits) `*_odb.zip`. Fix source generators (inside Docker) and regenerate — never hand-edit generated files.
+- **BOM hygiene bugs:** Inspect `portfolio_procure.py` warnings for:
+  - Duplicate `LCSC Part #` rows (JLCPCB rejects or double-charges feeders; upload `jlc_dedup_boms/*.csv`).
+  - Footprint-size strings (`C0603`, `C0805`, `C1206`, `C1812`) accidentally parsed as LCSC part numbers.
+- **CPL parity & rotation check:** Run `${CLAUDE_PLUGIN_ROOT}/scripts/jlc_cpl_audit.py` on every board targeted for PCBA.
+
+### 2. Classify Environmental, Material & Panel Constraints (Per Project)
+Before opening vendor portals, lock the non-negotiable engineering spec per product:
+- **PCB surface finish:**
+  - `HASL Lead-Free`: indoor leaded/0805 boards (`1.2 mm` / `1.6 mm`).
+  - `ENIG` (**mandatory**): outdoor/submerged corrosion resistance OR fine-pitch `LGA`/`WSON`/`BGA` pads.
+  - Conformal coating: non-silicone polyurethane (PU) for outdoor boards (never silicone near VOC/gas sensors like `SGP41`/`SCD41`).
+- **Enclosure 3D-print / CNC material:**
+  - **Indoor low-voltage:** PETG or SLS/MJF PA12.
+  - **Outdoor rooftop / gate (UV):** UV-stabilized ASA or MJF PA12 + UV clearcoat.
+  - **Mains-voltage (230 VAC):** **UL94 V-0 mandatory** (PC-FR / PETG-V0 — check EU Craftcloud if JLC3DP lacks UL94 V-0 FDM).
+  - **Submerged (IP68 / >= 5 m):** 100% infill ASA + internal epoxy seal (**NEVER nylon/PA12**, which absorbs water and swells) + CNC `SUS304` bezels.
+- **Panel & PCBA tier traps to explicitly quote both ways:**
+  - **Multi-board `panel` Gerbers:** Check `Different Design = 1` vs `Different Design = N` sub-boards (JLCPCB post-review surcharge risk on multi-design panels).
+  - **Top-Only Economic PCBA vs Both-Sides Standard PCBA:** If a panel has `main` on Top-only and only 2–5 small passives/LEDs on Bottom of `ui`, quote **Top-only Economic PCBA** + hand-solder the few bottom parts (often saves `EUR 70–100+` per panel in Standard setup/stencil/fixture/double-sided fees).
+  - **Standard-only parts:** Watch for WAGO SMD push-in terminals and `WS2812B` LEDs that force Standard PCBA — evaluate excluding them from Economic PCBA and hand-soldering from the consolidated DigiKey/Mouser cart.
+
+### 3. Live Multi-Supplier Quoting via Playwright (China + EU — Never Guess!)
+Open a visible browser window so the user can authenticate once across tabs, then upload **actual Gerbers/ODB++/BOMs/CPLs/STLs/STEPs** (never hand-typed estimates):
+
+| Vendor | Region | What to Upload & Capture |
+| --- | --- | --- |
+| **JLCPCB** | China (DDP/IOSS) | Exact bare PCB (qty 5), Economic vs Standard PCBA, `Different Design` delta, OOS/shortage list, combined cart LT shipping. |
+| **LCSC BOM Tool** | China | `lcsc_combined_qty<N>.csv` (manual-soldering SMD consolidation) — exact match rate, OOS/backorder lines, USD/EUR subtotal, LT shipping. |
+| **PCBWay** | China | Benchmark 4L HASL-LF / ENIG bare PCB + SMT setup + DHL LT shipping. |
+| **AISLER** | **EU (DE/NL)** | Upload `*_odb.zip` or `*_gerbers.zip` — 4L **ENIG included**, free EU shipping, **0% customs/brokerage** (often beats JLCPCB on 1–3× individual ENIG bare boards!). |
+| **Eurocircuits** | **EU (BE/HU)** | Benchmark EU fast-turn proto pricing (21% LT VAT shown directly). |
+| **JLC3DP & JLCCNC** | China | Exact STLs (MJF PA12, SLS PA12, FDM ASA) & STEPs (`SUS304`, `PTFE`, `Al 6061`) at Qty `N` + LT shipping. |
+| **Craftcloud** | **EU Aggregator** | Exact STLs in `LT, EUR` — compare EU FDM PETG / ASA / SLS PA12 / **UL94 V-0 PC-FR** with **0% EU plastic duty** and 2–3 day EU delivery. |
+| **TME Lithuania** | **EU (PL -> LT)** | Exact EU gross EUR stock/pricing + road courier (`EUR 5.90` net / `EUR 7.14` gross up to 15 kg, 2–3 days, zero customs). |
+| **Mouser EU / DigiKey EU / Specialty** | EU DDP | Consolidated `external_consolidated_qty<N>.csv` (free DDP shipping thresholds `>= EUR 50` Mouser / `>= EUR 50` DigiKey; specialty connectors/piezos/antennas). |
+
+### 4. EU/Lithuania Landed-Cost Comparison (Post-July-2026 Rules)
+Compute exact landed EUR using `eu_landed_cost_eur()` from `scripts/portfolio_procure.py`:
+- **Intra-EU (AISLER, Eurocircuits, TME, Craftcloud EU):** `0%` duty, `EUR 0` brokerage, `21%` LT VAT.
+- **China DDP / IOSS:** `0%` brokerage; `<= EUR 150` adds `EUR 3/category` flat duty + `EUR 2` handling + `21%` VAT; `> EUR 150` applies full TARIC (`0%` PCB/PCBA/ICs, **`6.5%` plastic 3D prints**, **`~2.7%` steel CNC**) + `21%` VAT.
+- **China DAP (DHL/FedEx unpaid):** adds `EUR 12–20` carrier customs brokerage per parcel — **always consolidate into minimum DDP parcels**.
+- Present side-by-side tables comparing:
+  1. **Option A: Full/Hybrid PCBA** (best for fine-pitch QFN/LGA/0402 & multi-board panels).
+  2. **Option B: Manual Soldering** (bare PCBs + stencils + consolidated LCSC BOM + rework labor hours).
+  3. **Optimal Split-Cart Strategy** (exact list of what to buy from JLCPCB vs AISLER vs LCSC vs Craftcloud EU vs TME vs DigiKey/Mouser/Seeed/Specialty to hit the lowest true landed EUR per working unit).
+
+### 5. Pre-Spend Gate Reminder
+Flag any project still at `G0/G1` or missing a `GO` memo in `product/reviews/`, and instruct the user to run `/hardware-product-os:gate-review` before confirming any vendor checkout.

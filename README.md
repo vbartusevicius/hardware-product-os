@@ -53,6 +53,11 @@ Audit any repository's `README.md` for above-the-fold clarity, cognitive load, b
 python3 scripts/readme_audit.py /path/to/repo
 ```
 
+Consolidate BOMs, deduplicate JLCPCB uploads, catch footprint-as-LCSC bugs, and prepare multi-vendor upload packs across multiple hardware repos:
+```bash
+python3 scripts/portfolio_procure.py --qty 5 --vat 0.21 --out /tmp/procure-pack /path/to/repo1 /path/to/repo2
+```
+
 ## Components
 
 ### Custom Subagents (`agents/`)
@@ -83,6 +88,7 @@ python3 scripts/readme_audit.py /path/to/repo
 - `/hardware-product-os:design-change` — Cross-domain ECO orchestrator (EE -> Mech -> FW -> Verification -> Margin delta).
 - `/hardware-product-os:bom-cost-down` — Autonomous DFM & COGS optimization loop targeting Extended fees, single sources, and hand-fit labor.
 - `/hardware-product-os:procure-pilot` — Generate verified JLCPCB/JLC3DP/JLCCNC/Mouser/DigiKey/TME order packs + Playwright DFM check (stops before payment).
+- `/hardware-product-os:procure-portfolio` — Multi-product procurement optimizer consolidating BOMs/Gerbers/STLs across repos, comparing China + EU suppliers (JLCPCB, LCSC, PCBWay, AISLER, Eurocircuits, JLC3DP, JLCCNC, Craftcloud, TME) with post-July-2026 EU VAT/customs math.
 - `/hardware-product-os:bench-bringup` — Scripted EVT/DVT bring-up & EOL test plan, logging measured evidence into `bench/results/`.
 - `/hardware-product-os:compliance-dossier` — EU Technical File gap analysis, RoHS/WEEE/GPSR/RED/LVD/EMC roadmap, test-house RFQ.
 - `/hardware-product-os:launch-gtm` — Pricing tiers, channel plan (Tindie/CrowdSupply/direct/B2B), launch assets, RMA/support policy.
