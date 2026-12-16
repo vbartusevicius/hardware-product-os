@@ -717,6 +717,162 @@ class TestPluginAndHooks(unittest.TestCase):
             self.assertTrue((out_dir / "lcsc_combined_qty5.csv").is_file())
             self.assertTrue((out_dir / "external_consolidated_qty5.csv").is_file())
 
+    def test_schematic_erc_audit_catches_all_8_blocker_classes(self) -> None:
+        audit = PLUGIN_ROOT / "scripts" / "schematic_erc_audit.py"
+        bad_net = """\
+(export (version D)
+  (components
+    (comp (ref U1) (value STM32H735VGT6) (footprint Package_QFP:LQFP-100) (libsource (lib MCU) (part STM32H735VGT6)))
+    (comp (ref U2) (value ESP32-C6-MINI-1-N8) (footprint RF_Module:ESP32-C6-MINI-1) (libsource (lib RF) (part ESP32-C6-MINI-1)))
+    (comp (ref U14) (value AP2112K-3.3) (footprint Package_TO_SOT_SMD:SOT-23-5) (libsource (lib Reg) (part AP2112K)))
+    (comp (ref D3) (value BAT54C) (footprint Package_TO_SOT_SMD:SOT-23) (libsource (lib Diode) (part BAT54C)))
+    (comp (ref U7) (value TJA1027T) (footprint Package_SO:SOIC-8) (libsource (lib Interface) (part TJA1027T)))
+    (comp (ref R44) (value 510) (footprint Resistor_SMD:R_0603_1608Metric) (libsource (lib Device) (part R)))
+    (comp (ref Q8) (value 2N7002) (footprint Package_TO_SOT_SMD:SOT-23) (libsource (lib Transistor) (part 2N7002)))
+    (comp (ref BZ1) (value MLT-5020) (footprint Buzzer:MLT-5020) (libsource (lib Device) (part Buzzer)))
+    (comp (ref R6) (value 100k) (footprint Resistor_SMD:R_0603_1608Metric) (libsource (lib Device) (part R)))
+    (comp (ref R7) (value 10k) (footprint Resistor_SMD:R_0603_1608Metric) (libsource (lib Device) (part R)))
+    (comp (ref Q2) (value 2N7002) (footprint Package_TO_SOT_SMD:SOT-23) (libsource (lib Transistor) (part 2N7002)))
+    (comp (ref Q11) (value 2N7002) (footprint Package_TO_SOT_SMD:SOT-23) (libsource (lib Transistor) (part 2N7002)))
+    (comp (ref C1) (value 100nF) (footprint Capacitor_SMD:C_0603_1608Metric) (libsource (lib Device) (part C)))
+  )
+  (nets
+    (net (code 1) (name GND)
+      (node (ref U1) (pin 10)) (node (ref U1) (pin 74)) (node (ref U2) (pin 1))
+      (node (ref Q8) (pin 2)) (node (ref Q2) (pin 2)) (node (ref BZ1) (pin 2))
+      (node (ref Q11) (pin 2)) (node (ref C1) (pin 2))
+    )
+    (net (code 2) (name P3V3_MAIN)
+      (node (ref U14) (pin 5)) (node (ref D3) (pin 1)) (node (ref U1) (pin 11))
+      (node (ref U2) (pin 3)) (node (ref C1) (pin 1))
+    )
+    (net (code 3) (name P3V3_MCU)
+      (node (ref D3) (pin 3)) (node (ref U1) (pin 19))
+    )
+    (net (code 4) (name P3V3_ESP)
+      (node (ref U2) (pin 3))
+    )
+    (net (code 5) (name MCU_NRST)
+      (node (ref U1) (pin 14)) (node (ref U2) (pin 20))
+    )
+    (net (code 6) (name VBAT_PROT)
+      (node (ref R44) (pin 1)) (node (ref R6) (pin 1))
+    )
+    (net (code 7) (name KLINE_PULLUP_NODE)
+      (node (ref R44) (pin 2)) (node (ref Q8) (pin 3))
+    )
+    (net (code 8) (name BUZZER_PWM)
+      (node (ref U1) (pin 47)) (node (ref BZ1) (pin 1))
+    )
+    (net (code 9) (name KLINE_RX)
+      (node (ref U7) (pin 1)) (node (ref U1) (pin 69))
+    )
+    (net (code 10) (name ADC_VBAT)
+      (node (ref R6) (pin 2)) (node (ref R7) (pin 1)) (node (ref U1) (pin 23))
+    )
+    (net (code 11) (name VBAT_DIV_LO)
+      (node (ref R7) (pin 2)) (node (ref Q2) (pin 3))
+    )
+    (net (code 12) (name DOIP_ACT_5V_EN)
+      (node (ref U1) (pin 48)) (node (ref Q11) (pin 1))
+    )
+    (net (code 13) (name SWCLK)
+      (node (ref U1) (pin 76))
+    )
+  )
+)
+"""
+        good_net = """\
+(export (version D)
+  (components
+    (comp (ref U1) (value STM32H723VGT6) (footprint Package_QFP:LQFP-100) (libsource (lib MCU) (part STM32H723VGT6)))
+    (comp (ref U2) (value ESP32-S3-MINI-1-N8) (footprint RF_Module:ESP32-S3-MINI-1) (libsource (lib RF) (part ESP32-S3-MINI-1)))
+    (comp (ref U14) (value SY8089AAAC) (footprint Package_TO_SOT_SMD:SOT-23-5) (libsource (lib Reg) (part SY8089)))
+    (comp (ref U7) (value TJA1027T) (footprint Package_SO:SOIC-8) (libsource (lib Interface) (part TJA1027T)))
+    (comp (ref R1) (value 4.7k) (footprint Resistor_SMD:R_0402_1005Metric) (libsource (lib Device) (part R)))
+    (comp (ref R2) (value 100k) (footprint Resistor_SMD:R_0402_1005Metric) (libsource (lib Device) (part R)))
+    (comp (ref Q11) (value 2N7002) (footprint Package_TO_SOT_SMD:SOT-23) (libsource (lib Transistor) (part 2N7002)))
+    (comp (ref Q12) (value 2N7002) (footprint Package_TO_SOT_SMD:SOT-23) (libsource (lib Transistor) (part 2N7002)))
+    (comp (ref BZ1) (value MLT-5020) (footprint Buzzer:MLT-5020) (libsource (lib Device) (part Buzzer)))
+    (comp (ref D21) (value 1N4148W) (footprint Diode_SMD:D_SOD-123) (libsource (lib Device) (part D)))
+    (comp (ref Q18) (value 2N7002) (footprint Package_TO_SOT_SMD:SOT-23) (libsource (lib Transistor) (part 2N7002)))
+    (comp (ref J3) (value TC2030) (footprint Connector:TC2030) (libsource (lib Conn) (part Conn_01x06)))
+    (comp (ref C1) (value 100nF) (footprint Capacitor_SMD:C_0402_1005Metric) (libsource (lib Device) (part C)))
+    (comp (ref C2) (value 22uF) (footprint Capacitor_SMD:C_0603_1608Metric) (libsource (lib Device) (part C)))
+  )
+  (nets
+    (net (code 1) (name GND)
+      (node (ref U1) (pin 10)) (node (ref U2) (pin 1)) (node (ref R2) (pin 2))
+      (node (ref Q11) (pin 2)) (node (ref Q12) (pin 2)) (node (ref Q18) (pin 2))
+      (node (ref C1) (pin 2)) (node (ref C2) (pin 2))
+    )
+    (net (code 2) (name P3V3_MCU)
+      (node (ref U1) (pin 19)) (node (ref R1) (pin 1)) (node (ref C1) (pin 1))
+      (node (ref BZ1) (pin 1)) (node (ref D21) (pin 1))
+    )
+    (net (code 3) (name P3V3_ESP)
+      (node (ref U2) (pin 3)) (node (ref C2) (pin 1))
+    )
+    (net (code 4) (name MCU_NRST)
+      (node (ref U1) (pin 14)) (node (ref Q12) (pin 3))
+    )
+    (net (code 5) (name ESP_RST_DRV)
+      (node (ref U2) (pin 20)) (node (ref Q12) (pin 1))
+    )
+    (net (code 6) (name KLINE_RX)
+      (node (ref U7) (pin 1)) (node (ref U1) (pin 69)) (node (ref R1) (pin 2))
+    )
+    (net (code 7) (name BZ1_DRV)
+      (node (ref BZ1) (pin 2)) (node (ref D21) (pin 2)) (node (ref Q18) (pin 3))
+    )
+    (net (code 8) (name DOIP_ACT_5V_EN)
+      (node (ref U1) (pin 48)) (node (ref Q11) (pin 1)) (node (ref R2) (pin 1))
+    )
+    (net (code 9) (name SWDIO)
+      (node (ref U1) (pin 72)) (node (ref J3) (pin 2))
+    )
+    (net (code 10) (name SWCLK)
+      (node (ref U1) (pin 76)) (node (ref J3) (pin 4))
+    )
+  )
+)
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p / "bad.net").write_text(bad_net, encoding="utf-8")
+            (p / "good.net").write_text(good_net, encoding="utf-8")
+
+            r_bad = subprocess.run(
+                [sys.executable, str(audit), "--json", str(p / "bad.net")],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(r_bad.returncode, 1, r_bad.stdout + r_bad.stderr)
+            codes = {f["code"] for f in json.loads(r_bad.stdout)["findings"]}
+            for expected in (
+                "MCU_FAMILY_PINOUT_MISMATCH",
+                "ESP32_STRAPPING_FLOATING",
+                "RESET_DOMAIN_CLAMP",
+                "LDO_THERMAL_OVERLOAD",
+                "SMALL_SIGNAL_DIODE_IN_MCU_SUPPLY",
+                "MISSING_IC_DECOUPLING",
+                "HV_LOW_SIDE_SHUNT_SHORT",
+                "RESISTOR_POWER_RATING_EXCEEDED",
+                "DIRECT_INDUCTIVE_OR_LOWZ_LOAD",
+                "INDUCTIVE_COIL_MISSING_FLYBACK",
+                "OPEN_DRAIN_MISSING_PULLUP",
+                "LOW_SIDE_HV_DIVIDER_BACKPOWER",
+                "MISSING_SWD_DEBUG_ACCESS",
+                "MOSFET_GATE_MISSING_PULL",
+            ):
+                self.assertIn(expected, codes, f"Missing expected ERC finding {expected}; got {codes}")
+
+            r_good = subprocess.run(
+                [sys.executable, str(audit), "--json", str(p / "good.net")],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(r_good.returncode, 0, r_good.stdout + r_good.stderr)
+            self.assertEqual(json.loads(r_good.stdout)["fail_count"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

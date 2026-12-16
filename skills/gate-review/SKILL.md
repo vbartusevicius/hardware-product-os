@@ -18,8 +18,8 @@ Read `product/state.yaml`, `product/economics.yaml`, `AGENTS.md`, and locate the
 Spawn **four independent subagents in parallel** (keep prompts self-contained with exact file paths, variant, and Docker commands):
 
 1. **`hardware-product-os:adversarial-hw-auditor`** (READ-ONLY):
-   - Run the repo's automated EDA/CAD/firmware verification suites + `scripts/cad_audit.py` (single-solid & attachment-graph check) + any repo-local mesh/fit audit scripts.
-   - Audit `.kicad_dru` exclusions, xfails, datasheet abs-max/pinouts/heights (fetching PDFs/specs), isolation/safety, assembly paths, and sensor/acoustic physics.
+   - Run `scripts/schematic_erc_audit.py <board.net>` + `scripts/jlc_cpl_audit.py <board.kicad_pcb> <bom_jlc.csv> <cpl_jlc.csv>` + the repo's automated EDA/CAD/firmware verification suites + `scripts/cad_audit.py` (single-solid & attachment-graph check) + any repo-local mesh/fit audit scripts.
+   - Audit `.kicad_dru` exclusions, xfails, datasheet abs-max/pinouts/heights (fetching PDFs/specs), silicon peripheral capabilities (e.g., native USB OTG vs fixed USB-Serial/JTAG, SPI IOMUX pins), isolation/safety, assembly paths, and sensor/acoustic physics.
    - Return PASS/RISK/FAIL table + GO/NO-GO.
    - *(For outdoor, weatherproof, or submerged products, ALSO spawn **`hardware-product-os:sealing-waterproofing-engineer`** in parallel to audit every O-ring, wall permeability, potting slot, CTE shear, and cable penetration!)*
 2. **`hardware-product-os:supply-chain-buyer`**:

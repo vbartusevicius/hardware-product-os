@@ -232,16 +232,20 @@ JLC_NATIVE_PIN1_BY_LCSC: dict[str, tuple[tuple[str, ...], float, float, str]] = 
     "C78284":   (("1",), +0.707, +0.707, "BSS138 SOT-23"),
     "C8545":    (("1",), +0.707, +0.707, "2N7002 Basic SOT-23"),
     "C15127":   (("1",), +0.707, +0.707, "AO3401A SOT-23"),
+    "C431496":  (("1",), +0.707, +0.707, "SI2309 -60V P-MOSFET SOT-23"),
     "C37704":   (("1",), +0.707, +0.707, "BAT54C SOT-23"),
     "C181201":  (("1",), +0.707, +0.707, "BAT54S SOT-23"),
     "C75176":   (("1",), +0.707, +0.707, "PESD2CAN SOT-23"),
     # SOT-23-5 / SOT-23-6 (JLC 0 deg: Pin 1 = bottom-left)
     "C51118":   (("1",), -0.707, +0.707, "AP2112K-3.3 SOT-23-5"),
+    "C78988":   (("1",), -0.707, +0.707, "SY8089AAAC 2A Buck SOT-23-5"),
     "C7519":    (("1",), -0.707, +0.707, "USBLC6-2SC6 SOT-23-6"),
     # Diodes SMA / SOD-123 (JLC 0 deg: Pin 1 Cathode = left, Pin 2 Anode = right)
     "C2099":    (("1",), -1.0, 0.0, "1N4148W SOD-123"),
     "C81598":   (("1",), -1.0, 0.0, "1N4148W Basic SOD-123"),
+    "C12826":   (("1",), -1.0, 0.0, "BZT52C12 Basic SOD-123"),
     "C43491":   (("1",), -1.0, 0.0, "BZT52C12 SOD-123"),
+    "C8598":    (("1",), -1.0, 0.0, "B5819W Basic SOD-123"),
     "C65009":   (("1",), -1.0, 0.0, "SS56 SMA"),
     # Special / multi-pin packages verified against JLCPCB 3D placement viewer
     "C2982926": (("A1", "1"), -0.707, +0.707, "Omron G6K-2F-Y (horizontal at JLC rot=0, A1 BL)"),
@@ -268,6 +272,9 @@ PACKAGE_SANITY_BY_LCSC: dict[str, tuple[int, float, float, str]] = {
     "C165948":  (16, 7.5, 9.8, "HRO TYPE-C-31-M-12 16-pin + 4-shield USB-C"),
     "C2982926": (8, 7.0, 8.5, "Omron G6K-2F-Y 8-pad DPDT relay"),
     "C9363":    (16, 8.4, 10.0, "Pulse HX1188NLT 16-pin DoIP magnetics"),
+    "C730142":  (100, 15.0, 16.5, "STM32H723VGT6 LQFP-100 (100 pads)"),
+    "C2913206": (65, 14.0, 15.5, "ESP32-S3-MINI-1-N8 65-pad LGA (must model all 65 pads incl. thermal array)"),
+    "C78988":   (5, 2.3, 3.3, "SY8089AAAC 2A Buck SOT-23-5 (5 pads)"),
 }
 
 
