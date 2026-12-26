@@ -222,12 +222,15 @@ def cluster_rows(holes: list[Hole]) -> list[Row]:
             if len(cluster) < 2:
                 continue
             cluster.sort(key=lambda item: item[1].x if run_axis == 0 else item[1].y)
+            axial = [item[1].x if run_axis == 0 else item[1].y for item in cluster]
+            pitches = [b - a for a, b in zip(axial, axial[1:]) if b - a > 0.01]
+            base_pitch = min(pitches, default=1.0)
             segments: list[list[tuple[int, Hole]]] = [[cluster[0]]]
             for item in cluster[1:]:
                 previous = segments[-1][-1][1]
                 hole = item[1]
                 spacing = abs((hole.x if run_axis == 0 else hole.y) - (previous.x if run_axis == 0 else previous.y))
-                max_pitch = max(2.0, 4.0 * max(previous.drill, hole.drill))
+                max_pitch = max(1.35 * base_pitch, 2.0 * max(previous.drill, hole.drill))
                 if spacing > max_pitch:
                     segments.append([item])
                 else:

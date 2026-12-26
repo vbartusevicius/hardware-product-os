@@ -97,6 +97,24 @@ class TestPanelAudit(unittest.TestCase):
         self.assertIn("16 candidate NPTH holes in 4 row(s)", joined)
         self.assertIn("4 holes < 5", joined)
 
+    def test_close_independent_rows_on_one_line_are_not_merged(self) -> None:
+        pads = []
+        for centre_y in (0.0, 5.5):
+            for index in range(5):
+                pads.append(
+                    f'(pad "" np_thru_hole circle (at 0 {centre_y + (index - 2) * 0.95:.3f}) '
+                    f'(size 0.6 0.6) (drill 0.6) (layers "*.Cu" "*.Mask"))'
+                )
+        text = panel_with_holes()
+        start = text.index('(footprint "MouseBites:row"')
+        end = text.index('(footprint "MountingHole:hole"', start)
+        text = text[:start] + text[start:end].split('(pad "" np_thru_hole circle', 1)[0] + ''.join(pads) + ')' + text[end:]
+        status, lines, failed = self.run_audit(text)
+        joined = "\n".join(lines)
+        self.assertEqual(status, "PASS")
+        self.assertFalse(failed)
+        self.assertIn("10 candidate NPTH holes in 2 row(s)", joined)
+
     def test_no_mouse_bite_holes_is_not_applicable(self) -> None:
         text = panel_with_holes().replace('(drill 0.5)', '(drill 1.5)').replace('(size 0.5 0.5)', '(size 1.5 1.5)')
         status, lines, failed = self.run_audit(text)

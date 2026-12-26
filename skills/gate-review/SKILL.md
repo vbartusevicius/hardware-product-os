@@ -20,6 +20,7 @@ Spawn **four independent subagents in parallel** (keep prompts self-contained wi
 1. **`hardware-product-os:adversarial-hw-auditor`** (READ-ONLY):
    - Run `scripts/schematic_erc_audit.py <board.net>` + `scripts/jlc_cpl_audit.py <board.kicad_pcb> <bom_jlc.csv> <cpl_jlc.csv>` + `scripts/panel_audit.py <panel.kicad_pcb>` when a panel is being ordered + the repo's automated EDA/CAD/firmware verification suites + `scripts/cad_audit.py` (single-solid & attachment-graph check) + any repo-local mesh/fit audit scripts.
    - Audit `.kicad_dru` exclusions, xfails, datasheet abs-max/pinouts/heights (fetching PDFs/specs), silicon peripheral capabilities (e.g., native USB OTG vs fixed USB-Serial/JTAG, SPI IOMUX pins), isolation/safety, assembly paths, and sensor/acoustic physics.
+   - Check that flashable firmware exists for every MCU on the board before a GO.
    - Return PASS/RISK/FAIL table + GO/NO-GO.
    - *(For outdoor, weatherproof, or submerged products, ALSO spawn **`hardware-product-os:sealing-waterproofing-engineer`** in parallel to audit every O-ring, wall permeability, potting slot, CTE shear, and cable penetration!)*
 2. **`hardware-product-os:supply-chain-buyer`**:
