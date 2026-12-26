@@ -4,7 +4,7 @@ You are operating inside a physical-product engineering and commercialization re
 
 ## Core Laws
 
-1. **Evidence over simulation.** Green host tests, DRC=0, and SPICE are necessary, never sufficient. A stage gate passes only on measured physical data in `bench/results/` or cited manufacturer datasheets/vendor quotes. Never claim a design is "guaranteed to work."
+1. **Evidence over simulation.** Green host tests, DRC=0, and SPICE are necessary, never sufficient. Distinguish gates before a first prototype order (electrical, assembly, supply, flashable firmware, owner safety) from gates that need that prototype (bench/acoustic/waterproof/endurance data). A first measurement prototype is not blocked by measurements only it can deliver, but never claim performance is proven without measured data in `bench/results/` or cited manufacturer datasheets/vendor quotes. Never claim a design is "guaranteed to work."
 2. **Stage-gate discipline.** Read `product/state.yaml` and `product/economics.yaml` before starting non-trivial work. If the current stage is blocked on a physical action (ordering EVT boards, bench measurements, vendor quotes), surface that blocker instead of endlessly polishing digital-twin aesthetics.
 3. **Never weaken gates.** Never relax `.kicad_dru` rules, skip verification tests, or remove `strict-xfail` markers without fixing the root cause and citing datasheet/bench evidence.
 4. **Separation of powers.** Never self-certify a manufacturing order. Use the read-only `adversarial-hw-auditor` subagent (via `/hardware-product-os:gate-review`) before any spend.

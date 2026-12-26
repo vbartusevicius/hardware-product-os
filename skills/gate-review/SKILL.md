@@ -9,6 +9,8 @@ triggers:
 
 Run a rigorous, separation-of-powers **Stage-Gate Review** before spending money on PCB/PCBA, CNC/3D printing, tooling, or certification. Target: `$ARGUMENTS` (default: active variant & current stage in `product/state.yaml`).
 
+Classify every criterion as either **pre-first-order** (electrical, assembly, supply, flashable firmware, and owner/operator safety) or **post-prototype bench** (measurements only the prototype can deliver). Do not block a first measurement prototype solely because post-prototype bench data is absent; do block it for any open pre-first-order FAIL. Never convert that permission into a claim of proven performance, and do not allow housing/tooling, extra board sets/spins, production spend, or scale-up before the required measured gates pass.
+
 ## Phase 1: Context Snapshot (Fast)
 
 Read `product/state.yaml`, `product/economics.yaml`, `AGENTS.md`, and locate the repo's BOMs, releases, test suites, and any repo-local audit scripts (such as `.claude/skills/manufacturing-readiness-review/scripts/*.py` or `.claude/skills/hardware-review/SKILL.md`).
@@ -37,5 +39,5 @@ Spawn **four independent subagents in parallel** (keep prompts self-contained wi
    - Executive verdict: **`GO`** (zero FAIL items across all 4 lenses), **`CONDITIONAL-FIX`** (clear bounded fix list), or **`NO-GO / KILL`**
    - Consolidated FAIL items first, then RISK items, then PASS evidence
    - Updated COGS/margin table and minimal fix checklist to reach GO
-   - Explicit list of items only physical bench testing can prove
+   - Explicit split of pre-first-order gates vs post-prototype bench gates, including items only physical testing can prove
 3. Update `product/state.yaml` with the review file path and resulting blockers.
