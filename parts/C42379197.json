@@ -1,0 +1,29 @@
+{
+ "lcsc": "C42379197",
+ "part": "HX_PM2_54-1X4P_TP-YQ",
+ "polarised": false,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3",
+  "4": "contact 4"
+ },
+ "jlc": {
+  "package": "HDR-SMD_HX-PM2.54-1X4P-TP-YQ",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -3.81, -1.8],
+   ["2", -1.27, 1.8],
+   ["3", 1.27, -1.8],
+   ["4", 3.81, 1.8]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C42379197",
+  "sha256": "a44fc496d0dbb1cb172dee0241e64f54a377cd04ada875c15fa43dca8d1fe474",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

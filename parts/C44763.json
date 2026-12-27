@@ -1,0 +1,25 @@
+{
+ "lcsc": "C44763",
+ "part": "US1J-E3/61T",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SMA_L4.3-W2.6-LS5.2-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.2, 0.0],
+   ["2", 2.2, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C44763",
+  "sha256": "a600d335cbbf919267525f7e7a27ecadaecd9dd0a34ebddf35e3e9016ab8e3cd",
+  "pages": [
+   4
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

@@ -1,0 +1,22 @@
+{
+ "lcsc": "C167967",
+ "part": "FNR5040S100MT",
+ "polarised": false,
+ "pins": {
+  "1": "terminal",
+  "2": "terminal"
+ },
+ "jlc": {
+  "package": "IND-SMD_L5.0-W5.0_FNR50XXS",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.15, 0.0],
+   ["2", 2.15, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C167967",
+  "not_needed": "unpolarised two-terminal part; value and rating not checked",
+  "pages": []
+ }
+}

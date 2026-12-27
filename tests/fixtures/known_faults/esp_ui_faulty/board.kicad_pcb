@@ -1,0 +1,346 @@
+(kicad_pcb (version 20241229)
+(footprint "gateway_fp:LED_WS2812B-MINI-V3J"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "0b0da0c1-43e3-4c5d-83d3-a2702442df09")
+		(at 11.3 -3.8)
+		(descr "Worldsemi WS2812B-MINI-V3J addressable RGB LED, 3.5 x 3.5 x 1.57 mm, top emitting, four gull-wing legs 6.2 mm tip to tip (datasheet p.2); pad centres as JLCPCB/EasyEDA LED-SMD_4P-L3.5-W3.5-P1.80-LS6.2 (LCSC C22371519), 1.2 mm pads under the leg ends for hand soldering. 1 VDD, 2 DOUT, 3 GND, 4 DIN")
+		(property "Reference" "D3"
+			(at -3.055953 0 0)
+			(layer "F.SilkS")
+			(uuid "843b5f36-83af-40cc-b5a2-24904ecf7af7")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "WS2812B-MINI-V3J"
+			(at 0 4.4 0)
+			(layer "F.Fab")
+			(uuid "32325fbe-1d37-47bd-b850-6337f4ba6d97")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20e2aa61-b73e-4c1d-a44f-85ccc95af7da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1780533-3bcb-4b68-91f3-411589b333a7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.95 -3.65)
+			(end 1.95 3.65)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "a8514868-2c67-458f-9fbf-64373134936b")
+		)
+		(fp_rect
+			(start -1.75 -1.75)
+			(end 1.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "057dee95-5710-4476-af30-1e8848db7221")
+		)
+		(pad "1" smd rect
+			(at -0.9 -2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "+5V")
+			(uuid "1dac01ea-2eeb-4985-9687-7da5a2748d09")
+		)
+		(pad "2" smd rect
+			(at 0.9 -2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(uuid "708767b3-6d70-4ddc-8ce8-6a48c032dbd7")
+		)
+		(pad "3" smd rect
+			(at 0.9 2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "34a22a65-ff33-4c95-9d84-44f61c892a43")
+		)
+		(pad "4" smd rect
+			(at -0.9 2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN2")
+			(uuid "8ba33557-db48-4f69-8846-ee728c29e057")
+		)
+		(embedded_fonts no)
+		(model "hardware/circuits/lib/gateway_3d/LED_WS2812B-MINI-V3J.step"
+			(offset
+				(xyz 0 -0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+(footprint "gateway_fp:LED_WS2812B-MINI-V3J"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "2def3780-1fab-48a8-804d-50350072de5e")
+		(at 2.5 -3.8)
+		(descr "Worldsemi WS2812B-MINI-V3J addressable RGB LED, 3.5 x 3.5 x 1.57 mm, top emitting, four gull-wing legs 6.2 mm tip to tip (datasheet p.2); pad centres as JLCPCB/EasyEDA LED-SMD_4P-L3.5-W3.5-P1.80-LS6.2 (LCSC C22371519), 1.2 mm pads under the leg ends for hand soldering. 1 VDD, 2 DOUT, 3 GND, 4 DIN")
+		(property "Reference" "D1"
+			(at 3.055952 0 0)
+			(layer "F.SilkS")
+			(uuid "0f447121-bb9a-49a4-8999-ca1e57476e17")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "WS2812B-MINI-V3J"
+			(at 0 4.4 0)
+			(layer "F.Fab")
+			(uuid "2f77d591-e84f-400f-91b0-9a5fe8c3d1e2")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1026c21-44ec-4368-95fc-333fc508062a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d4bb2b3-a1f2-4993-8444-24222288bb23")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.95 -3.65)
+			(end 1.95 3.65)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "0543519b-f52c-49a7-b80f-f48b7b6fe6e7")
+		)
+		(fp_rect
+			(start -1.75 -1.75)
+			(end 1.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "921c1813-cae5-4cfa-b179-5412887d9fe7")
+		)
+		(pad "1" smd rect
+			(at -0.9 -2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "+5V")
+			(uuid "cc57ac8a-f017-4d73-ace1-77c76fae9d84")
+		)
+		(pad "2" smd rect
+			(at 0.9 -2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN1")
+			(uuid "cc75e54b-e299-4d3f-9664-27657381b596")
+		)
+		(pad "3" smd rect
+			(at 0.9 2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "d3212e4e-c060-4476-8be3-e3e1e93197c1")
+		)
+		(pad "4" smd rect
+			(at -0.9 2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "N$4")
+			(uuid "15e0046c-683d-48e3-8b95-d5f9707ce264")
+		)
+		(embedded_fonts no)
+		(model "hardware/circuits/lib/gateway_3d/LED_WS2812B-MINI-V3J.step"
+			(offset
+				(xyz 0 -0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+(footprint "gateway_fp:LED_WS2812B-MINI-V3J"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "87a3df55-bbe5-4888-a41f-5e59f320cc6b")
+		(at 6.9 -3.8)
+		(descr "Worldsemi WS2812B-MINI-V3J addressable RGB LED, 3.5 x 3.5 x 1.57 mm, top emitting, four gull-wing legs 6.2 mm tip to tip (datasheet p.2); pad centres as JLCPCB/EasyEDA LED-SMD_4P-L3.5-W3.5-P1.80-LS6.2 (LCSC C22371519), 1.2 mm pads under the leg ends for hand soldering. 1 VDD, 2 DOUT, 3 GND, 4 DIN")
+		(property "Reference" "D2"
+			(at 0 -4.5536 0)
+			(layer "F.SilkS")
+			(uuid "812e0d9b-bd23-4f97-ac7c-fcd26bba0636")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "WS2812B-MINI-V3J"
+			(at 0 4.4 0)
+			(layer "F.Fab")
+			(uuid "22c646ef-5424-4b77-b4ad-ea349f8be8ac")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6a5976ba-abe1-4fbf-88d8-eb0759fd2427")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b742dd8e-c375-4314-8e8d-610465d63127")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.95 -3.65)
+			(end 1.95 3.65)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ed98782a-98bb-4c7a-9b25-1850f47a22ce")
+		)
+		(fp_rect
+			(start -1.75 -1.75)
+			(end 1.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "4f6fbec0-2e10-4b80-96db-59639444d6f1")
+		)
+		(pad "1" smd rect
+			(at -0.9 -2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "+5V")
+			(uuid "71c6ad2b-59b9-4cb0-85b9-a7b38c4c4e2a")
+		)
+		(pad "2" smd rect
+			(at 0.9 -2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN2")
+			(uuid "a880013e-08e1-4081-8a94-ed1161062371")
+		)
+		(pad "3" smd rect
+			(at 0.9 2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "6802a343-9709-4cd5-9613-4dae9d52131d")
+		)
+		(pad "4" smd rect
+			(at -0.9 2.8)
+			(size 0.8 1.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN1")
+			(uuid "5ef99a9e-cb74-471a-9b62-ef7a53af668b")
+		)
+		(embedded_fonts no)
+		(model "hardware/circuits/lib/gateway_3d/LED_WS2812B-MINI-V3J.step"
+			(offset
+				(xyz 0 -0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+)

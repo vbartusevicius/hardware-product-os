@@ -1,6 +1,9 @@
 ---
 name: readme-architect
 description: STRICTLY READ-ONLY product README, developer-experience, and mini-landing-page architect. Audits cognitive load, above-the-fold clarity, visual proof, and try-it friction against top GitHub README benchmarks (awesome-readme archetypes), and delivers concrete landing-page wireframes, copy rewrites, and visual-asset plans.
+model: sonnet
+effort: medium
+disallowedTools: Edit, Write, NotebookEdit
 allowed-tools:
   - read
   - grep

@@ -17,7 +17,7 @@ Run a concise, evidence-driven **Product Pulse** check for the active repository
    - Confirm each cited evidence path actually exists and is current.
    - Downgrade any criterion claiming PASS without committed evidence.
 4. Check `product/economics.yaml` health:
-   - Flag if `qty_100` gross margin < 50%, if Extended-part count is high, or if hand-fit labor dominates COGS.
+   - Flag if `qty_50` gross margin is below 45% (target 55%), if Extended-part count is high, or if hand-fit labor dominates COGS.
 5. Update `product/state.yaml` (`last_pulse_date`, `open_blockers`, `next_action`) if anything changed.
 
 ## Output
@@ -26,4 +26,4 @@ Present a compact executive dashboard:
 - **Stage & Gate Progress** (`X / Y` criteria verified)
 - **Digital-Polish Drift Check** (`HEALTHY | DRIFTING` + why)
 - **Unit Economics Snapshot** (COGS @ 5 / 50 / 500, target retail, gross margin %)
-- **Top 3 Blockers** (with exact skill to invoke next, e.g. `/hardware-product-os:gate-review` or `/hardware-product-os:procure-pilot`)
+- **Top 3 Blockers** (with exact skill to invoke next, e.g. `/hardware-product-os:check order` or `/hardware-product-os:procure-pilot`)

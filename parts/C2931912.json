@@ -1,0 +1,33 @@
+{
+ "lcsc": "C2931912",
+ "part": "SCT2601TVBR",
+ "polarised": true,
+ "pins": {
+  "1": "BST",
+  "2": "GND",
+  "3": "FB",
+  "4": "EN",
+  "5": "VIN",
+  "6": "SW"
+ },
+ "jlc": {
+  "package": "TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -0.95, 1.2],
+   ["2", 0.0, 1.2],
+   ["3", 0.95, 1.2],
+   ["4", 0.95, -1.2],
+   ["5", 0.0, -1.2],
+   ["6", -0.95, -1.2]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C2931912",
+  "sha256": "e0cf9f672262043a4315bfc59e9832bf570e5a4227c76b9ef74ace53de92025a",
+  "pages": [
+   2,
+   20
+  ]
+ }
+}

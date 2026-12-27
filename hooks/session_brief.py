@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""SessionStart hook: inject a concise stage-gate & economics brief from product/*.yaml."""
+"""SessionStart hook: inject the operating charter, the rule files to read, and a brief from product/*.yaml.
+
+Claude Code does not load a plugin's AGENTS.md or rules/ folder, so this hook is how they reach a session.
+"""
 
 from __future__ import annotations
 
@@ -8,6 +11,33 @@ import os
 import re
 import sys
 from pathlib import Path
+
+
+PLUGIN_ROOT = Path(__file__).resolve().parent.parent
+RULES = (
+    ("hardware/", "eda"),
+    ("mechanical/ or any CAD", "cad"),
+    ("firmware, DSP, FPGA or web UI code", "firmware"),
+    ("product/ or docs/market/", "commercial"),
+)
+
+
+def _charter() -> list[str]:
+    """Core laws and rule pointers. Devin loads both itself."""
+    if os.environ.get("DEVIN_PROJECT_DIR"):
+        return []
+    text = (PLUGIN_ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    m = re.search(r"^## Core Laws\n(.*?)(?=^## )", text, re.M | re.S)
+    lines = ["", "Core laws:", m.group(1).strip()] if m else []
+    lines += ["", f"${{CLAUDE_PLUGIN_ROOT}} is {PLUGIN_ROOT}. Before changing files, read the matching rules:"]
+    lines += [f"  - {area}: {PLUGIN_ROOT}/rules/{name}-guardrails.md" for area, name in RULES]
+    lines.append("To check boards and parts, use /hardware-product-os:check (add `order` before any purchase).")
+    return lines
+
+
+def _emit(lines: list[str]) -> int:
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "\n".join(lines)}}))
+    return 0
 
 
 def _project_dir() -> Path:
@@ -98,7 +128,13 @@ def main() -> int:
     root = _project_dir()
     state_path = root / "product" / "state.yaml"
     if not state_path.is_file():
-        return 0
+        # Opened in a folder that holds several projects.
+        inner = sorted(root.glob("*/product/state.yaml"))
+        if not inner:
+            return 0
+        lines = [f"[Hardware Product OS] {len(inner)} hardware projects in this folder:"]
+        lines += [f"  - {p.parent.parent.name}: {_load_yaml(p).get('stage', 'UNKNOWN')}" for p in inner]
+        return _emit(lines + _charter())
 
     state = _load_yaml(state_path)
     econ_path = root / "product" / "economics.yaml"
@@ -131,14 +167,7 @@ def main() -> int:
             "Reminder: 0 physical units validated. Avoid digital-twin polish unless fixing a gate FAIL."
         )
 
-    out = {
-        "hookSpecificOutput": {
-            "hookEventName": "SessionStart",
-            "additionalContext": "\n".join(lines),
-        }
-    }
-    print(json.dumps(out))
-    return 0
+    return _emit(lines + _charter())
 
 
 if __name__ == "__main__":

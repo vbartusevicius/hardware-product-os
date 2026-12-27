@@ -1,0 +1,31 @@
+{
+ "lcsc": "C22452",
+ "part": "SS54",
+ "polarised": true,
+ "pins": {
+  "1": "anode",
+  "2": "cathode"
+ },
+ "jlc": {
+  "package": "SMA_L4.4-W2.8-LS5.4-R-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 2.504, 0.0],
+   ["2", -2.504, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C22452",
+  "sha256": "d90558a8db9d6ea0e8712c740ffea6d9c106544653faf724af75f1ab276dee66",
+  "pages": [
+   1
+  ]
+ },
+ "pad_to_pin": {
+  "smb": {
+   "1": "2",
+   "2": "1"
+  }
+ },
+ "notes": "This number is an SS54 (40 V), not an SS56. JLC's pin 1 is the anode, on the right at rotation 0."
+}

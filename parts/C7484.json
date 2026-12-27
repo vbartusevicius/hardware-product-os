@@ -1,0 +1,32 @@
+{
+ "lcsc": "C7484",
+ "part": "SN74AHCT1G125DBVR",
+ "polarised": true,
+ "pins": {
+  "1": "/OE",
+  "2": "A",
+  "3": "GND",
+  "4": "Y",
+  "5": "VCC"
+ },
+ "jlc": {
+  "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "preview_date": "2026-12-27",
+  "pads": [
+   ["1", 1.3, 0.95],
+   ["2", 1.3, 0.0],
+   ["3", 1.3, -0.95],
+   ["4", -1.3, -0.95],
+   ["5", -1.3, 0.95]
+  ]
+ },
+ "datasheet": {
+  "source": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "sha256": "564b239f73ff629f960832fa7e1c64f6a651eea28f64115ecefcdb7af22ca416",
+  "pages": [
+   3,
+   13,
+   17
+  ]
+ }
+}

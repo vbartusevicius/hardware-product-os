@@ -1,0 +1,25 @@
+{
+ "lcsc": "C113966",
+ "part": "SMAJ33A",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SMA_L4.3-W2.6-LS5.2-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.2, 0.0],
+   ["2", 2.2, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C113966",
+  "sha256": "2bd81a6a2db3710efef792b2457c4265e285519cb58796af13d365b7a3f34e49",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

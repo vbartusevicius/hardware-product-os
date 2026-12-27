@@ -1,0 +1,28 @@
+{
+ "lcsc": "C33216",
+ "part": "AOD444",
+ "polarised": true,
+ "pins": {
+  "1": "G",
+  "2": "D",
+  "3": "S"
+ },
+ "jlc": {
+  "package": "TO-252-2_L6.6-W6.1-P4.57-LS9.9-TL-CW",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -3.292, -2.273],
+   ["2", 3.292, 0.0],
+   ["3", -3.292, 2.273]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C33216",
+  "sha256": "54ad1f4d3fcdf980cfdf9bcaa0bb08a482b1f8c096bc1e899e8e8e0126af8f3f",
+  "pages": [
+   1,
+   6
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

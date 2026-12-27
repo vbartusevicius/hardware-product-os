@@ -1,0 +1,29 @@
+{
+ "lcsc": "C18199169",
+ "part": "SS56",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SMA_L4.3-W2.6-LS5.0-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.404, 0.009],
+   ["2", 2.404, -0.009]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C18199169",
+  "sha256": "80eb1883ea79ae69d88f70a97a931f6753e5b1a80c89b8f18f956dfa7a2de191",
+  "pages": [
+   1,
+   3
+  ]
+ },
+ "pad_tolerance_mm": {
+  "D_SMA": 0.45
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's. Our lands are placed differently from JLC's but still cover the leads."
+}

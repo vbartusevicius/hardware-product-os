@@ -1,5 +1,5 @@
 {
-  "description": "Hardware Product OS lifecycle guardrails (session stage-gate brief, generated-artifact edit protection, oversized log archival, stop hygiene check).",
+  "description": "Hardware Product OS lifecycle guardrails (session stage-gate brief, generated-artifact edit protection, Docker-first execution, stop hygiene check).",
   "hooks": {
     "SessionStart": [
       {
@@ -30,18 +30,6 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/enforce_docker_first.py\"",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "^(exec|Bash)$",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/compact_tool_log.py\"",
             "timeout": 5
           }
         ]

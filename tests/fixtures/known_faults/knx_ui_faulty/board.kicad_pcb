@@ -1,0 +1,376 @@
+(kicad_pcb (version 20241229)
+(footprint "gateway_fp:LED_WS2812B-MINI-V3J_3.5x3.5mm"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "14496612-091b-4b6c-9c3d-fecbecc9cc52")
+		(at 6.9 -3.95)
+		(descr "Worldsemi WS2812B-MINI-V3J addressable RGB LED, 3.5 x 3.5 x 1.57 mm, gull-wing legs (6.2 mm span), top emitting. Pads from the EasyEDA footprint of LCSC C22371519: 1 VDD, 2 DOUT, 3 GND, 4 DIN (use the gateway:WS2812B-MINI symbol)")
+		(property "Reference" "D2"
+			(at -0.0425 -4.7536 0)
+			(layer "F.SilkS")
+			(uuid "ce666e9b-4258-4253-b253-9aa14031f890")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "RGB KNX"
+			(at -2.6 0 90)
+			(layer "F.Fab")
+			(uuid "8f9dc6e2-e323-4ca2-a4ce-4c89405cbb29")
+			(effects
+				(font
+					(size 0.6 0.6)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "277b3125-fd86-4134-b8aa-54ec6d325cb3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "577847e3-ed06-4a5b-9cad-88eda09e7822")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -2 -2)
+			(end -2 -3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d19a7314-fd4b-4c81-be54-8f9db997d1d1")
+		)
+		(fp_rect
+			(start -1.95 -3.85)
+			(end 1.95 3.85)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "8d270ae2-df8c-4e06-8e81-5a325decad06")
+		)
+		(fp_rect
+			(start -1.75 -1.75)
+			(end 1.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9c2022f2-3b11-4f33-b74f-83b2cb05a797")
+		)
+		(pad "1" smd rect
+			(at -0.9 -2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "+5V")
+			(uuid "f9dd068b-1539-48bc-a70b-5823f743235c")
+		)
+		(pad "2" smd rect
+			(at 0.9 -2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN2")
+			(uuid "4530dcd0-67d9-4283-9ee3-f178e494bb3f")
+		)
+		(pad "3" smd rect
+			(at 0.9 2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "bf154823-f812-4227-b547-e4f151460a27")
+		)
+		(pad "4" smd rect
+			(at -0.9 2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN1")
+			(uuid "b0511f2a-40ae-4e6f-8f43-15b39b3d9351")
+		)
+		(embedded_fonts no)
+		(model "hardware/circuits/lib/gateway_3d/LED_WS2812B-MINI-V3J_3.5x3.5mm.step"
+			(offset
+				(xyz 0 -0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+(footprint "gateway_fp:LED_WS2812B-MINI-V3J_3.5x3.5mm"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "5d81ebc0-be56-4d1b-bfa6-33af59da4f93")
+		(at 2.8 -3.95)
+		(descr "Worldsemi WS2812B-MINI-V3J addressable RGB LED, 3.5 x 3.5 x 1.57 mm, gull-wing legs (6.2 mm span), top emitting. Pads from the EasyEDA footprint of LCSC C22371519: 1 VDD, 2 DOUT, 3 GND, 4 DIN (use the gateway:WS2812B-MINI symbol)")
+		(property "Reference" "D1"
+			(at 3.055952 0 0)
+			(layer "F.SilkS")
+			(uuid "de61393c-c6cd-475d-841d-9b04da5b260f")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "RGB STATUS"
+			(at -2.6 0 90)
+			(layer "F.Fab")
+			(uuid "db2f6c0d-a58a-4e6d-85a0-1067c958f9b7")
+			(effects
+				(font
+					(size 0.6 0.6)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d8027793-346f-4a58-9317-51ba13c9b5ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30c1e7f6-4586-4d5c-a847-3a2d8e9c2b4c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -2 -2)
+			(end -2 -3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "74977963-602b-4fa5-b06f-d07846dbda7c")
+		)
+		(fp_rect
+			(start -1.95 -3.85)
+			(end 1.95 3.85)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "0a55fd62-f969-46cd-8a1b-231d9c283a41")
+		)
+		(fp_rect
+			(start -1.75 -1.75)
+			(end 1.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "0c83aceb-bcbc-434d-81e2-7e4ab3844a87")
+		)
+		(pad "1" smd rect
+			(at -0.9 -2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "+5V")
+			(uuid "c8b95502-b472-4c31-a948-fe7fbcebdb76")
+		)
+		(pad "2" smd rect
+			(at 0.9 -2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN1")
+			(uuid "24f37a45-ddea-470b-a695-161b958084b2")
+		)
+		(pad "3" smd rect
+			(at 0.9 2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "3b4405e8-3345-4a4e-bcca-d76ac69c1639")
+		)
+		(pad "4" smd rect
+			(at -0.9 2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "N$4")
+			(uuid "fa21a74f-26a6-4e91-839e-4452c5b1bbc2")
+		)
+		(embedded_fonts no)
+		(model "hardware/circuits/lib/gateway_3d/LED_WS2812B-MINI-V3J_3.5x3.5mm.step"
+			(offset
+				(xyz 0 -0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+(footprint "gateway_fp:LED_WS2812B-MINI-V3J_3.5x3.5mm"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "84954ec9-6431-43d9-b686-c1d46d5b76bc")
+		(at 11 -3.95)
+		(descr "Worldsemi WS2812B-MINI-V3J addressable RGB LED, 3.5 x 3.5 x 1.57 mm, gull-wing legs (6.2 mm span), top emitting. Pads from the EasyEDA footprint of LCSC C22371519: 1 VDD, 2 DOUT, 3 GND, 4 DIN (use the gateway:WS2812B-MINI symbol)")
+		(property "Reference" "D3"
+			(at -3.140953 0 0)
+			(layer "F.SilkS")
+			(uuid "6a2d2730-7e6f-4c6e-abf3-06bfcd7aa118")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "RGB DALI"
+			(at -2.6 0 90)
+			(layer "F.Fab")
+			(uuid "a822791a-0c55-4eb6-aa7b-2bb39ba6c8c6")
+			(effects
+				(font
+					(size 0.6 0.6)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dee44ea5-3ac9-49a8-8846-a0e2b88b4e79")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "33c09a6d-bb04-4ddc-8bb8-a825b52e3cc4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -2 -2)
+			(end -2 -3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ea281ab1-246e-4ae5-b209-c602a4c7f780")
+		)
+		(fp_rect
+			(start -1.95 -3.85)
+			(end 1.95 3.85)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "3f1857a4-faed-4b23-b7eb-f3666feae4b4")
+		)
+		(fp_rect
+			(start -1.75 -1.75)
+			(end 1.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "af5e0170-d2cd-41dd-a107-9262c725f43c")
+		)
+		(pad "1" smd rect
+			(at -0.9 -2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "+5V")
+			(uuid "090a8dc1-a322-4c0e-b4a7-ebf9daf971be")
+		)
+		(pad "2" smd rect
+			(at 0.9 -2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(uuid "00176641-cb44-4417-877b-386dcdf70b0c")
+		)
+		(pad "3" smd rect
+			(at 0.9 2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "8bf9aeff-f703-4b72-a7ea-bb7f95cdeb3d")
+		)
+		(pad "4" smd rect
+			(at -0.9 2.8)
+			(size 0.9 1.6)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN2")
+			(uuid "05043a0b-015c-441c-bd56-63a890c8cc43")
+		)
+		(embedded_fonts no)
+		(model "hardware/circuits/lib/gateway_3d/LED_WS2812B-MINI-V3J_3.5x3.5mm.step"
+			(offset
+				(xyz 0 -0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+)

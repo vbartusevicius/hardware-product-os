@@ -1,0 +1,33 @@
+{
+ "lcsc": "C113632",
+ "part": "HY2213-BB3A",
+ "polarised": true,
+ "pins": {
+  "1": "NC",
+  "2": "VDD",
+  "3": "VSS",
+  "4": "NC",
+  "5": "NC",
+  "6": "OUT"
+ },
+ "jlc": {
+  "package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.35, 0.95],
+   ["2", 1.35, 0.0],
+   ["3", 1.35, -0.95],
+   ["4", -1.35, -0.95],
+   ["5", -1.35, 0.0],
+   ["6", -1.35, 0.95]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C113632",
+  "sha256": "c5ea01635c4386de2d0e245e7bca38cceac81cf660ae76c62b6da39f3463fcb1",
+  "pages": [
+   6,
+   11
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "lcsc": "C34731",
+ "part": "LMV331IDBVR",
+ "polarised": true,
+ "pins": {
+  "1": "IN+",
+  "2": "GND",
+  "3": "IN-",
+  "4": "OUT",
+  "5": "VCC+"
+ },
+ "jlc": {
+  "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.3, 0.95],
+   ["2", 1.3, 0.0],
+   ["3", 1.3, -0.95],
+   ["4", -1.3, -0.95],
+   ["5", -1.3, 0.95]
+  ]
+ },
+ "datasheet": {
+  "source": "https://www.ti.com/lit/ds/symlink/lmv331.pdf",
+  "sha256": "2809be1e136b9157602fbfb13e0fdb0bda0000654af7fd842c830d41ac217f7a",
+  "pages": [
+   3
+  ]
+ }
+}

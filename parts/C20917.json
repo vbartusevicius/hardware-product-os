@@ -1,0 +1,27 @@
+{
+ "lcsc": "C20917",
+ "part": "AO3400A",
+ "polarised": true,
+ "pins": {
+  "1": "G",
+  "2": "S",
+  "3": "D"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.0, 0.95],
+   ["2", 1.0, -0.95],
+   ["3", -1.0, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C20917",
+  "sha256": "e5bfeef6cd3aa209f2e191ba42d5616259e8e7143ff01ed6c532b8ec3b13ab73",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

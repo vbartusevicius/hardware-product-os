@@ -1,0 +1,30 @@
+{
+ "lcsc": "C7461846",
+ "part": "SHT40-AD1F-R2",
+ "polarised": true,
+ "pins": {
+  "1": "SDA",
+  "2": "SCL",
+  "3": "VDD",
+  "4": "VSS",
+  "5": "EP"
+ },
+ "jlc": {
+  "package": "DFN-4_L1.5-W1.5-P0.80-TL-EP",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -0.677, -0.4],
+   ["2", -0.677, 0.4],
+   ["3", 0.677, 0.4],
+   ["4", 0.677, -0.4],
+   ["5", 0.0, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C7461846",
+  "sha256": "ed3d2b1894721bb0cb8a45e949997ede5589811299d333ec83d85d0bb1680804",
+  "pages": [
+   16
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "lcsc": "C67274",
+ "part": "IRLML0060TRPBF",
+ "polarised": true,
+ "pins": {
+  "1": "G",
+  "2": "S",
+  "3": "D"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.235, 0.95],
+   ["2", 1.235, -0.95],
+   ["3", -1.235, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C67274",
+  "sha256": "1ae7289b2b3c500f800bd9aaa36241d5eea9069066dceb6eb37eb820f8f6ce13",
+  "pages": [
+   1,
+   8
+  ]
+ }
+}

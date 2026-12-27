@@ -1,0 +1,24 @@
+{
+ "lcsc": "C122519",
+ "part": "SMD-5032_2P_16M_20pf_30ppm",
+ "polarised": false,
+ "pins": {
+  "1": "OSC1",
+  "2": "OSC2"
+ },
+ "jlc": {
+  "package": "OSC-SMD_L5.0-W3.2",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.05, 0.0],
+   ["2", 2.05, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C122519",
+  "sha256": "3a79ebb1c7dbbe44fd10433ee1561f0438ae2fbbc14bbaa40a0be54e96631bf0",
+  "pages": [
+   1
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "lcsc": "C134067",
+ "part": "ATL431AIDBZR",
+ "polarised": true,
+ "pins": {
+  "1": "CATHODE",
+  "2": "REF",
+  "3": "ANODE"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.235, 0.95],
+   ["2", 1.235, -0.95],
+   ["3", -1.235, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "sha256": "a6f3040c07336fbdb111728d93e1bb2dd5e5774e67f3a317ca0b6dc79e7ea90a",
+  "pages": [
+   3
+  ]
+ }
+}

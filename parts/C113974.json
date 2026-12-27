@@ -1,0 +1,25 @@
+{
+ "lcsc": "C113974",
+ "part": "SMBJ5_0A-C113974",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SMB_L4.6-W3.6-LS5.3-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.361, 0.0],
+   ["2", 2.361, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C113974",
+  "sha256": "95385273b5009dc9ec2f2a432e07e215f71626b825bd53a9f5525f4186566d3b",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

@@ -1,0 +1,57 @@
+{
+ "lcsc": "C160398",
+ "part": "BM12B-SRSS-TB(LF)(SN)",
+ "polarised": true,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3",
+  "4": "contact 4",
+  "5": "contact 5",
+  "6": "contact 6",
+  "7": "contact 7",
+  "8": "contact 8",
+  "9": "contact 9",
+  "10": "contact 10",
+  "11": "contact 11",
+  "12": "contact 12",
+  "13": "mounting tab",
+  "14": "mounting tab"
+ },
+ "jlc": {
+  "package": "CONN-SMD_BM12B-SRSS-TB-LF-SN",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 5.5, -1.263],
+   ["2", 4.5, -1.263],
+   ["3", 3.5, -1.263],
+   ["4", 2.5, -1.263],
+   ["5", 1.5, -1.263],
+   ["6", 0.5, -1.263],
+   ["7", -0.5, -1.263],
+   ["8", -1.5, -1.263],
+   ["9", -2.5, -1.263],
+   ["10", -3.5, -1.263],
+   ["11", -4.5, -1.263],
+   ["12", -5.5, -1.263],
+   ["13", -6.8, 1.263],
+   ["14", 6.8, 1.263]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C160398",
+  "sha256": "e364e81ebf6e97a6ae35d8603448cf84388ed122729c4d19d0df463e8ec58f00",
+  "pages": [
+   2
+  ]
+ },
+ "pad_to_pin": {
+  "JST_SH_BM12B-SRSS-TB_1x12-1MP_P1.00mm_Vertical": {
+   "MP": "13"
+  }
+ },
+ "joined": {
+  "14": "13"
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

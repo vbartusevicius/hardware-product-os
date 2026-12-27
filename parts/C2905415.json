@@ -1,0 +1,29 @@
+{
+ "lcsc": "C2905415",
+ "part": "KH-2_54FH-1X4P-H8_5",
+ "polarised": false,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3",
+  "4": "contact 4"
+ },
+ "jlc": {
+  "package": "HDR-TH_4P-P2.54-V-F",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -3.81, 0.0],
+   ["2", -1.27, 0.0],
+   ["3", 1.27, 0.0],
+   ["4", 3.81, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C2905415",
+  "sha256": "152291704dcb9fdb6e094955e19332337cc88c21724556c865eff21d625c428d",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

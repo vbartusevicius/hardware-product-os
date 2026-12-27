@@ -1,0 +1,24 @@
+{
+ "lcsc": "C81598",
+ "part": "1N4148W",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.735, 0.0],
+   ["2", 1.735, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C81598",
+  "sha256": "54de8e4089bb8221cf6cf191ee3acc2bdb20c9933cf59e7b5de3ef4ee291ce3f",
+  "pages": [
+   1
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "lcsc": "C19077514",
+ "part": "SMF24A",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SOD-123FL_L2.7-W1.8-LS3.8-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.635, 0.0],
+   ["2", 1.635, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C19077514",
+  "sha256": "c8f137df222c1c36b0356096e10d601434b420c2f65407c222229dbd725df74a",
+  "pages": [
+   1,
+   2,
+   3
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

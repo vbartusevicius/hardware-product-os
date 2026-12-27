@@ -1,0 +1,27 @@
+{
+ "lcsc": "C699499",
+ "part": "DG127R-5_08-03P-14-00A(H)",
+ "polarised": true,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3"
+ },
+ "jlc": {
+  "package": "CONN-TH_DG127R-5.08-03P-14-00A",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -5.08, 0.0],
+   ["2", 0.0, 0.0],
+   ["3", 5.08, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C699499",
+  "sha256": "98f5c731ea8e5085bcebbdcb06eee2e2004fcd9d39fc61bfcd7fead20216ff6d",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

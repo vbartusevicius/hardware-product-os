@@ -1,0 +1,27 @@
+{
+ "lcsc": "C15127",
+ "part": "AO3401A",
+ "polarised": true,
+ "pins": {
+  "1": "G",
+  "2": "S",
+  "3": "D"
+ },
+ "jlc": {
+  "package": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.15, 0.95],
+   ["2", 1.15, -0.95],
+   ["3", -1.15, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C15127",
+  "sha256": "0d8e3261ae280e007b5837fff60c55142f2d92af71edc4d02aee6f7a760a785c",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

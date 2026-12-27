@@ -1,0 +1,22 @@
+{
+ "lcsc": "C135248",
+ "part": "SMNR4012-4R7MT",
+ "polarised": false,
+ "pins": {
+  "1": "terminal",
+  "2": "terminal"
+ },
+ "jlc": {
+  "package": "IND-SMD_L4.0-W4.0_SMNR4012",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.6, 0.0],
+   ["2", 1.6, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C135248",
+  "not_needed": "unpolarised two-terminal part; value and rating not checked",
+  "pages": []
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "lcsc": "C8598",
+ "part": "B5819W",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.7, 0.0],
+   ["2", 1.7, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C8598",
+  "sha256": "1a0fd53a8ed6c62591a3983fd4c29b607975d30ba96c9381679109461399d442",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

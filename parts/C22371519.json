@@ -1,0 +1,27 @@
+{
+ "lcsc": "C22371519",
+ "part": "WS2812B-MINI-V3J",
+ "polarised": true,
+ "pins": {
+  "1": "VDD",
+  "2": "DOUT",
+  "3": "VSS",
+  "4": "DIN"
+ },
+ "jlc": {
+  "package": "LED-SMD_4P-L3.5-W3.5-P1.80-LS6.2_WS2812B-MINI-V3J",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -0.9, -2.8],
+   ["2", 0.9, -2.8],
+   ["3", 0.9, 2.8],
+   ["4", -0.9, 2.8]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C22371519",
+  "sha256": "bbad3f8822e1e4581fd09618f649d2c1c67ef8f9dea880b310d6a74666f5a0c8",
+  "pages": []
+ },
+ "notes": "Not verified: JLC's footprint numbers the pads clockwise, the datasheet (page 2) counter-clockwise seen from the lens side. Upload to JLC's preview before use. The part also needs a board cut-out."
+}

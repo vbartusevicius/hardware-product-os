@@ -1,0 +1,27 @@
+{
+ "lcsc": "C19077410",
+ "part": "BZT52C12",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SOD-123_L2.7-W1.6-LS3.7-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.635, 0.0],
+   ["2", 1.635, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C19077410",
+  "sha256": "6c66d1a4354d67a86200f0764e0b71641731b67985e0618cf7cd05147392799a",
+  "pages": [
+   1,
+   2,
+   4
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

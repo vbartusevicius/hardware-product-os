@@ -1,6 +1,9 @@
 ---
 name: ui-ux-brand-designer
 description: STRICTLY READ-ONLY hardware product UI/UX, cognitive-load, intuitive layout, and industrial brand/color-palette designer. Audits companion web apps, embedded MCU consoles, and simulators; researches real-world precision instruments online; and architects cohesive visual directions, OKLCH token systems, and physical enclosure CMF alignments.
+model: sonnet
+effort: medium
+disallowedTools: Edit, Write, NotebookEdit
 allowed-tools:
   - read
   - grep

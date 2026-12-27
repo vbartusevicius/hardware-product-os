@@ -1,0 +1,29 @@
+{
+ "lcsc": "C475156",
+ "part": "KF250-3_5-4P-1",
+ "polarised": true,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3",
+  "4": "contact 4"
+ },
+ "jlc": {
+  "package": "CONN-TH_4P-P3.50_KF250-3.5-4P-1",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -5.25, -2.5],
+   ["2", -1.75, 2.5],
+   ["3", 1.75, -2.5],
+   ["4", 5.25, 2.5]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C475156",
+  "sha256": "e7fd33e97cb181e3777f0ec21f021f4ee5e563907e6980d886836716386c425c",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

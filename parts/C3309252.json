@@ -1,0 +1,30 @@
+{
+ "lcsc": "C3309252",
+ "part": "2059-303/998-403",
+ "polarised": true,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3"
+ },
+ "jlc": {
+  "package": "CONN-SMD_2059-303",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -3.1, -3.0],
+   ["1", 3.1, -3.0],
+   ["2", -3.1, 0.0],
+   ["2", 3.1, 0.0],
+   ["3", -3.1, 3.0],
+   ["3", 3.1, 3.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C3309252",
+  "sha256": "cabe0a8593761d11be9e2cb058c641e7d194d86b777df7c9ddc281ef27272bf9",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

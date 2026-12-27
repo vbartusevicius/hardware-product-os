@@ -1,0 +1,31 @@
+{
+ "lcsc": "C42379244",
+ "part": "EL357N(C)(TA)-G",
+ "polarised": true,
+ "pins": {
+  "1": "anode",
+  "2": "cathode",
+  "3": "emitter",
+  "4": "collector"
+ },
+ "jlc": {
+  "package": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-TL",
+  "preview_date": "2026-12-27",
+  "pads": [
+   ["1", -3.3, -1.27],
+   ["2", -3.3, 1.27],
+   ["3", 3.3, 1.27],
+   ["4", 3.3, -1.27]
+  ]
+ },
+ "datasheet": {
+  "source": "https://www.everlighteurope.com/custom/files/datasheets/DPC-0000014.pdf",
+  "sha256": "06636ecb37b8f2ad1ece218165315c9f458a620ed19e8679eddc213e26cdbc3e",
+  "pages": [
+   1,
+   6,
+   7,
+   8
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "lcsc": "C57668",
+ "part": "BC847B,215",
+ "polarised": true,
+ "pins": {
+  "1": "B",
+  "2": "E",
+  "3": "C"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.0, 0.95],
+   ["2", 1.0, -0.95],
+   ["3", -1.0, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C57668",
+  "sha256": "43634945eddee9221b9bfb8d4f9c0c684b70e5d3526de3340cf327db6a7ef0be",
+  "pages": [
+   2
+  ]
+ }
+}

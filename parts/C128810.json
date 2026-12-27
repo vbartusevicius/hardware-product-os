@@ -1,0 +1,35 @@
+{
+ "lcsc": "C128810",
+ "part": "TJA1021T/20/CM,118",
+ "polarised": true,
+ "pins": {
+  "1": "RXD",
+  "2": "SLP_N",
+  "3": "WAKE_N",
+  "4": "TXD",
+  "5": "GND",
+  "6": "LIN",
+  "7": "VBAT",
+  "8": "INH"
+ },
+ "jlc": {
+  "package": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.905, 2.6],
+   ["2", -0.635, 2.6],
+   ["3", 0.635, 2.6],
+   ["4", 1.905, 2.6],
+   ["5", 1.905, -2.6],
+   ["6", 0.635, -2.6],
+   ["7", -0.635, -2.6],
+   ["8", -1.905, -2.6]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C128810",
+  "sha256": "",
+  "pages": []
+ },
+ "notes": "Not verified: the NXP datasheet could not be downloaded."
+}

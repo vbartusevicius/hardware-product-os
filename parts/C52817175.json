@@ -1,0 +1,28 @@
+{
+ "lcsc": "C52817175",
+ "part": "TLV803MDBZR-TP",
+ "polarised": true,
+ "pins": {
+  "1": "GND",
+  "2": "RESET#",
+  "3": "VCC"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.0, 0.95],
+   ["2", 1.0, -0.95],
+   ["3", -1.0, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C52817175",
+  "sha256": "ab60a0d51ee169cf79971b0c04387772cae993d16a0436f2a0f8bd194be63f19",
+  "pages": [
+   1,
+   2
+  ]
+ },
+ "notes": "TLV803M by TECH PUBLIC: 4.38 V threshold, open drain."
+}

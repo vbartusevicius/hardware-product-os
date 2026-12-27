@@ -1,0 +1,27 @@
+{
+ "lcsc": "C49257",
+ "part": "Header-Male-2_54_1x3",
+ "polarised": false,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3"
+ },
+ "jlc": {
+  "package": "HDR-TH_3P-P2.54-V-M-1",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.54, 0.0],
+   ["2", 0.0, 0.0],
+   ["3", 2.54, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C49257",
+  "sha256": "2ca0710c19e7b1a11c0062278895f29943cd72797456b1710cee49589bd29c0a",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

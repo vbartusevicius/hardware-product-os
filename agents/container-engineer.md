@@ -1,6 +1,8 @@
 ---
 name: container-engineer
 description: Docker & reproducible build-environment engineer owning Dockerfiles, compose.yaml profiles, multi-arch arm64/amd64 pinning, SHA-256 verified tool binaries, build caching, and host-leakage elimination.
+model: sonnet
+effort: medium
 allowed-tools:
   - read
   - edit

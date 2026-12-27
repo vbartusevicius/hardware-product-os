@@ -1,0 +1,26 @@
+{
+ "lcsc": "C173429",
+ "part": "BZT52C12",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SOD-123_L2.7-W1.6-LS3.7-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.635, 0.0],
+   ["2", 1.635, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C173429",
+  "sha256": "08e6b35c15019212ad07755560542157b65da781130b575d7d10c2ae6e875c1a",
+  "pages": [
+   1,
+   3
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

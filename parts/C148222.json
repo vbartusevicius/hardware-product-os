@@ -1,0 +1,26 @@
+{
+ "lcsc": "C148222",
+ "part": "SMAJ24A-C148222",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SMA_L4.4-W2.6-LS5.0-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.193, 0.0],
+   ["2", 2.193, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C148222",
+  "sha256": "3f987f8fc0988aae0f14259b9d1953f26bdfe2525bbc4fc636477f6b221fc38a",
+  "pages": [
+   1,
+   6
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

@@ -1,0 +1,25 @@
+{
+ "lcsc": "C231329",
+ "part": "B3U-1000P",
+ "polarised": false,
+ "pins": {
+  "1": "contact",
+  "2": "contact"
+ },
+ "jlc": {
+  "package": "KEY-SMD_B3U-1000PM",
+  "preview_date": "2026-12-27",
+  "pads": [
+   ["1", -1.7, 0.0],
+   ["2", 1.7, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C231329",
+  "sha256": "abb75a2524e2457df42b3d197b2a7d8a04307ee0d4c85e3c70852c75c505b44a",
+  "pages": [
+   1,
+   2
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "lcsc": "C16015",
+ "part": "SS36",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SMA_L4.3-W2.6-LS5.2-RD",
+  "preview_date": "2026-12-27",
+  "pads": [
+   ["1", -2.2, 0.0],
+   ["2", 2.2, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C16015",
+  "sha256": "fb4970875779696914d235bcf954240569302fb325399838f2861d474cbf9760",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "Datasheet marks only the cathode band; pin numbers are JLC's."
+}

@@ -1,0 +1,28 @@
+{
+ "lcsc": "C412437",
+ "part": "US1MG",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SMA_L4.4-W2.8-LS5.4-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.565, 0.0],
+   ["2", 2.565, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C412437",
+  "sha256": "697dd8d49fb65a825ccfddf2ef87990a4a4a16387d91da1e03116ae239186e48",
+  "pages": [
+   1
+  ]
+ },
+ "pad_tolerance_mm": {
+  "D_SMA": 0.6
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's. Our lands are placed differently from JLC's but still cover the leads."
+}

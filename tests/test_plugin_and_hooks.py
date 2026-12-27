@@ -21,9 +21,9 @@ portfolio_priority: 1
 stage: P2_EVT_READY_TO_ORDER
 physical_units_built: 0
 units_sold: 0
-next_action: "Run /hardware-product-os:gate-review v1"
+next_action: "Run /hardware-product-os:check order"
 open_blockers:
-  - "No independent /gate-review executed yet"
+  - "No independent pre-order check executed yet"
   - "0 physical EVT boards ordered"
 """
 
@@ -96,16 +96,18 @@ class TestPluginAndHooks(unittest.TestCase):
         devin_hooks = json.loads((PLUGIN_ROOT / "hooks.json").read_text(encoding="utf-8"))
         self.assertIn("hooks", claude_hooks)
         self.assertEqual(claude_hooks["hooks"], devin_hooks)
-        for event in ("SessionStart", "PreToolUse", "PostToolUse", "Stop"):
+        for event in ("SessionStart", "PreToolUse", "Stop"):
             self.assertIn(event, devin_hooks)
             for entry in devin_hooks[event]:
                 cmd = entry["hooks"][0]["command"]
                 self.assertIn("${CLAUDE_PLUGIN_ROOT}/hooks/", cmd)
+                self.assertTrue((PLUGIN_ROOT / "hooks" / re.search(r"hooks/(\w+\.py)", cmd).group(1)).is_file())
         self.assertEqual(len(devin_hooks["PreToolUse"]), 2)
 
     def test_agents_frontmatter_and_auditor_readonly(self) -> None:
         agents = sorted((PLUGIN_ROOT / "agents").glob("*.md"))
-        self.assertEqual(len(agents), 14)
+        self.assertEqual(len(agents), 13)
+        readme = (PLUGIN_ROOT / "README.md").read_text(encoding="utf-8")
         readonly_agents = {
             "adversarial-hw-auditor",
             "first-principles-architect",
@@ -117,15 +119,22 @@ class TestPluginAndHooks(unittest.TestCase):
             fm = _parse_frontmatter(agent_file)
             self.assertEqual(fm.get("name"), agent_file.stem)
             self.assertTrue(fm.get("description"), f"Empty description in {agent_file}")
+            self.assertIn(fm.get("model", "inherit"), {"inherit", "opus", "sonnet", "haiku"})
+            self.assertIn(fm.get("effort"), {"medium", "high"}, f"{agent_file.stem} would take the session's effort")
+            row = f"{fm.get('model', 'session')} / {fm['effort']} |"
+            readme_row = next(ln for ln in readme.splitlines() if ln.startswith(f"| `{agent_file.stem}`"))
+            self.assertTrue(readme_row.endswith(row), f"README row of {agent_file.stem} should end with {row}")
             tools = fm.get("allowed-tools")
             self.assertIsInstance(tools, list)
             if agent_file.stem in readonly_agents:
                 for forbidden in ("edit", "write", "apply_patch"):
                     self.assertNotIn(forbidden, tools)
+                # Claude Code ignores allowed-tools in agents; this is the key it enforces.
+                self.assertEqual(fm.get("disallowedTools"), "Edit, Write, NotebookEdit")
 
     def test_skills_frontmatter(self) -> None:
         skills = sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 15)
+        self.assertEqual(len(skills), 13)
         for skill_file in skills:
             fm = _parse_frontmatter(skill_file)
             self.assertEqual(fm.get("name"), skill_file.parent.name)
@@ -139,13 +148,26 @@ class TestPluginAndHooks(unittest.TestCase):
             self.assertEqual(fm.get("trigger"), "glob")
             self.assertTrue(fm.get("globs"))
 
+    def test_references_resolve(self) -> None:
+        """Every skill, agent and script named in the instructions exists."""
+        names = {p.parent.name for p in (PLUGIN_ROOT / "skills").glob("*/SKILL.md")}
+        names |= {p.stem for p in (PLUGIN_ROOT / "agents").glob("*.md")}
+        docs = [PLUGIN_ROOT / "AGENTS.md", PLUGIN_ROOT / "README.md"]
+        for folder in ("agents", "skills", "rules"):
+            docs += (PLUGIN_ROOT / folder).rglob("*.md")
+        for doc in docs:
+            text = doc.read_text(encoding="utf-8")
+            for name in re.findall(r"hardware-product-os:([a-z0-9-]+)", text):
+                self.assertIn(name, names, f"{doc}: unknown {name}")
+            for script in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/((?:scripts|rules|parts)/[\w.-]+\.(?:py|md))", text):
+                self.assertTrue((PLUGIN_ROOT / script).is_file(), f"{doc}: missing {script}")
+
     def test_no_hardcoded_user_paths(self) -> None:
-        forbidden_re = re.compile(r"/(Users|home)/[A-Za-z0-9._-]+/")
+        forbidden_re = re.compile(rb"/(Users|home)/[A-Za-z0-9._-]+/")
         skip_parts = {"__pycache__", ".git", ".pytest_cache"}
         for path in PLUGIN_ROOT.rglob("*"):
             if path.is_file() and not (skip_parts & set(path.parts)) and path.name != ".DS_Store":
-                text = path.read_text(encoding="utf-8")
-                self.assertIsNone(forbidden_re.search(text), f"Hardcoded user path in {path}")
+                self.assertIsNone(forbidden_re.search(path.read_bytes()), f"Hardcoded user path in {path}")
 
     def test_session_brief_hook_via_plugin_root_command(self) -> None:
         hooks = json.loads((PLUGIN_ROOT / "hooks.json").read_text(encoding="utf-8"))
@@ -176,6 +198,14 @@ class TestPluginAndHooks(unittest.TestCase):
             ctx = json.loads(proc.stdout)["hookSpecificOutput"]["additionalContext"]
             for marker in ("[Hardware Product OS]", "Sample Sensor Node", "EUR 86.00", "40.5% GM)", "Top blockers:"):
                 self.assertIn(marker, ctx)
+            for marker in ("Evidence over simulation", "rules/eda-guardrails.md", "/hardware-product-os:check"):
+                self.assertIn(marker, ctx)
+
+            parent = subprocess.run(
+                cmd, shell=True, cwd=tmp, input="{}", capture_output=True, text=True, check=False,
+                env=dict(env, CLAUDE_PROJECT_DIR=str(repo_dir.parent)),
+            )
+            self.assertIn("P2_EVT_READY_TO_ORDER", parent.stdout)
 
         # Non-hardware repo without product/state.yaml exits cleanly with no output.
         with tempfile.TemporaryDirectory() as empty_tmp:
@@ -214,45 +244,12 @@ class TestPluginAndHooks(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, expected_rc, f"Failed for {path}: {proc.stdout}")
             if mode == "block":
-                self.assertEqual(json.loads(proc.stdout)["decision"], "block")
+                reason = json.loads(proc.stdout)["reason"]
+                self.assertEqual(proc.stderr.strip(), reason)
             elif mode == "warn":
                 self.assertIn("kicad_dru", json.loads(proc.stdout)["hookSpecificOutput"]["additionalContext"])
             else:
                 self.assertEqual(proc.stdout.strip(), "")
-
-    def test_compact_tool_log_hook(self) -> None:
-        hook = PLUGIN_ROOT / "hooks" / "compact_tool_log.py"
-        with tempfile.TemporaryDirectory() as tmp:
-            env = dict(os.environ, CLAUDE_PROJECT_DIR=tmp)
-            short = subprocess.run(
-                [sys.executable, str(hook)],
-                input=json.dumps({"tool_name": "exec", "tool_response": {"output": "ok"}}),
-                capture_output=True,
-                text=True,
-                env=env,
-                check=False,
-            )
-            self.assertEqual(short.returncode, 0)
-            self.assertEqual(short.stdout.strip(), "")
-
-            long_out = "x" * 9000
-            big = subprocess.run(
-                [sys.executable, str(hook)],
-                input=json.dumps({"tool_name": "exec", "tool_response": {"output": long_out}}),
-                capture_output=True,
-                text=True,
-                env=env,
-                check=False,
-            )
-            self.assertEqual(big.returncode, 0)
-            ctx = json.loads(big.stdout)["hookSpecificOutput"]["additionalContext"]
-            self.assertIn("archived to", ctx)
-            m = re.search(r"archived to (\S+?)\. Keep", ctx)
-            self.assertIsNotNone(m)
-            archived = Path(m.group(1))
-            self.assertTrue(archived.is_file())
-            self.assertEqual(len(archived.read_text(encoding="utf-8")), 9000)
-            archived.unlink()
 
     def test_stop_gate_check_hook(self) -> None:
         hook = PLUGIN_ROOT / "hooks" / "stop_gate_check.py"
@@ -307,6 +304,7 @@ class TestPluginAndHooks(unittest.TestCase):
                 out = json.loads(proc.stdout)
                 self.assertEqual(out["decision"], "block")
                 self.assertIn("eda (--profile hardware)", out["reason"])
+                self.assertEqual(proc.stderr.strip(), out["reason"])
 
             allowed_cmds = [
                 'docker compose --profile hardware run --rm -T eda "python3 -m pytest -q && ruff check ."',
@@ -325,6 +323,15 @@ class TestPluginAndHooks(unittest.TestCase):
                 )
                 self.assertEqual(proc.returncode, 0, f"Unexpected block for: {cmd} -> {proc.stdout}")
                 self.assertEqual(proc.stdout.strip(), "")
+
+            # A session opened in the parent folder still follows the project's Docker rule.
+            proc = subprocess.run(
+                [sys.executable, str(hook)],
+                input=json.dumps({"tool_input": {"command": "pytest"}, "cwd": tmp}),
+                capture_output=True, text=True, check=False,
+                env=dict(os.environ, CLAUDE_PROJECT_DIR=str(Path(tmp).parent)),
+            )
+            self.assertEqual(proc.returncode, 2)
 
         # Repo without Dockerfiles or compose file is not blocked.
         with tempfile.TemporaryDirectory() as nodocker_tmp:
@@ -473,24 +480,7 @@ class TestPluginAndHooks(unittest.TestCase):
   )
   (footprint "Connector_USB:TYPE-C" (layer "F.Cu") (at 125.75 109 90)
     (property "Reference" "J2")
-    (pad "A1" smd rect (at -3.25 -4.04) (size 0.6 1.45))
-    (pad "A4" smd rect (at -2.45 -4.04) (size 0.6 1.45))
-    (pad "A5" smd rect (at -1.25 -4.04) (size 0.3 1.45))
-    (pad "A6" smd rect (at -0.25 -4.04) (size 0.3 1.45))
-    (pad "A7" smd rect (at 0.25 -4.04) (size 0.3 1.45))
-    (pad "A8" smd rect (at 1.25 -4.04) (size 0.3 1.45))
-    (pad "A9" smd rect (at 2.45 -4.04) (size 0.6 1.45))
-    (pad "A12" smd rect (at 3.25 -4.04) (size 0.6 1.45))
-    (pad "B1" smd rect (at 3.25 -4.04) (size 0.6 1.45))
-    (pad "B4" smd rect (at 2.45 -4.04) (size 0.6 1.45))
-    (pad "B5" smd rect (at 1.75 -4.04) (size 0.3 1.45))
-    (pad "B6" smd rect (at 0.75 -4.04) (size 0.3 1.45))
-    (pad "B7" smd rect (at -0.75 -4.04) (size 0.3 1.45))
-    (pad "B8" smd rect (at -1.75 -4.04) (size 0.3 1.45))
-    (pad "B9" smd rect (at -2.45 -4.04) (size 0.6 1.45))
-    (pad "B12" smd rect (at -3.25 -4.04) (size 0.6 1.45))
-    (pad "SH" thru_hole oval (at -4.32 1.05) (size 1.0 1.6))
-    (pad "SH" thru_hole oval (at 4.32 1.05) (size 1.0 1.6))
+    USB_C_PADS
   )
   (footprint "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A" (layer "F.Cu") (at 124.4 100.5 90)
     (property "Reference" "SW1")
@@ -504,6 +494,10 @@ class TestPluginAndHooks(unittest.TestCase):
   (footprint "R_0603" (layer "B.Cu") (at 100 90 180) (property "Reference" "R3") (pad "1" smd rect (at -0.8 0) (size 0.6 0.8)) (pad "2" smd rect (at 0.8 0) (size 0.6 0.8)))
 )
 """
+        # Real USB-C pads, with the footprint origin 1.495 mm off their centre as in KiCad's own footprint
+        usb = json.loads((PLUGIN_ROOT / "parts" / "C165948.json").read_text(encoding="utf-8"))["jlc"]["pads"]
+        pcb_good = pcb_good.replace("USB_C_PADS", "\n    ".join(
+            f'(pad "{n}" smd rect (at {x} {y - 1.495:.3f}) (size 0.3 1.45))' for n, x, y in usb))
         bom_csv = (
             "Comment,Designator,Footprint,LCSC Part #\n"
             "TJA1462AT,U3,SOIC-8,C3234095\n"
@@ -540,8 +534,12 @@ class TestPluginAndHooks(unittest.TestCase):
                 [sys.executable, str(audit), "--json", str(p / "b.kicad_pcb"), str(p / "bom.csv"), str(p / "cpl_ok.csv")],
                 capture_output=True, text=True, check=False,
             )
-            self.assertEqual(r_ok.returncode, 0, r_ok.stdout)
-            self.assertEqual(json.loads(r_ok.stdout)["verdict"], "PASS")
+            self.assertEqual(r_ok.returncode, 3, r_ok.stdout)
+            ok = json.loads(r_ok.stdout)
+            self.assertEqual((ok["verdict"], ok["fail_count"]), ("NOT CHECKED", 0))
+            # A half-known part (orientation in the tables, but no size) is not a checked part
+            self.assertEqual({u["lcsc"]: u["missing"] for u in ok["not_checked"]}, {
+                "C3234095": ["footprint size"]})
 
             r_bad = subprocess.run(
                 [sys.executable, str(audit), "--json", str(p / "b.kicad_pcb"), str(p / "bom.csv"), str(p / "cpl_bad.csv")],

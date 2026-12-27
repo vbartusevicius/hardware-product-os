@@ -1,0 +1,32 @@
+{
+ "lcsc": "C7420364",
+ "part": "SS310",
+ "polarised": true,
+ "pins": {
+  "1": "anode",
+  "2": "cathode"
+ },
+ "jlc": {
+  "package": "SMA_L4.3-W2.6-LS5.0-FD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.15, 0.009],
+   ["2", 2.15, -0.009]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C7420364",
+  "sha256": "f83a234fc3a645c2fe6d495d363a8b1bef79562769c813a72ca58e70f6b98927",
+  "pages": [
+   1,
+   3
+  ]
+ },
+ "pad_to_pin": {
+  "D_SMA": {
+   "1": "2",
+   "2": "1"
+  }
+ },
+ "notes": "JLC's pin 1 is the anode, on the left at rotation 0, and its footprint draws the cathode bar on the right. KiCad's D_SMA has the cathode on pad 1."
+}

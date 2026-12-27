@@ -1,0 +1,39 @@
+{
+ "lcsc": "C460867",
+ "part": "DF06S-T",
+ "polarised": true,
+ "pins": {
+  "1": "+",
+  "2": "AC",
+  "3": "-",
+  "4": "AC"
+ },
+ "jlc": {
+  "package": "DIO-BG-SMD_DF-S",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 2.6, -4.7],
+   ["2", 2.6, 4.7],
+   ["3", -2.6, -4.7],
+   ["4", -2.6, 4.7]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C460867",
+  "sha256": "f8e17d27c8202b2f8f166a86287a5e258a635f2f5f753047c56eb20e178ea9ef",
+  "pages": [
+   1
+  ]
+ },
+ "pad_to_pin": {
+  "Diode_Bridge_Vishay_DFS": {
+   "2": "3",
+   "3": "4",
+   "4": "2"
+  }
+ },
+ "pad_tolerance_mm": {
+  "Diode_Bridge_Vishay_DFS": 0.4
+ },
+ "notes": "Pin numbers as in the datasheet. KiCad's Vishay DFS footprint numbers the pads differently. Our lands are placed differently from JLC's but still cover the leads."
+}

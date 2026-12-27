@@ -1,6 +1,8 @@
 ---
 name: bench-test-engineer
 description: Hardware bring-up, physical validation, and factory EOL/ICT test-jig engineer turning bench measurements into committed evidence under bench/results/ to close EVT/DVT/PVT gates.
+model: sonnet
+effort: medium
 allowed-tools:
   - read
   - edit

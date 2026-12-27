@@ -1,0 +1,30 @@
+{
+ "lcsc": "C52941386",
+ "part": "WS2812B-MINI-V6",
+ "polarised": true,
+ "pins": {
+  "1": "VDD",
+  "2": "DOUT",
+  "3": "VSS",
+  "4": "DIN"
+ },
+ "jlc": {
+  "package": "LED-SMD_4P-L3.5-W3.5-TL_WS2812B",
+  "preview_date": "2026-12-27",
+  "pads": [
+   ["1", -1.638, -0.89],
+   ["2", -1.638, 0.89],
+   ["3", 1.638, 0.89],
+   ["4", 1.638, -0.89]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C52941386",
+  "sha256": "a283a34c4638a111b0c55264e48c40511e750b4f01f4636a1ae4a048e9211e37",
+  "pages": [
+   1,
+   2
+  ]
+ },
+ "notes": "The datasheet drawing is not labelled top or bottom view; it agrees with JLC's footprint and symbol."
+}

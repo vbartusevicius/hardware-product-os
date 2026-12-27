@@ -1,0 +1,28 @@
+{
+ "lcsc": "C47546",
+ "part": "BAT54S,215",
+ "polarised": true,
+ "pins": {
+  "1": "A1",
+  "2": "K2",
+  "3": "K1/A2"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "preview_date": "2026-12-27",
+  "pads": [
+   ["1", 1.101, 0.95],
+   ["2", 1.101, -0.95],
+   ["3", -1.101, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C47546",
+  "sha256": "0baaac4f52b05b5d41932c445eb8dddc636e464b1f717d11ee41b27ba1202fe7",
+  "pages": [
+   1,
+   2,
+   5
+  ]
+ }
+}

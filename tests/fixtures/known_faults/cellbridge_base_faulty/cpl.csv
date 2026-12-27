@@ -1,0 +1,8 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+BZ1,19.800mm,-20.000mm,Top,0.0
+LED1,24.000mm,16.500mm,Top,270.0
+LED2,30.000mm,16.500mm,Top,270.0
+LED3,36.000mm,16.500mm,Top,270.0
+Q2,18.962mm,-9.125mm,Top,0.0
+U3,36.505mm,-12.925mm,Top,270.0
+U4,-26.725mm,2.475mm,Top,0.0

@@ -1,0 +1,27 @@
+{
+ "lcsc": "C719176",
+ "part": "TC33X-2-103E",
+ "polarised": true,
+ "pins": {
+  "1": "CCW end",
+  "2": "wiper",
+  "3": "CW end"
+ },
+ "jlc": {
+  "package": "RES-ADJ-SMD_3P-L3.0-W3.8-P1.75-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.625, 1.0],
+   ["2", -1.625, 0.0],
+   ["3", 1.625, -1.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C719176",
+  "sha256": "6d30b533114c131396c1d63622536d2129b7629291d19918c105f48f74c2fffe",
+  "pages": [
+   1,
+   2
+  ]
+ }
+}

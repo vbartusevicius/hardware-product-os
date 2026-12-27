@@ -1,0 +1,35 @@
+{
+ "lcsc": "C3002263",
+ "part": "TLP383(D4BLLTL,E",
+ "polarised": true,
+ "pins": {
+  "1": "AN",
+  "3": "CAT",
+  "4": "EM",
+  "6": "COL"
+ },
+ "jlc": {
+  "package": "SOP-6_4P-L7.5-W3.8-P2.54-LS10.0-BL",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.27, 4.545],
+   ["3", 1.27, 4.545],
+   ["4", 1.27, -4.545],
+   ["6", -1.27, -4.545]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C3002263",
+  "sha256": "67a60707563b33abdb92ea514a5a15a2b5f3618cdfbeb48e8747b4c6f32104b1",
+  "pages": [
+   1,
+   13
+  ]
+ },
+ "pad_to_pin": {
+  "SO-6L_10x3.84mm_P1.27mm": {
+   "2": null,
+   "5": null
+  }
+ }
+}

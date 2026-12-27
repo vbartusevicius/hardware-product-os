@@ -1,0 +1,25 @@
+{
+ "lcsc": "C5188434",
+ "part": "MX126-5_0-GN01-02P-CU-S-A",
+ "polarised": true,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2"
+ },
+ "jlc": {
+  "package": "CONN-TH_2P-P5.00_MX126-5.0-GN01-02P-CU-S-A",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.5, 0.0],
+   ["2", 2.5, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C5188434",
+  "sha256": "8903251fb6869a2afab8018ea4fb8a10cb4749eedc79ef0efe9a9b0788af7b81",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

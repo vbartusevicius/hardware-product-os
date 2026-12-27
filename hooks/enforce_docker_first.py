@@ -52,7 +52,7 @@ BLOCKED_PYTHON_MODULES = {
     "cadquery",
 }
 
-SEGMENT_SPLIT_RE = re.compile(r"\s*(?:&&|\|\||;|\||\n)\s*")
+DRUN = Path(__file__).resolve().parent.parent / "scripts" / "drun.py"
 ENV_ASSIGN_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=.*$")
 
 
@@ -68,6 +68,20 @@ def _has_docker_tooling(root: Path) -> bool:
     if (root / "compose.yaml").is_file() or (root / "docker-compose.yml").is_file():
         return True
     return any(root.glob("Dockerfile*"))
+
+
+def _repo_for(cwd: object) -> Path:
+    """The Docker project the command runs in, also when the session was opened in a parent folder."""
+    root = _project_dir()
+    if _has_docker_tooling(root) or not isinstance(cwd, str) or not cwd:
+        return root
+    here = Path(cwd)
+    for folder in (here, *here.parents):
+        if folder == root:
+            break
+        if _has_docker_tooling(folder):
+            return folder
+    return root
 
 
 def _compose_services_summary(root: Path) -> str:
@@ -219,7 +233,7 @@ def main() -> int:
     if not isinstance(command, str) or not command.strip():
         return 0
 
-    root = _project_dir()
+    root = _repo_for(payload.get("cwd"))
     if not _has_docker_tooling(root):
         return 0
 
@@ -230,10 +244,11 @@ def main() -> int:
     summary = _compose_services_summary(root)
     reason = (
         f"Blocked bare host execution of '{offender}': this repository is Docker-first ({summary}). "
-        "Run via `docker compose ... run --rm -T <service> ...` or `python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/drun.py\" <service> <cmd>`. "
+        "Run via `docker compose ... run --rm -T <service> ...` or `python3 '" + str(DRUN) + "' <service> -- <cmd>`. "
         "If physical host hardware I/O (e.g., macOS USB flashing) is genuinely required, prefix with `HOST_OK=1`."
     )
     print(json.dumps({"decision": "block", "reason": reason}))
+    print(reason, file=sys.stderr)  # Claude Code shows stderr when a hook exits 2
     return 2
 
 

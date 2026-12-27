@@ -1,0 +1,27 @@
+{
+ "lcsc": "C20526",
+ "part": "MMBT3904",
+ "polarised": true,
+ "pins": {
+  "1": "B",
+  "2": "E",
+  "3": "C"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "preview_date": "2026-12-27",
+  "pads": [
+   ["1", 1.0, 0.95],
+   ["2", 1.0, -0.95],
+   ["3", -1.0, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C20526",
+  "sha256": "6c2034cb0bd0d85be51c9c4f82aad838a688aa70c20de1a71681be8ec02b659b",
+  "pages": [
+   1,
+   3
+  ]
+ }
+}

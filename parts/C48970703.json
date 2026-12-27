@@ -1,0 +1,26 @@
+{
+ "lcsc": "C48970703",
+ "part": "RYRVT35V470UF10*10",
+ "polarised": true,
+ "pins": {
+  "1": "+",
+  "2": "-"
+ },
+ "jlc": {
+  "package": "CAP-SMD_BD10.0-L10.3-W10.3-LS11.2-FD_2",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -4.3, 0.0],
+   ["2", 4.3, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C48970703",
+  "sha256": "c647df827cfcf5abd6711e592bdbb84f7e02b285f9d13c1e4660364faf4c81cd",
+  "pages": [
+   2,
+   3
+  ]
+ },
+ "notes": "Polarity: the chamfered side of the base is positive; JLC draws the chamfer at pad 1."
+}

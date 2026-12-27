@@ -1,0 +1,26 @@
+{
+ "lcsc": "C8545",
+ "part": "2N7002",
+ "polarised": true,
+ "pins": {
+  "1": "G",
+  "2": "S",
+  "3": "D"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.0, 0.95],
+   ["2", 1.0, -0.95],
+   ["3", -1.0, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C8545",
+  "sha256": "7941fb423af7c6c6c8979063a7e8819bb19217ece275efcce18948950a41d9f6",
+  "pages": [
+   1
+  ]
+ }
+}

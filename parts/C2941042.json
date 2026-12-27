@@ -1,0 +1,32 @@
+{
+ "lcsc": "C2941042",
+ "part": "LM74700QDBVRQ1",
+ "polarised": true,
+ "pins": {
+  "1": "VCAP",
+  "2": "GND",
+  "3": "EN",
+  "4": "CATHODE",
+  "5": "GATE",
+  "6": "ANODE"
+ },
+ "jlc": {
+  "package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -0.95, 1.149],
+   ["2", 0.0, 1.149],
+   ["3", 0.95, 1.149],
+   ["4", 0.95, -1.149],
+   ["5", 0.0, -1.149],
+   ["6", -0.95, -1.149]
+  ]
+ },
+ "datasheet": {
+  "source": "https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf",
+  "sha256": "e16b3a8c0023201fafa5825436f5f2dd6f885b92b84e65602b3f50d741c58b6f",
+  "pages": [
+   3
+  ]
+ }
+}

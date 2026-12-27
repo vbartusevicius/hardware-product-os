@@ -1,0 +1,31 @@
+{
+ "lcsc": "C41432860",
+ "part": "HF41F/5-Z8S",
+ "polarised": true,
+ "pins": {
+  "1": "coil",
+  "2": "coil",
+  "3": "NC",
+  "4": "COM",
+  "5": "NO"
+ },
+ "jlc": {
+  "package": "RELAY-TH_HF41F-XX-X8XX",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -12.6, 0.0],
+   ["2", -8.82, 0.0],
+   ["3", 2.52, 0.0],
+   ["4", 7.56, 0.0],
+   ["5", 12.6, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C41432860",
+  "sha256": "d56fb4652718a533bfa05036873825842587a5635977fefcd25e31f96c4ff340",
+  "pages": [
+   3
+  ]
+ },
+ "notes": "Order along the pin row from the wiring diagram; coil has no polarity."
+}

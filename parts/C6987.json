@@ -1,0 +1,36 @@
+{
+ "lcsc": "C6987",
+ "part": "TLC555IDR",
+ "polarised": true,
+ "pins": {
+  "1": "GND",
+  "2": "TRIG",
+  "3": "OUT",
+  "4": "RESET",
+  "5": "CONT",
+  "6": "THRES",
+  "7": "DISCH",
+  "8": "VDD"
+ },
+ "jlc": {
+  "package": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.905, 2.6],
+   ["2", -0.635, 2.6],
+   ["3", 0.635, 2.6],
+   ["4", 1.905, 2.6],
+   ["5", 1.905, -2.6],
+   ["6", 0.635, -2.6],
+   ["7", -0.635, -2.6],
+   ["8", -1.905, -2.6]
+  ]
+ },
+ "datasheet": {
+  "source": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "sha256": "805226bf7e0771cbaabf6bc9b05811ed248c46c6636b839155e7d37ebf122414",
+  "pages": [
+   3
+  ]
+ }
+}

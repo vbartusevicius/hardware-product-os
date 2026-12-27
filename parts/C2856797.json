@@ -1,0 +1,44 @@
+{
+ "lcsc": "C2856797",
+ "part": "FPC-05F-8PH20",
+ "polarised": true,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3",
+  "4": "contact 4",
+  "5": "contact 5",
+  "6": "contact 6",
+  "7": "contact 7",
+  "8": "contact 8",
+  "9": "mounting tab",
+  "10": "mounting tab"
+ },
+ "jlc": {
+  "package": "FPC-SMD_8P-P0.50_FPC-05F-8PH20",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.75, -1.288],
+   ["2", -1.25, -1.288],
+   ["3", -0.75, -1.288],
+   ["4", -0.25, -1.288],
+   ["5", 0.25, -1.288],
+   ["6", 0.75, -1.288],
+   ["7", 1.25, -1.288],
+   ["8", 1.75, -1.288],
+   ["9", 3.44, 1.252],
+   ["10", -3.44, 1.288]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C2856797",
+  "sha256": "7b0d4ab96962517dbfab5f46e0049d1044b6fe1e59e861ca924b930be4f752d9",
+  "pages": [
+   1
+  ]
+ },
+ "joined": {
+  "10": "9"
+ },
+ "notes": "The datasheet's land pattern has the mounting tabs 2.58 mm from the contact row. The KH-FPC0.5-H1.2SMT-8P footprint has 1.70 mm and does not fit this part."
+}

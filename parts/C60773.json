@@ -1,0 +1,26 @@
+{
+ "lcsc": "C60773",
+ "part": "SI2325DS-T1-GE3",
+ "polarised": true,
+ "pins": {
+  "1": "G",
+  "2": "S",
+  "3": "D"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR-3",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.0, 0.95],
+   ["2", 1.0, -0.95],
+   ["3", -1.0, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C60773",
+  "sha256": "ad6996fd275ae773a6cebee629e4b9bd3cebda8f65ff38ea254ff8d6782a94bc",
+  "pages": [
+   1
+  ]
+ }
+}

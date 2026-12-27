@@ -1,0 +1,41 @@
+{
+ "lcsc": "C2832662",
+ "part": "MD25Q128SIG",
+ "polarised": true,
+ "pins": {
+  "1": "CS#",
+  "2": "SO",
+  "3": "WP#",
+  "4": "VSS",
+  "5": "SI",
+  "6": "SCLK",
+  "7": "HOLD#/RST#",
+  "8": "VCC"
+ },
+ "jlc": {
+  "package": "SOIC-8_L5.3-W5.3-P1.27-LS7.9-BL",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.905, 3.9],
+   ["2", -0.635, 3.9],
+   ["3", 0.635, 3.9],
+   ["4", 1.905, 3.9],
+   ["5", 1.905, -3.9],
+   ["6", 0.635, -3.9],
+   ["7", -0.635, -3.9],
+   ["8", -1.905, -3.9]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C2832662",
+  "sha256": "bfbd498bf3a5d54d228a7f2e5c0ebbd36d1b7cdfd0163f8b6b8946827a147fcc",
+  "pages": [
+   5,
+   48
+  ]
+ },
+ "pad_tolerance_mm": {
+  "SOIC-8_5.3x5.3mm_P1.27mm": 0.35
+ },
+ "notes": "Our lands are placed differently from JLC's but still cover the leads."
+}

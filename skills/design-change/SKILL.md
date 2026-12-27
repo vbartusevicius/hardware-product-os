@@ -39,4 +39,4 @@ Report:
 - Verification pass/fail evidence (never fake green)
 - Mechanical/electrical/firmware interface sync confirmation
 - Unit-cost & margin delta (EUR/unit and % points)
-- Whether a fresh `/hardware-product-os:gate-review` is required before ordering
+- `/hardware-product-os:check` result, and whether a fresh `/hardware-product-os:check order` is required before ordering

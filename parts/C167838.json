@@ -1,0 +1,22 @@
+{
+ "lcsc": "C167838",
+ "part": "FNR4020S220MT",
+ "polarised": false,
+ "pins": {
+  "1": "terminal",
+  "2": "terminal"
+ },
+ "jlc": {
+  "package": "IND-SMD_L4.0-W4.0_FNR40XXS",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.5, 0.0],
+   ["2", 1.5, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C167838",
+  "not_needed": "unpolarised two-terminal part; value and rating not checked",
+  "pages": []
+ }
+}

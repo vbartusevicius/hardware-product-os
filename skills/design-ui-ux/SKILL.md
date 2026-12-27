@@ -71,6 +71,6 @@ Once the user selects a direction (or hybrid pair), implement it cleanly with ze
 
 ## Phase 5: Docker-First Verification
 
-1. Run JS syntax checks (`node --check` where available) and the repo's Docker verification suites via `scripts/drun.py` (software/UI pytest + linter, embedded asset repack + firmware host/sanitized build).
+1. Run JS syntax checks (`node --check` where available) and the repo's Docker verification suites via `${CLAUDE_PLUGIN_ROOT}/scripts/drun.py` (software/UI pytest + linter, embedded asset repack + firmware host/sanitized build).
 2. Clean up temporary `/tmp/<repo-name>-ui-studio/` servers/previews before closing.
 3. Report: chosen direction & token summary, files updated across all surfaces, verification test counts, and the path to the persisted design-system SSOT document.

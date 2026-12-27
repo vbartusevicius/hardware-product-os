@@ -1,0 +1,37 @@
+{
+ "lcsc": "C2890036",
+ "part": "SK6805-EC20",
+ "polarised": true,
+ "pins": {
+  "1": "GND",
+  "2": "DIN",
+  "3": "VDD",
+  "4": "DOUT"
+ },
+ "jlc": {
+  "package": "LED-SMD_4P-L2.0-W2.0-TL_J-ST2020RGB-IC-P4-5-SO1",
+  "preview_date": "2026-12-27",
+  "pads": [
+   ["1", -0.65, -0.65],
+   ["2", -0.65, 0.65],
+   ["3", 0.65, 0.65],
+   ["4", 0.65, -0.65]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C2890036",
+  "sha256": "223a149c9951eb71c49be4b79c40ce3326d5cee806771aa0c23bcb06fb449693",
+  "pages": [
+   4
+  ]
+ },
+ "pad_to_pin": {
+  "LED_SK6805-EC20_2.0x2.0mm": {
+   "1": "3",
+   "2": "4",
+   "3": "1",
+   "4": "2"
+  }
+ },
+ "notes": "JLC and the datasheet call GND pin 1. The CellBridge footprint calls VDD pad 1, hence pad_to_pin."
+}

@@ -8,7 +8,7 @@ triggers:
 
 Run a complete, evidence-backed **Multi-Product Hardware Procurement & Landed-Cost Optimization** across multiple hardware repositories for `$ARGUMENTS` (default qty `<= 5` per product).
 
-**Hard Safety Rule:** NEVER submit payment, confirm checkout, or send external RFQs/emails automatically. Always stop strictly before payment confirmation, and never self-certify a build — require `/hardware-product-os:gate-review` before spending.
+**Hard Safety Rule:** NEVER submit payment, confirm checkout, or send external RFQs/emails automatically. Always stop strictly before payment confirmation, and never self-certify a build — require `/hardware-product-os:check order` before spending.
 
 ## Steps
 
@@ -22,7 +22,7 @@ Verify and resolve before quoting:
 - **BOM hygiene bugs:** Inspect `portfolio_procure.py` warnings for:
   - Duplicate `LCSC Part #` rows (JLCPCB rejects or double-charges feeders; upload `jlc_dedup_boms/*.csv`).
   - Footprint-size strings (`C0603`, `C0805`, `C1206`, `C1812`) accidentally parsed as LCSC part numbers.
-- **CPL parity & rotation check:** Run `${CLAUDE_PLUGIN_ROOT}/scripts/jlc_cpl_audit.py` on every board targeted for PCBA.
+- **CPL parity & rotation check:** Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_project.py" <repo1> <repo2> ...`. Only `PASS` clears a board; `NOT CHECKED` blocks like a `FAIL`.
 
 ### 2. Classify Environmental, Material & Panel Constraints (Per Project)
 Before opening vendor portals, lock the non-negotiable engineering spec per product:
@@ -56,7 +56,7 @@ Open a visible browser window so the user can authenticate once across tabs, the
 | **Mouser EU / DigiKey EU / Specialty** | EU DDP | Consolidated `external_consolidated_qty<N>.csv` (free DDP shipping thresholds `>= EUR 50` Mouser / `>= EUR 50` DigiKey; specialty connectors/piezos/antennas). |
 
 ### 4. EU/Lithuania Landed-Cost Comparison (Post-July-2026 Rules)
-Compute exact landed EUR using `eu_landed_cost_eur()` from `scripts/portfolio_procure.py`:
+Compute exact landed EUR using `eu_landed_cost_eur()` from `${CLAUDE_PLUGIN_ROOT}/scripts/portfolio_procure.py`:
 - **Intra-EU (AISLER, Eurocircuits, TME, Craftcloud EU):** `0%` duty, `EUR 0` brokerage, `21%` LT VAT.
 - **China DDP / IOSS:** `0%` brokerage; `<= EUR 150` adds `EUR 3/category` flat duty + `EUR 2` handling + `21%` VAT; `> EUR 150` applies full TARIC (`0%` PCB/PCBA/ICs, **`6.5%` plastic 3D prints**, **`~2.7%` steel CNC**) + `21%` VAT.
 - **China DAP (DHL/FedEx unpaid):** adds `EUR 12–20` carrier customs brokerage per parcel — **always consolidate into minimum DDP parcels**.
@@ -66,4 +66,4 @@ Compute exact landed EUR using `eu_landed_cost_eur()` from `scripts/portfolio_pr
   3. **Optimal Split-Cart Strategy** (exact list of what to buy from JLCPCB vs AISLER vs LCSC vs Craftcloud EU vs TME vs DigiKey/Mouser/Seeed/Specialty to hit the lowest true landed EUR per working unit).
 
 ### 5. Pre-Spend Gate Reminder
-Flag any project still at `G0/G1` or missing a `GO` memo in `product/reviews/`, and instruct the user to run `/hardware-product-os:gate-review` before confirming any vendor checkout.
+Flag any project still at `G0/G1` or missing a `GO` memo in `product/reviews/`, and instruct the user to run `/hardware-product-os:check order` before confirming any vendor checkout.

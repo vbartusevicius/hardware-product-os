@@ -1,0 +1,29 @@
+{
+ "lcsc": "C66690",
+ "part": "Header-Male-2_54_2x2",
+ "polarised": false,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3",
+  "4": "contact 4"
+ },
+ "jlc": {
+  "package": "HDR-TH_4P-P2.54-V-M-R2-C2-S2.54-1",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.27, 1.27],
+   ["2", -1.27, -1.27],
+   ["3", 1.27, 1.27],
+   ["4", 1.27, -1.27]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C66690",
+  "sha256": "235dd44adbaf51551b9d34e63814bf274849fcafc57816023191333e402fef69",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

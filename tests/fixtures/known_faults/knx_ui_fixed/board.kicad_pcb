@@ -1,0 +1,381 @@
+(kicad_pcb (version 20241229)
+(footprint "gateway_fp:LED_WS2812B-MINI-V6_3.5x3.5mm"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "0f2bde6e-77ec-4e01-9f61-2e2cd3b4985e")
+		(at 6.9 -3.95 -90)
+		(descr "Worldsemi WS2812B-Mini-V6 addressable RGB LED, 3.5 x 3.5 x 1.9 mm, C-bent leads under the body, solder fillets at the sides. Worldsemi WS2812B-Mini-V6 datasheet V1.1 p.2 (top view, counter-clockwise): 1 VDD, 2 DOUT, 3 VSS at the chamfer, 4 DIN. EasyEDA numbers this part the same way (no pad map needed). Land pattern from datasheet p.2.")
+		(property "Reference" "D2"
+			(at -3.603599 0 0)
+			(layer "F.SilkS")
+			(uuid "9e139e94-d0ab-437c-a938-c40830032b93")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "RGB KNX"
+			(at -2.6 0 0)
+			(layer "F.Fab")
+			(uuid "e016e2da-bdc2-4782-ba71-05614ebcdd6b")
+			(effects
+				(font
+					(size 0.6 0.6)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91df0812-3046-4b2d-84c5-99e006a5038b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "07724378-2f77-474a-a6d9-6996fa61c294")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -2.4 -1.65)
+			(end -1.9 -1.65)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "3bc368f7-fffe-417d-8314-f5a583b938e6")
+		)
+		(fp_rect
+			(start -2.7 -1.95)
+			(end 2.7 1.95)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "8869c22d-2c4e-4af1-9759-de0b8c372357")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 -1.75) (xy 1.75 -1.75) (xy 1.75 0.95) (xy 0.95 1.75) (xy -1.75 1.75)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "16d74359-c547-43a5-860a-1f205bce723d")
+		)
+		(pad "1" smd oval
+			(at -1.565 -0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "+5V")
+			(uuid "8488bec1-a90e-40b3-add8-23097e1162eb")
+		)
+		(pad "2" smd oval
+			(at -1.565 0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN2")
+			(uuid "84ad816b-96c6-4a87-aea3-c64785200eab")
+		)
+		(pad "3" smd oval
+			(at 1.565 0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "7257ca07-0ed6-4ac4-b2f9-871da7360ad5")
+		)
+		(pad "4" smd oval
+			(at 1.565 -0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN1")
+			(uuid "becd812f-299c-4a1e-ae1a-c1bc0590e980")
+		)
+		(embedded_fonts no)
+		(model "hardware/circuits/lib/gateway_3d/LED_WS2812B-MINI-V6_3.5x3.5mm.step"
+			(offset
+				(xyz 0 -0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+(footprint "gateway_fp:LED_WS2812B-MINI-V6_3.5x3.5mm"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "7b19e712-7c96-4b41-a9b2-a1bf0cc687b3")
+		(at 11 -3.95 -90)
+		(descr "Worldsemi WS2812B-Mini-V6 addressable RGB LED, 3.5 x 3.5 x 1.9 mm, C-bent leads under the body, solder fillets at the sides. Worldsemi WS2812B-Mini-V6 datasheet V1.1 p.2 (top view, counter-clockwise): 1 VDD, 2 DOUT, 3 VSS at the chamfer, 4 DIN. EasyEDA numbers this part the same way (no pad map needed). Land pattern from datasheet p.2.")
+		(property "Reference" "D3"
+			(at 3.6036 -3.055952 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2724d9f6-6c59-42f3-8ea6-899a1ab99d93")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "RGB DALI"
+			(at -2.6 0 0)
+			(layer "F.Fab")
+			(uuid "24781698-94dd-41e9-bca2-7a344e4e9911")
+			(effects
+				(font
+					(size 0.6 0.6)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc02b30f-84da-42da-91ae-620a0eb4cc9d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b7dae4bb-dfe0-4e91-a0ba-7e3fb4aae00f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -2.4 -1.65)
+			(end -1.9 -1.65)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ca8c0d97-402a-4e95-aa95-29c0fa9df482")
+		)
+		(fp_rect
+			(start -2.7 -1.95)
+			(end 2.7 1.95)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "97db63f2-10de-4f40-9ea4-e95a35c5d0c1")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 -1.75) (xy 1.75 -1.75) (xy 1.75 0.95) (xy 0.95 1.75) (xy -1.75 1.75)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "3e88a1cf-bd07-48c9-9317-5a0446cdffe1")
+		)
+		(pad "1" smd oval
+			(at -1.565 -0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "+5V")
+			(uuid "0c65261f-0100-4e8b-ac15-99c48f81876b")
+		)
+		(pad "2" smd oval
+			(at -1.565 0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(uuid "9c06509b-dbad-4f7b-88da-be02bd42b903")
+		)
+		(pad "3" smd oval
+			(at 1.565 0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "98d79d7c-e235-4831-b7bb-43a26460b2d3")
+		)
+		(pad "4" smd oval
+			(at 1.565 -0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN2")
+			(uuid "49969b48-edc9-4334-8a0b-3fb77acdb824")
+		)
+		(embedded_fonts no)
+		(model "hardware/circuits/lib/gateway_3d/LED_WS2812B-MINI-V6_3.5x3.5mm.step"
+			(offset
+				(xyz 0 -0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+(footprint "gateway_fp:LED_WS2812B-MINI-V6_3.5x3.5mm"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "8360ec0f-f0fd-40b1-bbfa-0c5ca09d156c")
+		(at 2.8 -3.95 -90)
+		(descr "Worldsemi WS2812B-Mini-V6 addressable RGB LED, 3.5 x 3.5 x 1.9 mm, C-bent leads under the body, solder fillets at the sides. Worldsemi WS2812B-Mini-V6 datasheet V1.1 p.2 (top view, counter-clockwise): 1 VDD, 2 DOUT, 3 VSS at the chamfer, 4 DIN. EasyEDA numbers this part the same way (no pad map needed). Land pattern from datasheet p.2.")
+		(property "Reference" "D1"
+			(at 3.6036 -3.055952 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "eecef592-d776-420f-8395-83e145b4c9ce")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "RGB STATUS"
+			(at -2.6 0 0)
+			(layer "F.Fab")
+			(uuid "4e734233-e63b-4bca-b095-09a085b5c66e")
+			(effects
+				(font
+					(size 0.6 0.6)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8d813951-1850-4092-b30c-13b4e05fad61")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4ba65292-752f-4448-a5c4-96736979fd89")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -2.4 -1.65)
+			(end -1.9 -1.65)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f6499010-e1db-4dbb-a9ed-fe9fd7dedc76")
+		)
+		(fp_rect
+			(start -2.7 -1.95)
+			(end 2.7 1.95)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "c243bf1a-7826-4d80-bb42-c681067acd59")
+		)
+		(fp_poly
+			(pts
+				(xy -1.75 -1.75) (xy 1.75 -1.75) (xy 1.75 0.95) (xy 0.95 1.75) (xy -1.75 1.75)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "09b01924-b543-43bc-ac8b-496f40b622ef")
+		)
+		(pad "1" smd oval
+			(at -1.565 -0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "+5V")
+			(uuid "4f8d1b77-148e-4ed3-bc0a-6401c90d1ec6")
+		)
+		(pad "2" smd oval
+			(at -1.565 0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "LED_CHAIN1")
+			(uuid "7199f63d-969e-49e3-a4e1-bb7d4a3b2841")
+		)
+		(pad "3" smd oval
+			(at 1.565 0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "c32d9860-67ef-4280-bef9-23a971926a58")
+		)
+		(pad "4" smd oval
+			(at 1.565 -0.89 270)
+			(size 1.8 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "N$4")
+			(uuid "d7dcd09c-d2c5-4c9a-8996-1752f5d144de")
+		)
+		(embedded_fonts no)
+		(model "hardware/circuits/lib/gateway_3d/LED_WS2812B-MINI-V6_3.5x3.5mm.step"
+			(offset
+				(xyz 0 -0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+)

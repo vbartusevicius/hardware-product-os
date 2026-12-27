@@ -1,0 +1,28 @@
+{
+ "lcsc": "C106809",
+ "part": "X49SM8MSD2SI",
+ "polarised": false,
+ "pins": {
+  "1": "OSC1",
+  "2": "OSC2"
+ },
+ "jlc": {
+  "package": "HC-49S_L11.4-W4.8",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -4.553, 0.0],
+   ["2", 4.553, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C106809",
+  "sha256": "6e7d2d4116b38ecf854eb09bc31dda421ca7d8ab91492b81df9b5c4792783b41",
+  "pages": [
+   1
+  ]
+ },
+ "pad_tolerance_mm": {
+  "Crystal_SMD_HC49-SD": 0.35
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's. Our lands are placed differently from JLC's but still cover the leads."
+}

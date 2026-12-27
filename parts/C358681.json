@@ -1,0 +1,37 @@
+{
+ "lcsc": "C358681",
+ "part": "AO4266E",
+ "polarised": true,
+ "pins": {
+  "1": "S",
+  "2": "S",
+  "3": "S",
+  "4": "G",
+  "5": "D",
+  "6": "D",
+  "7": "D",
+  "8": "D"
+ },
+ "jlc": {
+  "package": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.905, 2.6],
+   ["2", -0.635, 2.6],
+   ["3", 0.635, 2.6],
+   ["4", 1.905, 2.6],
+   ["5", 1.905, -2.6],
+   ["6", 0.635, -2.6],
+   ["7", -0.635, -2.6],
+   ["8", -1.905, -2.6]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C358681",
+  "sha256": "c187b935eee5c2dbaaa69db0004174479cf9628daef2c83780e75fa57f2692c3",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

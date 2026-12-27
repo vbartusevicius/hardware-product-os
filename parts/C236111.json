@@ -1,0 +1,24 @@
+{
+ "lcsc": "C236111",
+ "part": "MMSZ5V6T1G",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SOD-123_L2.8-W1.8-LS3.7-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.692, 0.0],
+   ["2", 1.692, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C236111",
+  "sha256": "4a61e8bedacf28661047e3a8f7fcc73a7948be4c203b3cdb9595bd3fed0a303d",
+  "pages": [
+   1
+  ]
+ }
+}

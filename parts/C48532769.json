@@ -1,0 +1,43 @@
+{
+ "lcsc": "C48532769",
+ "part": "KH-FPC0_5-H1_2SMT-8P-QCHF",
+ "polarised": true,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3",
+  "4": "contact 4",
+  "5": "contact 5",
+  "6": "contact 6",
+  "7": "contact 7",
+  "8": "contact 8",
+  "9": "mounting tab",
+  "10": "mounting tab"
+ },
+ "jlc": {
+  "package": "FPC-SMD_8P-P0.50_KH-FPC0.5-H1.2SMT-8P-QCHF",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.75, -0.85],
+   ["2", -1.25, -0.85],
+   ["3", -0.75, -0.85],
+   ["4", -0.25, -0.85],
+   ["5", 0.25, -0.85],
+   ["6", 0.75, -0.85],
+   ["7", 1.25, -0.85],
+   ["8", 1.75, -0.85],
+   ["9", 3.7, 0.85],
+   ["10", -3.7, 0.85]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C48532769",
+  "sha256": "651f75866b7b1ec48e149809ffec1e9d5dee49c81f4263cd3cb50f1638490d6b",
+  "pages": [
+   1
+  ]
+ },
+ "joined": {
+  "10": "9"
+ }
+}

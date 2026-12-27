@@ -1,0 +1,38 @@
+{
+ "lcsc": "C16707",
+ "part": "G6S-2F DC5",
+ "polarised": true,
+ "pins": {
+  "1": "coil +",
+  "3": "NC (pole B)",
+  "4": "COM (pole B)",
+  "5": "NO (pole B)",
+  "8": "NO (pole A)",
+  "9": "COM (pole A)",
+  "10": "NC (pole A)",
+  "12": "coil -"
+ },
+ "jlc": {
+  "package": "RELAY-SMD_G6S-2F-TR",
+  "preview_date": "2026-12-27",
+  "pads": [
+   ["1", -5.08, 4.0],
+   ["3", 0.0, 4.0],
+   ["4", 2.54, 4.0],
+   ["5", 5.08, 4.0],
+   ["8", 5.08, -4.0],
+   ["9", 2.54, -4.0],
+   ["10", 0.0, -4.0],
+   ["12", -5.08, -4.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C16707",
+  "sha256": "8d407eb51f6694b8522f4e4fb975ef3727063c5529382b5617e6df74cf128627",
+  "pages": [
+   1,
+   2,
+   5
+  ]
+ }
+}

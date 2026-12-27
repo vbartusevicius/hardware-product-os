@@ -1,0 +1,44 @@
+{
+ "lcsc": "C471473",
+ "part": "B6B-ZR-SM4-TF(LF)(SN)",
+ "polarised": true,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3",
+  "4": "contact 4",
+  "5": "contact 5",
+  "6": "contact 6",
+  "7": "mounting tab",
+  "8": "mounting tab"
+ },
+ "jlc": {
+  "package": "CONN-SMD_6P-P1.50_JST_B6B-ZR-SM4-TF-LF-SN",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -3.75, 1.275],
+   ["2", -2.25, 1.275],
+   ["3", -0.75, 1.275],
+   ["4", 0.75, 1.275],
+   ["5", 2.25, 1.275],
+   ["6", 3.75, 1.275],
+   ["7", 5.8, -1.275],
+   ["8", -5.8, -1.275]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C471473",
+  "sha256": "dca8bb405d28e28b3f2f5c33a282b7a53851d18664772fe76c3c35fc033a2d17",
+  "pages": [
+   3
+  ]
+ },
+ "pad_to_pin": {
+  "JST_B6B-ZR-SM4-TF": {
+   "MP": "7"
+  }
+ },
+ "joined": {
+  "8": "7"
+ }
+}

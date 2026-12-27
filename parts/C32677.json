@@ -1,0 +1,27 @@
+{
+ "lcsc": "C32677",
+ "part": "PSM712-LF-T7",
+ "polarised": true,
+ "pins": {
+  "1": "line 1",
+  "2": "line 2",
+  "3": "common"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.101, 0.95],
+   ["2", 1.101, -0.95],
+   ["3", -1.101, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C32677",
+  "sha256": "a3a92d04a81e2da531b9b41e0cccef41b9e3797f970d1869f2db96148f4ab233",
+  "pages": [
+   1,
+   5
+  ]
+ }
+}

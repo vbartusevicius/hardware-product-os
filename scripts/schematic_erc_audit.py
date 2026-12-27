@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static pre-layout electrical & schematic ERC auditor for KiCad .net netlists.
 
-Zero external dependencies (pure Python stdlib S-expression parser) so it runs
+Zero external dependencies (stdlib plus this folder's parts library) so it runs
 inside any repo's Docker container, CI pipeline, or pre-spend adversarial audit
 immediately after circuit/netlist generation — BEFORE spending time on PCB
 placement, autorouting, or EVT procurement.
@@ -40,6 +40,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from jlc_cpl_audit import load_part  # noqa: E402
+
 
 @dataclass(frozen=True)
 class CompInfo:
@@ -53,7 +57,7 @@ class CompInfo:
 
 @dataclass(frozen=True)
 class Finding:
-    severity: str  # "FAIL" | "WARN"
+    severity: str  # "FAIL" | "WARN" | "NOT CHECKED"
     code: str
     subject: str
     detail: str
@@ -295,6 +299,15 @@ def _resistor_max_watts(fp: str) -> float | None:
     return None
 
 
+def _relay_coil_pins(c: CompInfo, pins: dict[str, str]) -> list[str]:
+    """Coil pins by name (A1/A2), else from the part's verified library record."""
+    if "A1" in pins and "A2" in pins:
+        return ["A1", "A2"]
+    record = load_part(c.lcsc) if c.lcsc else None
+    names = (record or {}).get("pins", {})
+    return [p for p, name in names.items() if name.lower().startswith("coil") and p in pins]
+
+
 def _build_indexes(
     nets: dict[str, list[tuple[str, str]]],
 ) -> tuple[dict[tuple[str, str], str], dict[str, dict[str, str]]]:
@@ -313,6 +326,8 @@ def _build_indexes(
 
 def audit_netlist(path: Path, vbat_max: float = 28.0) -> list[Finding]:
     comps, nets = parse_kicad_netlist(path)
+    if not comps or not nets:
+        raise ValueError(f"No components or nets in {path}: nothing was checked")
     pin_to_net, comp_pins = _build_indexes(nets)
     findings: list[Finding] = []
 
@@ -484,11 +499,23 @@ def audit_netlist(path: Path, vbat_max: float = 28.0) -> list[Finding]:
     for ref, c in comps.items():
         txt = _comp_text(c)
         is_mag_buzzer = ref.startswith("BZ") and any(k in txt for k in ("MLT-5020", "MLT-7525", "MLT-8530", "MAGNETIC", "C94598"))
-        is_relay = ref.startswith("K") and any(k in txt for k in ("G6K", "G5V", "RELAY", "SRD", "TQ2"))
+        is_relay = re.match(r"^K\d", ref) is not None
         if not (is_mag_buzzer or is_relay):
             continue
         pins = comp_pins.get(ref, {})
-        coil_nets = list(pins.values()) if is_mag_buzzer else [pins[p] for p in ("1", "8", "A1", "A2") if p in pins]
+        if is_mag_buzzer:
+            coil_nets = list(pins.values())
+        else:
+            coil_nets = [pins[p] for p in _relay_coil_pins(c, pins)]
+            if len(coil_nets) != 2:
+                findings.append(Finding(
+                    "NOT CHECKED",
+                    "RELAY_COIL_PINS_UNKNOWN",
+                    ref,
+                    f"Coil pins of relay {ref} ({c.value}, {c.lcsc or 'no LCSC number'}) are not known, so its driver and flyback "
+                    "diode were not checked. Add a verified record with the coil pins named to parts/.",
+                ))
+                continue
         for cn in coil_nets:
             if _is_gnd(cn) or _is_logic_rail(cn):
                 continue
@@ -653,26 +680,32 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", action="store_true", help="Emit machine-readable JSON report")
     args = ap.parse_args(argv)
 
-    findings = audit_netlist(args.netlist, vbat_max=args.vbat_max)
+    try:
+        findings = audit_netlist(args.netlist, vbat_max=args.vbat_max)
+    except (OSError, ValueError) as exc:
+        print(f"ERC ERROR: {exc}", file=sys.stderr)
+        return 2
     fails = [f for f in findings if f.severity == "FAIL"]
     warns = [f for f in findings if f.severity == "WARN"]
+    unchecked = [f for f in findings if f.severity == "NOT CHECKED"]
 
     if args.json:
         print(json.dumps({
             "netlist": str(args.netlist),
             "fail_count": len(fails),
             "warn_count": len(warns),
+            "not_checked_count": len(unchecked),
             "findings": [f.__dict__ for f in findings],
         }, indent=2))
     else:
         if not findings:
-            print(f"PASS: {args.netlist.name} — 0 schematic ERC blocker findings.")
+            print(f"PASS: {args.netlist.name} — 0 findings from the 8 blocker rules (not a full schematic review).")
         else:
             for f in findings:
                 print(f"[{f.severity}] {f.code} @ {f.subject}: {f.detail}")
-            print(f"\nSummary: {len(fails)} FAIL, {len(warns)} WARN")
+            print(f"\nSummary: {len(fails)} FAIL, {len(warns)} WARN, {len(unchecked)} NOT CHECKED")
 
-    return 1 if fails else 0
+    return 1 if fails else 3 if unchecked else 0
 
 
 if __name__ == "__main__":

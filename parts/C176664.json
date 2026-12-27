@@ -1,0 +1,26 @@
+{
+ "lcsc": "C176664",
+ "part": "VEJ101M1ETR-0607",
+ "polarised": true,
+ "pins": {
+  "1": "+",
+  "2": "-"
+ },
+ "jlc": {
+  "package": "CAP-SMD_BD6.3-L6.6-W6.6-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 2.555, 0.0],
+   ["2", -2.555, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C176664",
+  "sha256": "60e88cdf27cb3b66ac076c3f14d54f0a87d5aa586bbfb956ac92035f71075491",
+  "pages": [
+   1,
+   2
+  ]
+ },
+ "notes": "Polarity: the chamfered side of the base is positive; JLC draws the chamfer at pad 1."
+}

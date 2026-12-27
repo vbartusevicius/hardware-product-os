@@ -1,0 +1,35 @@
+{
+ "lcsc": "C7394037",
+ "part": "SN74LVC2G17DBVR (UMW)",
+ "polarised": true,
+ "pins": {
+  "1": "INA",
+  "2": "GND",
+  "3": "INB",
+  "4": "Y2",
+  "5": "VCC",
+  "6": "Y1"
+ },
+ "jlc": {
+  "package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "preview_date": "2026-12-27",
+  "pads": [
+   ["1", 1.35, 0.95],
+   ["2", 1.35, 0.0],
+   ["3", 1.35, -0.95],
+   ["4", -1.35, -0.95],
+   ["5", -1.35, 0.0],
+   ["6", -1.35, 0.95]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C7394037",
+  "sha256": "c63acfdb17d496d5942cc262702cc1aa791ef6bbe2b6adaf10496db78c28f2bb",
+  "pages": [
+   1,
+   2,
+   10,
+   12
+  ]
+ }
+}

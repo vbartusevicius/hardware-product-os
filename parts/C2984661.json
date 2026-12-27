@@ -1,0 +1,36 @@
+{
+ "lcsc": "C2984661",
+ "part": "TCRT5000",
+ "polarised": true,
+ "pins": {
+  "1": "LED anode",
+  "2": "LED cathode",
+  "3": "emitter",
+  "4": "collector"
+ },
+ "jlc": {
+  "package": "OPTO-TH_TCRT5000",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 2.75, -1.27],
+   ["2", 2.75, 1.27],
+   ["3", -2.75, 1.27],
+   ["4", -2.75, -1.27]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C2984661",
+  "sha256": "03388f43b5f757d81c0b30c01b654440615fd95da90f1e8d4e05a5e27418d125",
+  "pages": [
+   1,
+   4
+  ]
+ },
+ "pad_to_pin": {
+  "Vishay_TCRT5000_Clips": {
+   "3": "4",
+   "4": "3"
+  }
+ },
+ "notes": "Datasheet has no pin numbers. The body chamfer marks the LED side in the datasheet (top view) and in JLC's footprint."
+}

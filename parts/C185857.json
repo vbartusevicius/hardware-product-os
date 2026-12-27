@@ -1,0 +1,36 @@
+{
+ "lcsc": "C185857",
+ "part": "UCC27524ADR",
+ "polarised": true,
+ "pins": {
+  "1": "ENA",
+  "2": "INA",
+  "3": "GND",
+  "4": "INB",
+  "5": "OUTB",
+  "6": "VDD",
+  "7": "OUTA",
+  "8": "ENB"
+ },
+ "jlc": {
+  "package": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.905, 2.6],
+   ["2", -0.635, 2.6],
+   ["3", 0.635, 2.6],
+   ["4", 1.905, 2.6],
+   ["5", 1.905, -2.6],
+   ["6", 0.635, -2.6],
+   ["7", -0.635, -2.6],
+   ["8", -1.905, -2.6]
+  ]
+ },
+ "datasheet": {
+  "source": "https://www.ti.com/lit/ds/symlink/ucc27524a.pdf",
+  "sha256": "34474a6543d4b91d6d5fa6b8e6c9f437fbcb0eac34b0cbcfeac1b547cde8dfeb",
+  "pages": [
+   3
+  ]
+ }
+}

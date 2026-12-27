@@ -1,0 +1,24 @@
+{
+ "lcsc": "C2044314",
+ "part": "SRN6045TA-220M",
+ "polarised": false,
+ "pins": {
+  "1": "winding",
+  "2": "winding"
+ },
+ "jlc": {
+  "package": "IND-SMD_L6.0-W6.0",
+  "preview_date": "2026-12-27",
+  "pads": [
+   ["1", -2.5, 0.0],
+   ["2", 2.5, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C2044314",
+  "sha256": "bc844eb870766b1b06abeddabc546c35566e7c7187d68d64d95d818352d33953",
+  "pages": [
+   1
+  ]
+ }
+}

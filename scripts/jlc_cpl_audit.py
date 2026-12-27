@@ -13,6 +13,13 @@ Catches the 4 classic board-killing JLCPCB PCBA defects:
   4. Footprint size / pad-count / centroid traps (undersized custom DO-218AB or 6x5 WSON-8,
      2-pad switch stubs for 4-pad switches, and edge-origin connectors like HRO TYPE-C-31-M-12
      whose KiCad origin sits 1.5 mm away from the JLCPCB pick-and-place centroid).
+  5. Parts that need a board cut-out the footprint lacks, and mirrored pad numbering.
+
+A part this script has no reference for is reported as NOT CHECKED, never as a pass. Each part needs
+a verified record in parts/<LCSC>.json (every pad is compared with JLC's own, see parts/README.md), or a known
+footprint size AND a known Pin-1 orientation in the tables below; 2-pad chip R/C/L/FB/F on a standard size need only the size.
+
+Exit codes: 0 = PASS (every part checked), 1 = FAIL, 2 = usage error, 3 = NOT CHECKED (blocks a release too).
 
 Usage:
     python3 jlc_cpl_audit.py path/to/board.kicad_pcb path/to/bom_jlc.csv path/to/cpl_jlc.csv [--json]
@@ -49,6 +56,7 @@ class FootprintInfo:
     y: float
     rot: float
     pads: tuple[PadInfo, ...]
+    has_cutout: bool = False  # footprint carries an NPTH pad or Edge.Cuts shape
 
     def pad_world_xy(self, pad: PadInfo) -> tuple[float, float]:
         """Convert KiCad footprint-local pad (lx, ly) to world (wx, wy) in Y-down KiCad coords."""
@@ -211,6 +219,7 @@ def parse_kicad_pcb_footprints(pcb_path: Path) -> dict[str, FootprintInfo]:
                 y=fy,
                 rot=frot,
                 pads=tuple(pads),
+                has_cutout="np_thru_hole" in tokens or '"Edge.Cuts"' in tokens,
             )
     return fps
 
@@ -238,7 +247,8 @@ JLC_NATIVE_PIN1_BY_LCSC: dict[str, tuple[tuple[str, ...], float, float, str]] = 
     "C75176":   (("1",), +0.707, +0.707, "PESD2CAN SOT-23"),
     # SOT-23-5 / SOT-23-6 (JLC 0 deg: Pin 1 = bottom-left)
     "C51118":   (("1",), -0.707, +0.707, "AP2112K-3.3 SOT-23-5"),
-    "C78988":   (("1",), -0.707, +0.707, "SY8089AAAC 2A Buck SOT-23-5"),
+    # C78988 was listed bottom-left until 2026-12-27; JLC's own land pattern has Pin 1 bottom-right.
+    "C78988":   (("1",), +0.707, +0.707, "SY8089AAAC 2A Buck SOT-23-5 (Pin1 BR at JLC rot=0)"),
     "C7519":    (("1",), -0.707, +0.707, "USBLC6-2SC6 SOT-23-6"),
     # Diodes SMA / SOD-123 (JLC 0 deg: Pin 1 Cathode = left, Pin 2 Anode = right)
     "C2099":    (("1",), -1.0, 0.0, "1N4148W SOD-123"),
@@ -251,7 +261,8 @@ JLC_NATIVE_PIN1_BY_LCSC: dict[str, tuple[tuple[str, ...], float, float, str]] = 
     "C2982926": (("A1", "1"), -0.707, +0.707, "Omron G6K-2F-Y (horizontal at JLC rot=0, A1 BL)"),
     "C9363":    (("1",), -0.707, -0.707, "Pulse HX1188NLT (vertical at JLC rot=0, Pin1 TL)"),
     "C621425":  (("1",), -0.707, +0.707, "LAN8742AI VQFN-24 (Pin1 BL at JLC rot=0)"),
-    "C2890036": (("1",), +0.707, +0.707, "SK6805-EC20 (+ VDD Pin1 BR at JLC rot=0)"),
+    "C2832662": (("1",), -0.707, +0.707, "MD25Q128SIG SOIC-8-208mil (Pin1 BL at JLC rot=0)"),
+    "C485688":  (("1",), +0.821, +0.570, "AOD2544 TO-252 (Pin1 BR at JLC rot=0)"),
     "C97522":   (("1",), -0.707, +0.707, "W25Q256JVEIQ WSON-8 8x6 (vertical Pin1 BL at JLC rot=0)"),
     "C97521":   (("1",), -0.707, +0.707, "W25Q128JVSIQ Basic SOIC-8-208mil (Pin1 BL at JLC rot=0)"),
     "C471870":  (("1",), -0.707, +0.707, "TS3A24159DRCR VSON-10 (Pin1 BL at JLC rot=0)"),
@@ -275,7 +286,105 @@ PACKAGE_SANITY_BY_LCSC: dict[str, tuple[int, float, float, str]] = {
     "C730142":  (100, 15.0, 16.5, "STM32H723VGT6 LQFP-100 (100 pads)"),
     "C2913206": (65, 14.0, 15.5, "ESP32-S3-MINI-1-N8 65-pad LGA (must model all 65 pads incl. thermal array)"),
     "C78988":   (5, 2.3, 3.3, "SY8089AAAC 2A Buck SOT-23-5 (5 pads)"),
+    "C94598":   (2, 2.0, 6.0, "MLT-5020 5x5 mm SMD buzzer (pads within 2.5 mm of centre)"),
 }
+
+# Parts that sit in a hole in the board and cannot be soldered to a flat footprint.
+NEEDS_BOARD_CUTOUT_BY_LCSC: dict[str, str] = {
+    "C22371519": "WS2812B-MINI-V3J: straight leads; EasyEDA footprint has a board cut-out "
+                 "(found in esp-measurement-platform and knx-dali-gateway, 2026-12-27)",
+}
+
+# Pads 1..N run counter-clockwise seen from the component side (value: pad order).
+CCW_PADS_BY_LCSC: dict[str, tuple[str, ...]] = {
+    "C22371519": ("1", "2", "3", "4"),  # WS2812B-MINI-V3J
+}
+
+# 2-pad chip packages: allowed pad centre-to-centre span in mm (reflow and hand-solder lands).
+CHIP_SPAN_MM: dict[str, tuple[float, float]] = {
+    "0402": (0.8, 1.3), "0603": (1.3, 2.0), "0805": (1.6, 2.5), "1206": (2.6, 3.6), "1210": (2.6, 3.6),
+    "1812": (3.8, 5.0), "2010": (4.3, 5.4), "2512": (5.5, 7.0),
+}
+
+
+PARTS_DIR = Path(__file__).resolve().parent.parent / "parts"
+PAD_TOLERANCE_MM = 0.3
+
+
+def load_part(lcsc: str) -> dict[str, Any] | None:
+    """Library record of a part, or None. It counts only with JLC's own pads and a datasheet pinout.
+
+    An unpolarised two-terminal part needs no pinout, but its record must say so (datasheet.not_needed).
+    """
+    path = PARTS_DIR / f"{lcsc}.json"
+    if not re.fullmatch(r"C\d+", lcsc) or not path.is_file():
+        return None
+    part = json.loads(path.read_text(encoding="utf-8"))
+    jlc, sheet = part["jlc"], part["datasheet"]
+    symmetric = sheet.get("not_needed") and not part["polarised"] and len({p[0] for p in jlc["pads"]}) == 2
+    return part if (jlc.get("preview_date") or jlc.get("library_date")) and (sheet.get("pages") or symmetric) else None
+
+
+def _centred(pads: list[tuple[str, float, float]]) -> dict[str, list[tuple[float, float]]]:
+    """Positions of each pin's pads, relative to the middle of all pins."""
+    by_number: dict[str, list[tuple[float, float]]] = {}
+    for n, x, y in pads:
+        by_number.setdefault(n, []).append((x, y))
+    mean = {n: (sum(x for x, _ in v) / len(v), sum(y for _, y in v) / len(v)) for n, v in by_number.items()}
+    cx = (min(x for x, _ in mean.values()) + max(x for x, _ in mean.values())) / 2
+    cy = (min(y for _, y in mean.values()) + max(y for _, y in mean.values())) / 2
+    return {n: [(x - cx, y - cy) for x, y in v] for n, v in by_number.items()}
+
+
+def _distance(a: list[tuple[float, float]], b: list[tuple[float, float]]) -> float:
+    """Worst distance between two sets of pads of one pin; the middles if one side splits the pin differently."""
+    if len(a) != len(b):
+        a, b = ([(sum(x for x, _ in s) / len(s), sum(y for _, y in s) / len(s))] for s in (a, b))
+    return max(min(math.dist(p, q) for q in t) for s, t in ((a, b), (b, a)) for p in s)
+
+
+def _pad_errors(fp: FootprintInfo, cpl_rot: float, part: dict[str, Any]) -> list[str]:
+    """Pads of the real board that do not lie under the same pin of the part as JLC will place it."""
+    name = fp.lib_id.split(":")[-1]
+    pin_of = part.get("pad_to_pin", {}).get(name, {})  # null: a pad the part has no lead for
+    joined = part.get("joined", {})  # pins that are one terminal inside the part
+    tolerance = part.get("pad_tolerance_mm", {}).get(name, PAD_TOLERANCE_MM)
+    view = -1 if fp.layer == "Bottom" else 1  # JLC's bottom view is mirrored in X
+    world = [(pin_of.get(p.number, p.number), *fp.pad_world_xy(p)) for p in fp.pads if p.number]
+    world = [(joined.get(n, n), x, y) for n, x, y in world if n]
+    if not world:
+        return ["footprint has no numbered pads"]
+    ours = _centred([(n, view * x, y) for n, x, y in world])
+    jlc = _centred([(joined.get(n, n), *_rotate_ccw_ydown(x, y, cpl_rot)) for n, x, y in part["jlc"]["pads"]])
+    if set(ours) != set(jlc):
+        return [f"pins {sorted(set(ours) ^ set(jlc))} exist on only one of our footprint and JLC's"]
+
+    def off(sign: int) -> list[str]:
+        dist = {n: _distance(v, [(sign * x, sign * y) for x, y in jlc[n]]) for n, v in ours.items()}
+        return [f"pin {n} ({part['pins'].get(n, '?')}) is {d:.2f} mm off" for n, d in sorted(dist.items()) if d > tolerance]
+
+    errors = off(1)
+    return [] if errors and not part["polarised"] and not off(-1) else errors
+
+
+def _is_checked_chip(ref: str, fp: FootprintInfo) -> bool:
+    """Unpolarised 2-pad chip part on a standard size whose copper has that size."""
+    name = fp.lib_id.split(":")[-1]
+    size = re.match(r"(?:R|C|L|FB|Fuse|F)_(\d{4})(?!\d)", name)
+    if not re.match(r"(?:R|C|L|FB|F)\d", ref) or not size or size.group(1) not in CHIP_SPAN_MM or len(fp.pads) != 2:
+        return False
+    lo, hi = CHIP_SPAN_MM[size.group(1)]
+    return lo <= max(fp.pad_span_local()) <= hi
+
+
+def _pads_run_ccw(fp: FootprintInfo, order: tuple[str, ...]) -> bool | None:
+    """Winding seen from the component side; None if a pad is missing. File coords are Y-down."""
+    by_number = {p.number: (p.lx, -p.ly) for p in fp.pads}
+    if any(n not in by_number for n in order):
+        return None
+    pts = [by_number[n] for n in order]
+    area = sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]))
+    return (area > 0) != (fp.layer == "Bottom")  # KiCad stores B.Cu pads already mirrored
 
 
 def _parse_mm(val: str) -> float:
@@ -335,6 +444,8 @@ def audit_jlc_release(
     cpl = _load_cpl(cpl_path)
 
     findings: list[dict[str, str]] = []
+    unchecked: dict[str, dict[str, Any]] = {}
+    fully_checked = 0
 
     # 0. Duplicate LCSC part number split across multiple BOM rows (triggers JLCPCB matching warnings)
     for lcsc, cnt in sorted(lcsc_rows.items()):
@@ -370,6 +481,35 @@ def audit_jlc_release(
         # 2. Layer match
         if fp.layer != cpl_layer:
             findings.append({"severity": "FAIL", "ref": ref, "check": "layer_mismatch", "detail": f"PCB is {fp.layer}, CPL says {cpl_layer}"})
+
+        # Coverage: what this script has no reference for must be visible and must block
+        missing = []
+        part = load_part(lcsc)
+        if part:
+            errors = _pad_errors(fp, cpl_rot, part)
+            if errors:
+                findings.append({"severity": "FAIL", "ref": ref, "check": "pad_positions",
+                                 "detail": f"{lcsc} ({part['part']}, {fp.layer}) at CPL rot={cpl_rot:.0f} deg on {fp.lib_id}: {'; '.join(errors)}"})
+        elif not _is_checked_chip(ref, fp):
+            if lcsc not in PACKAGE_SANITY_BY_LCSC:
+                missing.append("footprint size")
+            if lcsc not in JLC_NATIVE_PIN1_BY_LCSC:
+                missing.append("orientation")
+            elif not any(p.number in JLC_NATIVE_PIN1_BY_LCSC[lcsc][0] for p in fp.pads):
+                missing.append("orientation (footprint has no Pin-1 pad)")
+        if missing:
+            entry = unchecked.setdefault(f"{lcsc}|{fp.lib_id}", {
+                "lcsc": lcsc, "comment": comment, "footprint": fp.lib_id, "refs": [], "missing": missing})
+            entry["refs"].append(ref)
+        else:
+            fully_checked += 1
+
+        if lcsc in NEEDS_BOARD_CUTOUT_BY_LCSC and not fp.has_cutout:
+            findings.append({"severity": "FAIL", "ref": ref, "check": "missing_board_cutout",
+                             "detail": f"{lcsc} ({NEEDS_BOARD_CUTOUT_BY_LCSC[lcsc]}): footprint {fp.lib_id} has none"})
+        if lcsc in CCW_PADS_BY_LCSC and _pads_run_ccw(fp, CCW_PADS_BY_LCSC[lcsc]) is not True:
+            findings.append({"severity": "FAIL", "ref": ref, "check": "mirrored_footprint",
+                             "detail": f"{lcsc}: pads {'-'.join(CCW_PADS_BY_LCSC[lcsc])} must run counter-clockwise from the component side in {fp.lib_id}"})
 
         # 3. Detect classic KiCad B.Cu raw-180 bug on un-offset parts (resistors/caps/ICs with rot=180 in KiCad)
         if fp.layer == "Bottom" and abs((fp.rot % 360.0) - 180.0) < 1.0 and lcsc not in JLC_NATIVE_PIN1_BY_LCSC:
@@ -457,9 +597,12 @@ def audit_jlc_release(
 
     fails = [f for f in findings if f["severity"] == "FAIL"]
     return {
-        "verdict": "PASS" if not fails else "FAIL",
-        "checked_parts": len(set(bom) & set(cpl)),
+        "verdict": "FAIL" if fails else "NOT CHECKED" if unchecked or not fully_checked else "PASS",
+        "total_parts": len(set(bom) | set(cpl)),
+        "checked_parts": fully_checked,
+        "not_checked_parts": sum(len(u["refs"]) for u in unchecked.values()),
         "fail_count": len(fails),
+        "not_checked": list(unchecked.values()),
         "findings": findings,
     }
 
@@ -477,10 +620,13 @@ def main(argv: list[str]) -> int:
     if args.as_json:
         print(json.dumps(result, indent=2))
     else:
-        print(f"# JLCPCB PCBA & CPL Audit — Verdict: `{result['verdict']}` ({result['checked_parts']} parts, {result['fail_count']} FAILs)")
+        print(f"# JLCPCB PCBA & CPL Audit — Verdict: `{result['verdict']}` ({result['fail_count']} FAILs, "
+              f"{result['checked_parts']}/{result['total_parts']} parts fully checked, {result['not_checked_parts']} NOT CHECKED)")
         for f in result["findings"]:
             print(f"- [{f['severity']}] {f['ref']} ({f['check']}): {f['detail']}")
-    return 0 if result["verdict"] == "PASS" else 1
+        for u in result["not_checked"]:
+            print(f"- [NOT CHECKED] {','.join(u['refs'])} {u['lcsc']} {u['comment']} on {u['footprint']}: no reference for {', '.join(u['missing'])}")
+    return {"PASS": 0, "FAIL": 1}.get(result["verdict"], 3)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+{
+ "lcsc": "C84256",
+ "part": "FC-2012HRK-620D",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "LED0805-RD",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.1, 0.0],
+   ["2", 1.1, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C84256",
+  "sha256": "3a6caf350b15816633bfee4b063cc7ad5a3f337d32b0366817f95e4b7b77eb76",
+  "pages": [
+   2
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}

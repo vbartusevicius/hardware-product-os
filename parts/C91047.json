@@ -1,0 +1,26 @@
+{
+ "lcsc": "C91047",
+ "part": "SWPA6045S221MT",
+ "polarised": false,
+ "pins": {
+  "1": "terminal",
+  "2": "terminal"
+ },
+ "jlc": {
+  "package": "IND-SMD_L6.0-W6.0_SWPA6045S",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -2.603, 0.0],
+   ["2", 2.603, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C91047",
+  "not_needed": "unpolarised two-terminal part; value and rating not checked",
+  "pages": []
+ },
+ "pad_tolerance_mm": {
+  "L_Sunlord_SWPA6045S": 0.4
+ },
+ "notes": "Our lands are placed differently from JLC's but still cover the leads."
+}

@@ -1,0 +1,32 @@
+{
+ "lcsc": "C7525409",
+ "part": "SGM61410XN6G(TOKMAS)",
+ "polarised": true,
+ "pins": {
+  "1": "BST",
+  "2": "GND",
+  "3": "FB",
+  "4": "EN",
+  "5": "VIN",
+  "6": "SW"
+ },
+ "jlc": {
+  "package": "TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.2, 0.95],
+   ["2", 1.2, 0.0],
+   ["3", 1.2, -0.95],
+   ["4", -1.2, -0.95],
+   ["5", -1.2, 0.0],
+   ["6", -1.2, 0.95]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C7525409",
+  "sha256": "c8d14275d0c009a23d0069858388ac5bb48861d855d3108a3cf1b7d76e890061",
+  "pages": [
+   2
+  ]
+ }
+}

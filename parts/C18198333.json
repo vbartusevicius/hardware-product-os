@@ -1,0 +1,22 @@
+{
+ "lcsc": "C18198333",
+ "part": "1812L150/33GR",
+ "polarised": false,
+ "pins": {
+  "1": "terminal",
+  "2": "terminal"
+ },
+ "jlc": {
+  "package": "F1812",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", -1.853, 0.0],
+   ["2", 1.853, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C18198333",
+  "not_needed": "unpolarised two-terminal part; value and rating not checked",
+  "pages": []
+ }
+}

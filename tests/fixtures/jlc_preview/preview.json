@@ -1,0 +1,669 @@
+[
+ {
+  "ref": "X1",
+  "lcsc": "C113967",
+  "comment": "SMAJ36A",
+  "footprint": "D_SMA",
+  "side": "Top",
+  "x": 12.523,
+  "y": -10.575,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -2.0,
+   0.0
+  ],
+  "source": "main.kicad_pcb:D1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SMA_L4.3-W2.6-LS5.2-RD",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.2,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X2",
+  "lcsc": "C47546",
+  "comment": "BAT54S",
+  "footprint": "SOT-23",
+  "side": "Top",
+  "x": 27.5,
+  "y": -10.525,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -0.938,
+   -0.95
+  ],
+  "source": "main.kicad_pcb:D10",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "cpl_correction": 180,
+   "pad_error_mm": 0.16,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X3",
+  "lcsc": "C2480",
+  "comment": "SS14",
+  "footprint": "D_SMA",
+  "side": "Top",
+  "x": 42.523,
+  "y": -10.575,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -2.0,
+   0.0
+  ],
+  "source": "main.kicad_pcb:D14",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SMA_L4.2-W2.6-LS5.0-RD_1",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.04,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X4",
+  "lcsc": "C16015",
+  "comment": "SS36",
+  "footprint": "D_SMA",
+  "side": "Top",
+  "x": 57.523,
+  "y": -10.575,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -2.0,
+   0.0
+  ],
+  "source": "main.kicad_pcb:D2",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SMA_L4.3-W2.6-LS5.2-RD",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.2,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X5",
+  "lcsc": "C148216",
+  "comment": "SMAJ15A",
+  "footprint": "D_SMA",
+  "side": "Top",
+  "x": 72.522,
+  "y": -10.575,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -2.0,
+   0.0
+  ],
+  "source": "main.kicad_pcb:D8",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SMA_L4.3-W2.6-LS5.2-RD",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.2,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X6",
+  "lcsc": "C49318488",
+  "comment": "1.1A",
+  "footprint": "Fuse_2920_7451Metric",
+  "side": "Top",
+  "x": 12.5,
+  "y": -22.155,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -3.387,
+   0.0
+  ],
+  "source": "main.kicad_pcb:F1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "F2920",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.09,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X7",
+  "lcsc": "C16707",
+  "comment": "G6S-2F DC5",
+  "footprint": "Relay_DPDT_Omron_G6S-2F_2A",
+  "side": "Top",
+  "x": 27.5,
+  "y": -25.605,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -4.0,
+   -5.08
+  ],
+  "source": "main.kicad_pcb:K1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "RELAY-SMD_G6S-2F-TR",
+   "cpl_correction": 270,
+   "pad_error_mm": 0.0,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X8",
+  "lcsc": "C2044314",
+  "comment": "22uH",
+  "footprint": "L_Sunlord_SWPA6045S",
+  "side": "Top",
+  "x": 42.5,
+  "y": -22.425,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -2.25,
+   0.0
+  ],
+  "source": "main.kicad_pcb:L1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "IND-SMD_L6.0-W6.0",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.25,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X9",
+  "lcsc": "C20526",
+  "comment": "MMBT3904",
+  "footprint": "SOT-23",
+  "side": "Top",
+  "x": 57.5,
+  "y": -20.875,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -0.938,
+   -0.95
+  ],
+  "source": "main.kicad_pcb:Q1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "cpl_correction": 180,
+   "pad_error_mm": 0.06,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X10",
+  "lcsc": "C231329",
+  "comment": "RESTART",
+  "footprint": "SW_SPST_B3U-1000P",
+  "side": "Top",
+  "x": 72.5,
+  "y": -20.825,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -1.7,
+   0.0
+  ],
+  "source": "main.kicad_pcb:SW1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "KEY-SMD_B3U-1000PM",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.0,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X11",
+  "lcsc": "C44377",
+  "comment": "TPS54360DDAR",
+  "footprint": "TI_SO-PowerPAD-8_ThermalVias",
+  "side": "Top",
+  "x": 12.5,
+  "y": -44.19,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -2.7,
+   -1.905
+  ],
+  "source": "main.kicad_pcb:U1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL-EP2.0",
+   "cpl_correction": 270,
+   "pad_error_mm": 0.07,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X12",
+  "lcsc": "C42379244",
+  "comment": "EL357N",
+  "footprint": "Everlight_EL357N_SOP-4",
+  "side": "Top",
+  "x": 27.5,
+  "y": -43.525,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -3.3,
+   -1.27
+  ],
+  "source": "main.kicad_pcb:U10",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-TL",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.0,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X13",
+  "lcsc": "C2870609",
+  "comment": "TCA9534DWR",
+  "footprint": "TI_TCA9534DWR_SOIC-16",
+  "side": "Top",
+  "x": 42.5,
+  "y": -47.175,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -4.445,
+   4.75
+  ],
+  "source": "main.kicad_pcb:U4",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOIC-16_L10.3-W7.5-P1.27-LS10.3-BL",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.0,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X14",
+  "lcsc": "C7484",
+  "comment": "74AHCT1G125",
+  "footprint": "SOT-23-5",
+  "side": "Top",
+  "x": 57.5,
+  "y": -43.2,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -1.138,
+   -0.95
+  ],
+  "source": "main.kicad_pcb:U5",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "cpl_correction": 180,
+   "pad_error_mm": 0.16,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X15",
+  "lcsc": "C7394037",
+  "comment": "SN74LVC2G17",
+  "footprint": "TI_SN74LVC2G17_SOT-23-6",
+  "side": "Top",
+  "x": 72.5,
+  "y": -42.825,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   1.35,
+   0.95
+  ],
+  "source": "main.kicad_pcb:U6",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.0,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X16",
+  "lcsc": "C52941386",
+  "comment": "WS2812B-MINI-V6",
+  "footprint": "LED_WS2812B-MINI-V6",
+  "side": "Top",
+  "x": 12.5,
+  "y": -61.825,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -1.565,
+   -0.89
+  ],
+  "source": "board.kicad_pcb:D1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "LED-SMD_4P-L3.5-W3.5-TL_WS2812B",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.07,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X17",
+  "lcsc": "C2890036",
+  "comment": "SK6805-EC20",
+  "footprint": "LED_SK6805-EC20_2.0x2.0mm",
+  "side": "Top",
+  "x": 27.57,
+  "y": -61.216,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -0.65,
+   0.6
+  ],
+  "source": "board.kicad_pcb:LED1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "LED-SMD_4P-L2.0-W2.0-TL_J-ST2020RGB-IC-P4-5-SO1",
+   "cpl_correction": 270,
+   "pad_error_mm": 0.05,
+   "matched_by": "pin function (JLC pin 1 GND, 2 DIN, 3 VDD, 4 DOUT; our pad 1 is VDD)"
+  },
+  "datasheet_pinout": "OPSCO SK6805-EC20-001 Rev A1 (2025-08-25) p.4: 1 GND, 2 DIN, 3 VDD, 4 DOUT; top view GND top-left"
+ },
+ {
+  "ref": "X18",
+  "lcsc": "C2480",
+  "comment": "SS14",
+  "footprint": "D_SMA",
+  "side": "Top",
+  "x": 42.5,
+  "y": -63.375,
+  "cpl_rotation": 90,
+  "our_pad1": [
+   0.0,
+   2.0
+  ],
+  "source": "main.kicad_pcb:D14",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SMA_L4.2-W2.6-LS5.0-RD_1",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.04,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X19",
+  "lcsc": "C2480",
+  "comment": "SS14",
+  "footprint": "D_SMA",
+  "side": "Bottom",
+  "x": 57.477,
+  "y": -61.625,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -2.0,
+   0.0
+  ],
+  "source": "main.kicad_pcb:D14",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SMA_L4.2-W2.6-LS5.0-RD_1",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.04,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X20",
+  "lcsc": "C2480",
+  "comment": "SS14",
+  "footprint": "D_SMA",
+  "side": "Bottom",
+  "x": 72.5,
+  "y": -63.375,
+  "cpl_rotation": 90,
+  "our_pad1": [
+   -0.0,
+   2.0
+  ],
+  "source": "main.kicad_pcb:D14",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SMA_L4.2-W2.6-LS5.0-RD_1",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.04,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X21",
+  "lcsc": "C20526",
+  "comment": "MMBT3904",
+  "footprint": "SOT-23",
+  "side": "Top",
+  "x": 12.5,
+  "y": -75.7,
+  "cpl_rotation": 90,
+  "our_pad1": [
+   -0.95,
+   0.938
+  ],
+  "source": "main.kicad_pcb:Q1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "cpl_correction": 180,
+   "pad_error_mm": 0.06,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X22",
+  "lcsc": "C20526",
+  "comment": "MMBT3904",
+  "footprint": "SOT-23",
+  "side": "Bottom",
+  "x": 27.5,
+  "y": -75.47,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -0.938,
+   -0.95
+  ],
+  "source": "main.kicad_pcb:Q1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "cpl_correction": 180,
+   "pad_error_mm": 0.06,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X23",
+  "lcsc": "C20526",
+  "comment": "MMBT3904",
+  "footprint": "SOT-23",
+  "side": "Bottom",
+  "x": 42.5,
+  "y": -75.7,
+  "cpl_rotation": 90,
+  "our_pad1": [
+   -0.95,
+   0.938
+  ],
+  "source": "main.kicad_pcb:Q1",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "cpl_correction": 180,
+   "pad_error_mm": 0.06,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X24",
+  "lcsc": "C2870609",
+  "comment": "TCA9534DWR",
+  "footprint": "TI_TCA9534DWR_SOIC-16",
+  "side": "Top",
+  "x": 57.5,
+  "y": -79.07,
+  "cpl_rotation": 90,
+  "our_pad1": [
+   4.75,
+   4.445
+  ],
+  "source": "main.kicad_pcb:U4",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOIC-16_L10.3-W7.5-P1.27-LS10.3-BL",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.0,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X25",
+  "lcsc": "C2870609",
+  "comment": "TCA9534DWR",
+  "footprint": "TI_TCA9534DWR_SOIC-16",
+  "side": "Bottom",
+  "x": 72.5,
+  "y": -79.62,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -4.445,
+   4.75
+  ],
+  "source": "main.kicad_pcb:U4",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOIC-16_L10.3-W7.5-P1.27-LS10.3-BL",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.0,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X26",
+  "lcsc": "C2870609",
+  "comment": "TCA9534DWR",
+  "footprint": "TI_TCA9534DWR_SOIC-16",
+  "side": "Bottom",
+  "x": 12.5,
+  "y": -97.62,
+  "cpl_rotation": 90,
+  "our_pad1": [
+   4.75,
+   4.445
+  ],
+  "source": "main.kicad_pcb:U4",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOIC-16_L10.3-W7.5-P1.27-LS10.3-BL",
+   "cpl_correction": 0,
+   "pad_error_mm": 0.0,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X27",
+  "lcsc": "C7484",
+  "comment": "74AHCT1G125",
+  "footprint": "SOT-23-5",
+  "side": "Top",
+  "x": 27.587,
+  "y": -94.37,
+  "cpl_rotation": 90,
+  "our_pad1": [
+   -0.95,
+   1.137
+  ],
+  "source": "main.kicad_pcb:U5",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "cpl_correction": 180,
+   "pad_error_mm": 0.16,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X28",
+  "lcsc": "C7484",
+  "comment": "74AHCT1G125",
+  "footprint": "SOT-23-5",
+  "side": "Bottom",
+  "x": 42.5,
+  "y": -94.195,
+  "cpl_rotation": 0,
+  "our_pad1": [
+   -1.138,
+   -0.95
+  ],
+  "source": "main.kicad_pcb:U5",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "cpl_correction": 180,
+   "pad_error_mm": 0.16,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ },
+ {
+  "ref": "X29",
+  "lcsc": "C7484",
+  "comment": "74AHCT1G125",
+  "footprint": "SOT-23-5",
+  "side": "Bottom",
+  "x": 57.412,
+  "y": -94.37,
+  "cpl_rotation": 90,
+  "our_pad1": [
+   -0.95,
+   1.137
+  ],
+  "source": "main.kicad_pcb:U5",
+  "jlc_preview": {
+   "date": "2026-12-27",
+   "jlc_package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "cpl_correction": 180,
+   "pad_error_mm": 0.16,
+   "matched_by": "pad number"
+  },
+  "datasheet_pinout": null
+ }
+]

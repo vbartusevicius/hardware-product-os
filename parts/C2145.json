@@ -1,0 +1,26 @@
+{
+ "lcsc": "C2145",
+ "part": "MMBT5551",
+ "polarised": true,
+ "pins": {
+  "1": "B",
+  "2": "E",
+  "3": "C"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.0, 0.95],
+   ["2", 1.0, -0.95],
+   ["3", -1.0, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C2145",
+  "sha256": "bcafa6150cec3814670b5f266e16558c2763583c1c8c32d05de599085a7132c9",
+  "pages": [
+   1
+  ]
+ }
+}

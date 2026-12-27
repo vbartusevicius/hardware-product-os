@@ -1,0 +1,26 @@
+{
+ "lcsc": "C11334",
+ "part": "REF3025AIDBZR",
+ "polarised": true,
+ "pins": {
+  "1": "IN",
+  "2": "OUT",
+  "3": "GND"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.235, 0.95],
+   ["2", 1.235, -0.95],
+   ["3", -1.235, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+  "sha256": "71c2732f824439ab82a323975a167d637ff1f03c3eaf0b9b974c0d5829ac4d0a",
+  "pages": [
+   3
+  ]
+ }
+}

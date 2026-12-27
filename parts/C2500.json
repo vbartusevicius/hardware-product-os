@@ -1,0 +1,26 @@
+{
+ "lcsc": "C2500",
+ "part": "BAV99,215",
+ "polarised": true,
+ "pins": {
+  "1": "A1",
+  "2": "K2",
+  "3": "K1/A2"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.235, 0.95],
+   ["2", 1.235, -0.95],
+   ["3", -1.235, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C2500",
+  "sha256": "826c982f4f2bbefcc047abea7ed2be517c09cf46bf61c10c25e4b7c378369b2f",
+  "pages": [
+   2
+  ]
+ }
+}

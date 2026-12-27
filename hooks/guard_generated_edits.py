@@ -104,6 +104,7 @@ def main() -> int:
     block_reason, warn_context = _check_path(path_str)
     if block_reason:
         print(json.dumps({"decision": "block", "reason": block_reason}))
+        print(block_reason, file=sys.stderr)  # Claude Code shows stderr when a hook exits 2
         return 2
 
     if warn_context:

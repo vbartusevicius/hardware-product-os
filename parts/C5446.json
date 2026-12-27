@@ -1,0 +1,27 @@
+{
+ "lcsc": "C5446",
+ "part": "XC6206P332MR",
+ "polarised": true,
+ "pins": {
+  "1": "VSS",
+  "2": "VOUT",
+  "3": "VIN"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 1.235, 0.95],
+   ["2", 1.235, -0.95],
+   ["3", -1.235, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C5446",
+  "sha256": "8fda1e40ea3e7c17178353aceba9c9a9794e56a1960d02b105c576429ce418ed",
+  "pages": [
+   2,
+   15
+  ]
+ }
+}

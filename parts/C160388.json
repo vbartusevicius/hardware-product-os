@@ -1,0 +1,41 @@
+{
+ "lcsc": "C160388",
+ "part": "BM02B-SRSS-TB_(LF)(SN)",
+ "polarised": true,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "mounting tab",
+  "4": "mounting tab"
+ },
+ "jlc": {
+  "package": "CONN-TH_BM02B-SRSS-TB-LF-SN",
+  "library_date": "2026-12-27",
+  "pads": [
+   ["1", 0.502, -1.25],
+   ["2", -0.498, -1.25],
+   ["3", 1.8, 1.25],
+   ["4", -1.8, 1.25]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C160388",
+  "sha256": "8f01930d3601fd55f889f635c8bd71aae1154cbbec2401d07ec740c98e8186d0",
+  "pages": [
+   1,
+   3
+  ]
+ },
+ "pad_to_pin": {
+  "JST_SH_BM02B-SRSS-TB_1x02-1MP_P1.00mm_Vertical": {
+   "MP": "3"
+  },
+  "JST_BM02B-SRSS-TB": {
+   "MP": "3"
+  }
+ },
+ "joined": {
+  "4": "3"
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's."
+}
