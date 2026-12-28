@@ -1,0 +1,53 @@
+{
+ "lcsc": "C160409",
+ "part": "SM10B-SRSS-TB(LF)(SN)",
+ "polarised": true,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3",
+  "4": "contact 4",
+  "5": "contact 5",
+  "6": "contact 6",
+  "7": "contact 7",
+  "8": "contact 8",
+  "9": "contact 9",
+  "10": "contact 10",
+  "11": "mounting tab",
+  "12": "mounting tab"
+ },
+ "jlc": {
+  "package": "CONN-SMD_10P-P1.00_SM10B-SRSS-TB-LF-SN",
+  "library_date": "2026-12-28",
+  "pads": [
+   ["1", -4.5, -1.938],
+   ["2", -3.5, -1.938],
+   ["3", -2.5, -1.937],
+   ["4", -1.5, -1.937],
+   ["5", -0.5, -1.937],
+   ["6", 0.5, -1.937],
+   ["7", 1.5, -1.937],
+   ["8", 2.5, -1.937],
+   ["9", 3.5, -1.937],
+   ["10", 4.5, -1.937],
+   ["11", 5.8, 1.938],
+   ["12", -5.8, 1.938]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C160396",
+  "sha256": "5fda62d9e37b0154b627c196ee6c7e5242fd3c0707e4fb8b9524eecb625a69aa",
+  "pages": [
+   19
+  ]
+ },
+ "pad_to_pin": {
+  "JST_SH_SM10B-SRSS-TB_1x10-1MP_P1.00mm_Horizontal": {
+   "MP": "11"
+  }
+ },
+ "joined": {
+  "12": "11"
+ },
+ "notes": "Side entry. The JST SR/SH specification filed under C160396 covers it (drawing KRD-17694): No.1 is on the left, seen from above with the solder tails up."
+}
