@@ -24,7 +24,7 @@ Present a 5-line impact plan and confirm no gate rules are weakened.
 Delegate to specialist subagents only for impacted domains, passing exact interface contracts (changed pin maps, component heights, connector XY coordinates, MPNs):
 
 1. **`hardware-product-os:ee-designer`** (if electrical/PCB impacted):
-   - Update SKiDL/spec/layout -> regenerate -> place/route -> verify 0 DRC / 0 unrouted + `test_pinout_*` + `test_copper_spice` + JLC check.
+   - Update SKiDL/spec/layout -> regenerate -> place and route with `/hardware-product-os:route-board` -> verify 0 DRC / 0 unrouted + `test_pinout_*` + `test_copper_spice` + JLC check.
 2. **`hardware-product-os:mech-designer`** (if outline/heights/connectors/legends impacted):
    - Update CadQuery parameters/legends -> rebuild STLs/STEPs/renders -> verify `mechanical/tests/` (solid fit, insertion paths, print rules).
 3. **`hardware-product-os:fw-dsp-engineer`** (if pin map/peripherals/protocol/UI impacted):

@@ -134,7 +134,7 @@ class TestPluginAndHooks(unittest.TestCase):
 
     def test_skills_frontmatter(self) -> None:
         skills = sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 13)
+        self.assertEqual(len(skills), 14)
         for skill_file in skills:
             fm = _parse_frontmatter(skill_file)
             self.assertEqual(fm.get("name"), skill_file.parent.name)

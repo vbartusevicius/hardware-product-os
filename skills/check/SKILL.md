@@ -1,6 +1,6 @@
 ---
 name: check
-description: The one command that checks a hardware project. Default - finds every released board and checks its parts, placement, schematic rules and panels in seconds. With "order" - adds the full independent pre-order GO/NO-GO review (hardware, 3D mechanics, waterproofing, supply, compliance, finance). Replaces gate-review, audit-3d-mechanics, audit-waterproofing and any separate parts audit.
+description: The one command that checks a hardware project. Default - finds every released board and checks its parts, placement, schematic rules, netlist match, DRC report and panels in seconds. With "order" - adds the full independent pre-order GO/NO-GO review (hardware, 3D mechanics, waterproofing, supply, compliance, finance). Replaces gate-review, audit-3d-mechanics, audit-waterproofing and any separate parts audit.
 argument-hint: "[project folder(s)] [boards | 3d | sealing | order]"
 triggers:
   - user
@@ -12,7 +12,7 @@ Check `$ARGUMENTS` (default: the current project, mode `boards`). Every mode sta
 | Mode | Steps | Use it |
 | --- | --- | --- |
 | `boards` (default) | 1 | after any board, BOM or release change |
-| `3d` | 1, 2 | after enclosure or mounting changes |
+| `3d` | 1 with `--live`, 2 | after enclosure or mounting changes |
 | `sealing` | 1, 2, 3 | for outdoor, IP-rated or submerged products |
 | `order` | 1 to 5 | before paying for PCB/PCBA, CNC, 3D prints, tooling or certification |
 
@@ -24,6 +24,9 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_project.py" <project folder>
 
 It finds all releases of the active variant itself and changes nothing. Pass several project folders, or their parent folder to check all of them. `--all-variants` adds older releases.
 
+- For `3d`, `sealing` and `order`, add `--live`. It runs KiCad in the shared image: DRC now, instead of the report stored in the release, and the `3D & heights` column (missing or misplaced 3D models, parts taller than the layout plan's `placement.front_max_height` / `back_max_height`). Isolation-distance rules can make one board's DRC take several minutes; run it in the background.
+- `Board = design` compares each board with its netlist, stored layout, part lists and connected boards, and a panel with its boards. If it has no netlist, build the project's netlists first.
+- `WARN` lines do not change the result. Report them.
 - Report the table as printed. `NOT CHECKED` blocks an order like a `FAIL` and is never reported as a pass.
 - For each part it lists as unverified, offer to add it to the library as `${CLAUDE_PLUGIN_ROOT}/parts/README.md` describes (`scripts/jlc_part_fetch.py` drafts it; the pinout must come from the datasheet, never from the project being checked). A record counts for every project from then on.
 - Do not fix the project unless the user asked for that.

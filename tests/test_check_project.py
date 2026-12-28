@@ -56,6 +56,12 @@ class TestCheckProject(unittest.TestCase):
         self.assertEqual(len(check_project.check_project(self.repo, all_variants=True)["boards"]), 2)
         self.assertEqual(check_project.main([str(self.tmp)]), 1)
 
+    def test_routed_board_is_preferred_over_the_unrouted_one(self) -> None:
+        self._release("v2")
+        out = self.repo / "hardware" / "releases" / "v2" / "main"
+        shutil.copy(out / "main.kicad_pcb", out / "main-routed.kicad_pcb")
+        self.assertEqual(check_project._release_pcb(out / "main_bom_jlc.csv", "main").name, "main-routed.kicad_pcb")
+
     def test_board_without_release_blocks(self) -> None:
         layout = self.repo / "hardware" / "layout" / "v2" / "ui"
         layout.mkdir(parents=True)

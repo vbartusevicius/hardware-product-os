@@ -45,6 +45,7 @@ class PadInfo:
     ly: float
     sx: float
     sy: float
+    net: str = ""
 
 
 @dataclass(frozen=True)
@@ -203,13 +204,16 @@ def parse_kicad_pcb_footprints(pcb_path: Path) -> dict[str, FootprintInfo]:
             elif tag == "pad" and len(child) >= 4:
                 pnum = str(child[1])
                 lx, ly, sx, sy = 0.0, 0.0, 0.0, 0.0
+                net = ""
                 for sub in child[3:]:
                     if isinstance(sub, list) and sub:
                         if sub[0] == "at" and len(sub) >= 3:
                             lx, ly = float(sub[1]), float(sub[2])
                         elif sub[0] == "size" and len(sub) >= 3:
                             sx, sy = float(sub[1]), float(sub[2])
-                pads.append(PadInfo(number=pnum, lx=lx, ly=ly, sx=sx, sy=sy))
+                        elif sub[0] == "net" and len(sub) >= 2:
+                            net = str(sub[-1])  # (net "GND") or, before KiCad 10, (net 1 "GND")
+                pads.append(PadInfo(number=pnum, lx=lx, ly=ly, sx=sx, sy=sy, net=net))
         if ref:
             fps[ref] = FootprintInfo(
                 ref=ref,

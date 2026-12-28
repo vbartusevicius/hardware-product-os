@@ -12,15 +12,16 @@ This one command finds every released board in the project and checks it in seco
 
 | You type | What it checks |
 | --- | --- |
-| `check` | Part pads, rotation and placement; 8 schematic rules; panels |
-| `check 3d` | The above, plus solid parts, collisions and mounting |
+| `check` | Part pads, rotation and placement; 8 schematic rules; the board against its netlist, stored layout, part lists and DRC report; cables between boards; panels |
+| `check 3d` | The above, plus 3D models, part heights, solid parts, collisions and mounting |
 | `check sealing` | The above, plus waterproofing |
 | `check order` | Everything that applies, plus independent hardware, supply, compliance and finance reviewers, and a dated GO/NO-GO memo |
 
 Without an AI session, for example in CI, run the default check as a script. Give it a project, or a folder that holds several:
 
 ```bash
-python3 scripts/check_project.py /path/to/project
+python3 scripts/check_project.py /path/to/project          # reads the stored DRC reports
+python3 scripts/check_project.py /path/to/project --live   # runs KiCad: DRC now, 3D models, part heights (needs Docker)
 ```
 
 | Exit code | Meaning |
@@ -30,7 +31,7 @@ python3 scripts/check_project.py /path/to/project
 | `2` | Usage error |
 | `3` | NOT CHECKED: something could not be verified. This blocks an order like a FAIL. |
 
-A PASS does not prove that every net reaches the right pin or that ratings are sufficient. In `check order`, a reviewer looks at those.
+A PASS does not prove that the netlist itself uses the right pins or that ratings are sufficient. In `check order`, a reviewer looks at those.
 
 ## Install
 
@@ -94,6 +95,7 @@ Type `/hardware-product-os:<name>`.
 | Skill | Use it to |
 | --- | --- |
 | `check` | Check boards, enclosures or a whole order |
+| `route-board` | Place and route a board: tries 12 placements, routes the best 6 and keeps the winner |
 | `product-pulse` | See the current stage, blockers and best next step |
 | `design-change` | Carry one change through electronics, mechanics, firmware and cost |
 | `challenge-design` | Question the design and propose simpler or bolder alternatives |
@@ -140,6 +142,7 @@ These hooks run by themselves:
 | `session_brief.py` | Starts each session with the project's stage and blockers, the core laws from [`AGENTS.md`](AGENTS.md) and the paths of the [`rules/`](rules) files |
 | `guard_generated_edits.py` | Blocks hand edits to generated files such as `.kicad_pcb` and release packs |
 | `enforce_docker_first.py` | Blocks tools like `pytest`, `pio` or `kicad-cli` on the host when the project has Docker. Prefix with `HOST_OK=1` for USB flashing. |
+| `require_placement.py` | Blocks routing a board whose placement was not made and checked by `route-board` |
 | `stop_gate_check.py` | Points out changed design-rule files and leftover junk before finishing |
 
 ## Other scripts

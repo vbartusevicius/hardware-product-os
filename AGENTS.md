@@ -21,6 +21,7 @@ These laws apply in every hardware product repository that uses the `hardware-pr
 | Challenging PCB, enclosure, sealing, physics, or clean-sheet redesigns | `/hardware-product-os:challenge-design` |
 | Checking a project: parts, placement, schematic rules, panels (add `3d` or `sealing` for enclosures) | `/hardware-product-os:check` |
 | Before paying for PCBs, PCBA, CNC, or 3D prints | `/hardware-product-os:check order` |
+| Laying out, routing or re-routing any PCB (the placer always runs before FastRoute) | `/hardware-product-os:route-board` |
 | Changing a circuit, part, connector, or enclosure | `/hardware-product-os:design-change` |
 | Reducing BOM cost, Extended fees, or hand-fit labor | `/hardware-product-os:bom-cost-down` |
 | Preparing supplier carts, RFQs, or JLCPCB DFM preview | `/hardware-product-os:procure-pilot` |
@@ -35,9 +36,10 @@ These laws apply in every hardware product repository that uses the `hardware-pr
 
 This section is only for changes to `hardware-product-os` itself.
 
-- **Tests:** `python3 -m unittest discover -s tests`. They use only the standard library and must pass on Python 3.9. This repository has no Docker setup, so law 7 does not apply to them.
-- **Scripts** use only the standard library, because they run on the host and inside every project's containers. Exceptions: `cad_audit.py` needs CadQuery, and `jlc_part_fetch.py` needs JLC2KiCadLib.
-- **One check command.** Add a new audit to `scripts/check_project.py`, so `/hardware-product-os:check` runs it on every board. Do not add another check skill, and do not repeat audit steps in agents or other skills.
+- **Tests:** `python3 -m unittest discover -s tests`; CI runs them on Python 3.9 and 3.13. They use only the standard library and must pass on Python 3.9. This repository has no Docker setup, so law 7 does not apply to them.
+- **Scripts** use only the standard library, because they run on the host and inside every project's containers. Exceptions: `cad_audit.py` needs CadQuery, `board_3d.py` runs in the `hardware-eda` image, and `jlc_part_fetch.py` needs JLC2KiCadLib.
+- **One check command.** Add a new audit to `scripts/check_project.py`, so `/hardware-product-os:check` runs it on every board. Do not add another check skill, and do not repeat audit steps in agents or other skills. A check that would help any board belongs here (board files: `scripts/board_audit.py`), not in one project's tests; a project keeps only what depends on its own circuit, such as SPICE runs and datasheet pin roles.
+- **One way to route.** `scripts/route_board.py` runs placement, its check and routing, and is the only writer of `<board>.placement.json`; `hooks/require_placement.py` and `check_project.py` read it. A project whose own placer has a new file name needs an entry in `RECIPES` in `scripts/placement_record.py`. `PLACER_IMAGE` in `route_board.py` is the shared image, pinned by tag and digest; after moving it, place and route a real board before the release.
 - **Never report an unchecked thing as a pass.** An audit that cannot read or recognise its input returns `NOT CHECKED` (exit 3).
 - **A fault that got past an audit** becomes a fixture in `tests/fixtures/known_faults/` before the audit is fixed.
 - **Parts:** follow `parts/README.md`. Take the pinout from the datasheet, never from a project or from JLC.

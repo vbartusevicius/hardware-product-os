@@ -31,6 +31,7 @@ def _charter() -> list[str]:
     lines = ["", "Core laws:", m.group(1).strip()] if m else []
     lines += ["", f"${{CLAUDE_PLUGIN_ROOT}} is {PLUGIN_ROOT}. Before changing files, read the matching rules:"]
     lines += [f"  - {area}: {PLUGIN_ROOT}/rules/{name}-guardrails.md" for area, name in RULES]
+    lines.append("To place or route a board, always use /hardware-product-os:route-board; direct routing is blocked.")
     lines.append("To check boards and parts, use /hardware-product-os:check (add `order` before any purchase).")
     return lines
 
