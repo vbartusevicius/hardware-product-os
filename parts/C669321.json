@@ -1,0 +1,27 @@
+{
+ "lcsc": "C669321",
+ "part": "DG127-5_08-03P-14-1002A(H)",
+ "polarised": true,
+ "pins": {
+  "1": "contact 1",
+  "2": "contact 2",
+  "3": "contact 3"
+ },
+ "jlc": {
+  "package": "CONN-TH_DG127-5.08-03P-14-1002A-H",
+  "library_date": "2026-12-29",
+  "pads": [
+   ["1", -5.08, 0.0],
+   ["2", 0.0, 0.0],
+   ["3", 5.08, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C669321",
+  "sha256": "202763f653cc81fd955a594b3779c884a63c47a7c862428184960561334eb79e",
+  "pages": [
+   1
+  ]
+ },
+ "notes": "The datasheet draws no pin numbers; the numbers are JLC's. Pins are straight: the body stands on the board. The DG127R (C699499) has bent pins and lies on its back."
+}
