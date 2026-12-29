@@ -126,11 +126,11 @@ def _check_panel_board(pcb: Path | None, bom: Path, stem: str, boards: dict[str,
                           *board_audit.drc(pcb, report)])
 
 
-def _check_fitting(pcb: Path | None, bom: Path, stem: str, axes: dict[str, dict[str, str]], documents: list[board_audit.Finding]) -> dict:
+def _check_fitting(pcb: Path | None, bom: Path, stem: str, axes: dict[str, dict[str, str]], plan: Path, documents: list[board_audit.Finding]) -> dict:
     cpl = bom.with_name(f"{stem}_cpl_jlc.csv")
     if pcb is None or not cpl.is_file():
         return {"verdict": NOT_CHECKED, "notes": ["release has no matching .kicad_pcb or CPL"]}
-    return _board_result([*fitting_audit.audit(pcb, bom, cpl, stem, axes), *documents])
+    return _board_result([*fitting_audit.audit(pcb, bom, cpl, stem, axes, plan), *documents])
 
 
 def _check_panel(pcb: Path | None, bom: Path, stem: str) -> dict:
@@ -261,7 +261,8 @@ def check_project(repo: Path, all_variants: bool = False, image: str | None = No
         else:
             models = {"verdict": NOT_CHECKED, "notes": [fresh.get("models_error", "release has no matching .kicad_pcb")]}
         fitting = {"verdict": NA, "notes": []} if is_panel else _guard(
-            _check_fitting, pcb, bom, stem, fitting_audit.spec_axes(repo, board_variant or variant), documents.get(board_variant, {}).get(stem, []))
+            _check_fitting, pcb, bom, stem, fitting_audit.spec_axes(repo, board_variant or variant),
+            placement_record.plan_path(repo, board_variant or variant, stem), documents.get(board_variant, {}).get(stem, []))
         panel = _guard(_check_panel, pcb, bom, stem) if is_panel else {"verdict": NA, "notes": []}
         # Projects with their own board build script have no record to compare.
         placed = {"verdict": NA, "notes": []} if is_panel or not has_recipe else _guard(
@@ -312,7 +313,7 @@ def _short(text: str, limit: int = 220) -> str:
 def render(result: dict) -> str:
     out = [f"## {result['project']}: {result['verdict']}", ""]
     if result["boards"]:
-        out += ["| Board | Parts & rotation | Schematic rules | Board = design | Directions & documents | 3D & heights | Placed before routing | Panel | Result |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+        out += ["| Board | Parts & rotation | Schematic rules | Board = design | Directions, supply & documents | 3D & heights | Placed before routing | Panel | Result |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for b in result["boards"]:
             cov = b["parts"].get("coverage")
             out.append(f"| {b['board']} | {b['parts']['verdict']}{f' ({cov})' if cov else ''} | {b['schematic']['verdict']} "
@@ -367,7 +368,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"| {r['project']} | **{r['verdict']}** | {v.count(PASS)} / {v.count(FAIL)} / {v.count(NOT_CHECKED) + len(r['boards_without_release'])} |")
             print()
         print("\n".join(render(r) for r in results))
-        print("PASS covers part pads, rotation, placement, connector and sensor directions, connector pins named in documents, the listed schematic rules, and that the board, its netlist, "
+        print("PASS covers part pads, rotation, placement, connector and sensor directions, supply track widths, connector pins named in documents, the listed schematic rules, and that the board, its netlist, "
               "panel and links agree. " + ("" if args.live else "DRC results are the stored reports, and 3D models and part heights were not checked; --live does both. ")
               + "It does not prove that the netlist itself uses the right pins, or that ratings are sufficient.")
     return {PASS: 0, FAIL: 1}.get(_worst([r["verdict"] for r in results]), 3)

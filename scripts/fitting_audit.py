@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check what pads cannot show: which way connectors open, where sensor axes point, what runs under a
-magnetic sensor, and whether the documents name the right connector pins.
+magnetic sensor, how wide the supply tracks really are, and whether the documents name the right connector pins.
 
 The facts about a part come from its record (`mating`, `axes`, `keep_clear`, see parts/README.md). All of them are
 in the frame of JLC's footprint at rotation 0, Y down. `check_project.py` runs this on every released board.
@@ -19,9 +19,12 @@ from board_audit import FAIL, GROUND, NOT_CHECKED, SUPPLY, WARN, Finding, _pads,
 from jlc_cpl_audit import FootprintInfo
 
 NEAR_EDGE_MM = 10.0  # from the middle of the pads; further inside, a cable may leave towards either side
+PLANNED_WIDTH = 0.3  # what the projects' layout.py uses when the plan states no power_track_width
+NARROW = 0.7         # share of the planned width; routers narrow a supply track by one step (75 %) at tight spots
+NARROW_MM = 10.0     # total length on one net
 CONNECTOR = re.compile(r"^(J|P|CN|CON|USB)\d")
 NUMBER = r"(-?[\d.]+)"
-SEGMENT = re.compile(rf'\(segment\s+\(start {NUMBER} {NUMBER}\)\s+\(end {NUMBER} {NUMBER}\).*?\(net (?:\d+|"([^"]*)")\)', re.S)
+SEGMENT = re.compile(rf'\(segment\s+\(start {NUMBER} {NUMBER}\)\s+\(end {NUMBER} {NUMBER}\)\s+\(width {NUMBER}\).*?\(net (?:\d+|"([^"]*)")\)', re.S)
 EDGE = re.compile(r"\(gr_(?:line|rect|arc|poly|circle)\b.*?\(layer \"?([\w.]+)\"?\)", re.S)
 POINT = re.compile(rf"\((?:start|mid|end|xy) {NUMBER} {NUMBER}\)")
 # Reviews and orders describe the state on their date, so old pin numbers are right there.
@@ -128,28 +131,58 @@ def _distance(p: tuple[float, float], a: tuple[float, float], b: tuple[float, fl
     return math.dist(p, (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
 
 
+class Track(NamedTuple):
+    net: str
+    start: tuple[float, float]
+    end: tuple[float, float]
+    width: float
+
+
+def _tracks(text: str) -> list[Track]:
+    names = dict(re.findall(r'\(net (\d+) "([^"]*)"\)', text))  # before KiCad 10 tracks carry only the number
+    out = []
+    for m in SEGMENT.finditer(text):
+        net = m[6] if m[6] is not None else names.get(re.search(r"\(net (\d+)\)$", m[0])[1], "")
+        out.append(Track(net, (float(m[1]), float(m[2])), (float(m[3]), float(m[4])), float(m[5])))
+    return out
+
+
 def supply_tracks(parts: dict[str, Placed], text: str) -> list[Finding]:
     """No supply track of another circuit near a magnetic sensor, on any layer."""
     watched = {ref: p for ref, p in parts.items() if "keep_clear" in p.part}
     if not watched:
         return []
-    names = dict(re.findall(r'\(net (\d+) "([^"]*)"\)', text))  # before KiCad 10 tracks carry only the number
-    tracks = []
-    for m in SEGMENT.finditer(text):
-        net = m[5] if m[5] is not None else names.get(re.search(r"\(net (\d+)\)$", m[0])[1], "")
-        if SUPPLY.match(net):
-            tracks.append((net, (float(m[1]), float(m[2])), (float(m[3]), float(m[4]))))
+    tracks = [t for t in _tracks(text) if SUPPLY.match(t.net)]
     found = set()
     for ref, placed in watched.items():
         limit = placed.part["keep_clear"]["supply_tracks_mm"]
         own = {pad.net for pad in placed.fp.pads}
         near: dict[str, float] = {}
-        for net, a, b in tracks:
+        for net, a, b, _width in tracks:
             distance = _distance(_middle(placed.fp), a, b)
             if net not in own and distance < limit:
                 near[net] = min(distance, near.get(net, limit))
         found |= {f"{net} passes {d:.1f} mm from the middle of {ref} (limit {limit} mm)" for net, d in near.items()}
     return [Finding(FAIL, "supply_track_at_sensor", _some(found))] if found else []
+
+
+def supply_widths(text: str, plan: Path) -> list[Finding]:
+    """Supply tracks keep the width of the layout plan. DRC only knows the fab's or project's minimum."""
+    frame = plan.read_text(encoding="utf-8") if plan.is_file() else ""
+    nets = re.search(r"^\s*power_nets:\s*\[([^\]]*)\]", frame, re.M)
+    width = re.search(r"^\s*power_track_width:\s*([\d.]+)", frame, re.M)
+    if not nets:
+        return []
+    planned = float(width[1]) if width else PLANNED_WIDTH
+    supplies = {n.strip(" \"'\n") for n in nets[1].split(",")}
+    limit = NARROW * planned
+    narrow: dict[str, list[tuple[float, float]]] = defaultdict(list)
+    for net, a, b, w in _tracks(text):
+        if net in supplies and w < limit:
+            narrow[net].append((w, math.dist(a, b)))
+    found = {f"{net}: {sum(d for _, d in v):.0f} mm down to {min(w for w, _ in v):.2f} mm wide (plan {planned} mm)"
+             for net, v in narrow.items() if sum(d for _, d in v) > NARROW_MM}
+    return [Finding(FAIL, "supply_track_narrow", _some(found))] if found else []
 
 
 def spec_axes(repo: Path, variant: str) -> dict[str, dict[str, str]]:
@@ -165,10 +198,11 @@ def spec_axes(repo: Path, variant: str) -> dict[str, dict[str, str]]:
     return out
 
 
-def audit(pcb: Path, bom: Path, cpl: Path, board: str, wanted_axes: dict[str, dict[str, str]]) -> list[Finding]:
+def audit(pcb: Path, bom: Path, cpl: Path, board: str, wanted_axes: dict[str, dict[str, str]], plan: Path) -> list[Finding]:
     text = pcb.read_text(encoding="utf-8")
     parts = _placed_parts(jlc_cpl_audit.parse_kicad_pcb_footprints(pcb), bom, cpl)
-    return [*connector_directions(parts, text), *sensor_axes(parts, board, wanted_axes), *supply_tracks(parts, text)]
+    return [*connector_directions(parts, text), *sensor_axes(parts, board, wanted_axes), *supply_tracks(parts, text),
+            *supply_widths(text, plan)]
 
 
 def _is_label_of(label: str, net: str) -> bool:

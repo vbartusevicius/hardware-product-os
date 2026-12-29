@@ -21,8 +21,8 @@ def part(ref: str, layer: str, x: float, y: float, pads: dict[str, tuple[float, 
             + "".join(f'(pad "{n}" smd rect (at {px} {py}) (size 0.4 0.4) (net "{net}"))' for n, (px, py, net) in pads.items()) + ")")
 
 
-def track(net: str, x0: float, y0: float, x1: float, y1: float) -> str:
-    return f'(segment\n(start {x0} {y0})\n(end {x1} {y1})\n(width 0.3)\n(layer "F.Cu")\n(net "{net}")\n)'
+def track(net: str, x0: float, y0: float, x1: float, y1: float, width: float = 0.3) -> str:
+    return f'(segment\n(start {x0} {y0})\n(end {x1} {y1})\n(width {width})\n(layer "F.Cu")\n(net "{net}")\n)'
 
 
 class TestFitting(unittest.TestCase):
@@ -37,7 +37,7 @@ class TestFitting(unittest.TestCase):
         (self.dir / "b.kicad_pcb").write_text(f"(kicad_pcb {BOARD} {part(ref, layer, *at, pads)} {' '.join(extra)})")
         (self.dir / "bom.csv").write_text(f"Comment,Designator,Footprint,LCSC Part #\nx,{ref},f,{lcsc}\n")
         (self.dir / "cpl.csv").write_text(f"Designator,Mid X,Mid Y,Layer,Rotation\n{ref},{at[0]}mm,{at[1]}mm,{side},{rot}\n")
-        found = fitting_audit.audit(self.dir / "b.kicad_pcb", self.dir / "bom.csv", self.dir / "cpl.csv", "b", AXES if axes is None else axes)
+        found = fitting_audit.audit(self.dir / "b.kicad_pcb", self.dir / "bom.csv", self.dir / "cpl.csv", "b", AXES if axes is None else axes, self.dir / "layout_b.yaml")
         return {f.check: f.severity for f in found}
 
     def test_terminal_with_its_wire_holes_towards_the_board(self) -> None:
@@ -70,6 +70,15 @@ class TestFitting(unittest.TestCase):
         self.assertEqual(with_track("+12V_HEAT", -19.0), {})
         self.assertEqual(with_track("I2C_SDA", -25.0), {})
         self.assertEqual(with_track("+3V3", -25.0), {}, "the sensor's own supply has to reach it")
+
+    def test_supply_track_the_router_made_thin(self) -> None:
+        (self.dir / "layout_b.yaml").write_text("frame:\n  power_nets: [VIN_PROT, +5V]\n  power_track_width: 0.4\n")
+        def with_track(net: str, length: float, width: float) -> dict[str, str]:
+            return self.checks("U6", "C404329", "B.Cu", 0, (20, -25), track(net, 1, -2, 1 + length, -2, width))
+        self.assertEqual(with_track("VIN_PROT", 34.9, 0.22), {"supply_track_narrow": "FAIL"})
+        self.assertEqual(with_track("VIN_PROT", 34.9, 0.3), {}, "one step narrower is how routers pass a tight spot")
+        self.assertEqual(with_track("VIN_PROT", 4.0, 0.22), {}, "a short neck")
+        self.assertEqual(with_track("SIGNAL", 34.9, 0.15), {})
 
     def documents(self, text: str, **nets: str) -> list[str]:
         pads = {n.removeprefix("p"): (float(n[1:]), 0.0, net) for n, net in nets.items()}
