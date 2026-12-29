@@ -48,6 +48,7 @@ Execute the approved blueprint with precision and restraint:
 
 1. **Visual Assets First (Zero Broken Images, Dark + Light Native):**
    - Promote the highest-signal existing repo visuals (product photos, 3D enclosure/PCB renders, crisp UI screenshots, demo GIFs) using clean relative paths.
+   - For a hardware repo, show finished boards only as raytraced pictures with realistic parts (`board photo`; see "Pictures of boards" in `${CLAUDE_PLUGIN_ROOT}/rules/eda-guardrails.md`). Replace board outlines and layer views, and pictures older than the released layout.
    - If the repo lacks a clean hero masthead/banner, create a crisp, lightweight **dual-theme SVG header pair** (e.g., `docs/assets/readme-banner-dark.svg` + `docs/assets/readme-banner-light.svg` aligned with the repo's brand palette if one exists) and embed it via GitHub's native `<picture>` pattern:
      ```html
      <p align="center">

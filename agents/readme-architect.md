@@ -46,7 +46,7 @@ Evaluate lines 1–55 as a stranger landing on GitHub on a 1280x800 screen:
 - Check that every command shown in Quickstart actually matches the repository's real scripts, `Makefile`, `compose.yaml`, `package.json`, or `scripts/drun.py` — never hallucinate commands!
 
 ### 4. Visual Asset, Theme & Accessibility Plan
-- Audit every visual currently referenced AND every unused asset surfaced by `scripts/readme_audit.py` (PCB renders, 3D enclosure shots, companion UI captures, waveform plots, architecture diagrams).
+- Audit every visual currently referenced AND every unused asset surfaced by `scripts/readme_audit.py` (PCB renders, 3D enclosure shots, companion UI captures, waveform plots, architecture diagrams). Report as a defect every finished board shown as an outline or layer view instead of a raytraced picture with realistic parts, and every board picture older than the released layout.
 - Specify concrete dark/light `<picture><source media="(prefers-color-scheme: dark)">` upgrades so transparent logos/diagrams never break in GitHub Dark Mode.
 - Specify missing high-leverage assets that can be generated directly from the repo (e.g., bespoke dark+light SVG header/banner, crisp Mermaid system diagram, Playwright UI screenshot, KiCad/CadQuery render, or terminal GIF via `vhs`).
 - Enforce descriptive `alt` text on every meaningful image and check that no local image/link/anchor is broken.
