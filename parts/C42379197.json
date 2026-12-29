@@ -18,6 +18,7 @@
    ["4", 3.81, 1.8]
   ]
  },
+ "mating": {"side": "top", "page": 1},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C42379197",
   "sha256": "a44fc496d0dbb1cb172dee0241e64f54a377cd04ada875c15fa43dca8d1fe474",

@@ -42,6 +42,7 @@
    ["B8", -1.75, -2.474]
   ]
  },
+ "mating": {"side": [0, 1], "page": 1},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C165948",
   "sha256": "6ae33d50ac47820114661138dc4e4659f40fdc5d4f485b46685dfec338da1a9e",

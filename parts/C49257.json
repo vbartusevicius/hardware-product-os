@@ -16,6 +16,7 @@
    ["3", 2.54, 0.0]
   ]
  },
+ "mating": {"side": "top", "page": 1},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C49257",
   "sha256": "2ca0710c19e7b1a11c0062278895f29943cd72797456b1710cee49589bd29c0a",

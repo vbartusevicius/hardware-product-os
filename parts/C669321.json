@@ -16,6 +16,7 @@
    ["3", 5.08, 0.0]
   ]
  },
+ "mating": {"side": [0, 1], "page": 1},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C669321",
   "sha256": "202763f653cc81fd955a594b3779c884a63c47a7c862428184960561334eb79e",

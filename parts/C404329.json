@@ -42,6 +42,8 @@
    ["16", -1.263, 0.75]
   ]
  },
+ "axes": {"x": [1, 0], "y": [0, -1], "z": "in", "page": 20},
+ "keep_clear": {"supply_tracks_mm": 3.0, "page": 12},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C404329",
   "sha256": "8d0abc35d0d5b94a9a8e071f0b9daf7c45d6923bfe3b52373e24a252431f7090",

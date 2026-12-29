@@ -1,7 +1,7 @@
 {
   "name": "hardware-product-os",
   "description": "Autonomous physical-product operating system (subagents, stage-gate skills, domain rules, and Docker-first lifecycle hooks) for hardware repositories.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "owner": {
     "name": "vbartusevicius",
     "url": "https://github.com/vbartusevicius"
@@ -11,7 +11,7 @@
       "name": "hardware-product-os",
       "source": "./",
       "description": "Autonomous physical-product operating system (subagents, stage-gate skills, domain rules, and Docker-first lifecycle hooks) driving hardware repos from EDA/CAD to manufacturing, bench validation, compliance, and commercial revenue.",
-      "version": "1.2.0"
+      "version": "1.3.0"
     }
   ]
 }

@@ -18,6 +18,7 @@
    ["4", 3.81, 0.0]
   ]
  },
+ "mating": {"side": "top", "page": 1},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C2905435",
   "sha256": "6c11078dacb13ca2d8672a61ff555c97ec2cfdc14a84b18e25b9577d3059b7b2",

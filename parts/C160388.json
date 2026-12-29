@@ -18,6 +18,7 @@
    ["4", -1.8, 1.25]
   ]
  },
+ "mating": {"side": "top", "page": 1},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C160388",
   "sha256": "8f01930d3601fd55f889f635c8bd71aae1154cbbec2401d07ec740c98e8186d0",

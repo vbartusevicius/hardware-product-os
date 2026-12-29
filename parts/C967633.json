@@ -38,6 +38,7 @@
    ["14", -0.5, -1.012]
   ]
  },
+ "axes": {"x": [1, 0], "y": [0, -1], "z": "out", "page": 18},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C967633",
   "sha256": "352f35643f90772781540cf625ee574eb41d8249707440ac200632294b3b773c",

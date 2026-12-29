@@ -16,6 +16,7 @@
    ["3", 2.54, 0.0]
   ]
  },
+ "mating": {"side": "top", "page": 1},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C2932670",
   "sha256": "9b0a3fceec1caef76ffe3482e0a31a0ebb79321e3e395352aa254065d7e17570",

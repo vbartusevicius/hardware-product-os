@@ -34,6 +34,7 @@
    ["12", 5.8, 1.263]
   ]
  },
+ "mating": {"side": "top", "page": 17},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C160396",
   "sha256": "5fda62d9e37b0154b627c196ee6c7e5242fd3c0707e4fb8b9524eecb625a69aa",

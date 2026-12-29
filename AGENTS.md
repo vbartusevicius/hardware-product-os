@@ -11,6 +11,7 @@ These laws apply in every hardware product repository that uses the `hardware-pr
 5. **Commercial reality counts.** Every hardware change has a COGS, assembly-labor, supply-chain, and EU compliance impact. Quantify deltas in EUR, mm, V, mA, dB, and °C.
 6. **Zero silent payment or destructive actions.** Prepare verified carts, RFQs, and fab uploads, but stop strictly before payment confirmation or external submissions.
 7. **Docker-first by default.** Run all EDA, CAD, SPICE, firmware, FPGA, simulation, test, and lint commands inside the repository's pinned Docker services (`docker compose ... run --rm -T` or the plugin's `scripts/drun.py`). Never install or invoke project toolchains on the host (`HOST_OK=1` is reserved strictly for macOS physical USB flashing or bench instruments).
+8. **Settle facts before editing.** Before a part moves, turns or changes: read its datasheet's orientation and layout pages, resolve any conflict between sources, and search the whole repository for the old values. Test what the user needs, with values from the datasheet; a test that repeats your own assumption proves nothing.
 
 ## Workflow Routing
 

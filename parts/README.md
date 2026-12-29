@@ -20,6 +20,13 @@ Optional fields:
 | `joined` | JLC pins that are one terminal inside the part, or are only mounting pads: pin → the pin it counts as. |
 | `pad_tolerance_mm` | Per footprint: allowed pad offset above the default 0.3 mm, after a person or agent looked at the lands. |
 
+| `mating` | Connectors: where the plug or wire enters, `side` is `"top"` or a direction such as `[0, 1]`, with the datasheet `page`. A connector without it is `NOT CHECKED`. |
+| `axes` | Compass, accelerometer, gyroscope: directions of `x` and `y`, and `z` as `"out"` (away from the board) or `"in"`, with the `page`. |
+| `keep_clear` | Magnetic sensors: `supply_tracks_mm`, the smallest distance of other circuits' supply tracks from the middle of the part, on any layer. |
+
+Directions are in the frame of `jlc.pads`, Y down.
+
+- **Pads do not show a direction.** A terminal block can fit both ways round, and two sources can disagree about an axis. Read the drawing in the datasheet, and add nothing if it is not conclusive.
 - **Match by function, never by number.** On the SK6805-EC20, JLC's pin 1 is GND and our pad 1 is VDD.
 - The audit does not check that the schematic connects the right net to each pin, or that the part's ratings suit the circuit.
 

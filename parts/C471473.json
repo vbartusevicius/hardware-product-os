@@ -26,6 +26,7 @@
    ["8", -5.8, -1.275]
   ]
  },
+ "mating": {"side": "top", "page": 3},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C471473",
   "sha256": "dca8bb405d28e28b3f2f5c33a282b7a53851d18664772fe76c3c35fc033a2d17",

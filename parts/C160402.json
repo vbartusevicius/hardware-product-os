@@ -18,10 +18,12 @@
    ["4", -1.8, 1.938]
   ]
  },
+ "mating": {"side": [0, 1], "page": 1},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C160402",
   "sha256": "27aaa74dc8ee840dff5e50ea387ed777e097f2b23182036c7368604da7e73a6e",
   "pages": [
+   1,
    2
   ]
  },

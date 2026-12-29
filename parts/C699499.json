@@ -16,6 +16,7 @@
    ["3", 5.08, 0.0]
   ]
  },
+ "mating": {"side": "top", "page": 1},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C699499",
   "sha256": "98f5c731ea8e5085bcebbdcb06eee2e2004fcd9d39fc61bfcd7fead20216ff6d",

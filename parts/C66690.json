@@ -18,6 +18,7 @@
    ["4", 1.27, -1.27]
   ]
  },
+ "mating": {"side": "top", "page": 1},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C66690",
   "sha256": "235dd44adbaf51551b9d34e63814bf274849fcafc57816023191333e402fef69",

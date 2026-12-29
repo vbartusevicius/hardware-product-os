@@ -30,6 +30,7 @@
    ["10", -3.7, 0.85]
   ]
  },
+ "mating": {"side": [0, 1], "page": 1},
  "datasheet": {
   "source": "https://jlcpcb.com/partdetail/C48532769",
   "sha256": "651f75866b7b1ec48e149809ffec1e9d5dee49c81f4263cd3cb50f1638490d6b",
