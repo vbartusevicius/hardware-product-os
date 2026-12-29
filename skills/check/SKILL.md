@@ -44,7 +44,9 @@ Then have **`hardware-product-os:adversarial-hw-auditor`** check from the CAD so
 - every manufactured part is one solid;
 - every PCB, sensor, battery and connector has a real physical load path to the chassis (floating or friction-only is a `FAIL`);
 - no boss, screw or standoff sits in an O-ring groove, antenna keepout, acoustic moat or solder-tail zone;
-- wall around inserts is at least 2.0 mm, screwdriver access exists, and each part can be inserted without collision.
+- wall around inserts is at least 2.0 mm, screwdriver access exists, and each part can be inserted without collision;
+- every button can be pressed through the finished case, with the datasheet's maximum pretravel and minimum switch height;
+- every wire, plug and tool that the guide names fits its opening at its stated size, and can still be reached at the step where the guide uses it.
 
 ## 3. Waterproofing (`sealing`, and `order` for outdoor, IP-rated or submerged products)
 
@@ -56,7 +58,9 @@ Sort every criterion into **pre-first-order** (electrical, assembly, supply, fla
 
 Read `product/state.yaml`, `product/economics.yaml` and the project's `AGENTS.md`. Then spawn these in parallel, each with exact paths, the variant and the step 1 and 2 output, so none repeats those runs:
 
-1. **`hardware-product-os:adversarial-hw-auditor`**: the project's own test suites and release freshness, DRC exclusions and xfails, datasheet limits and pinouts net by net (step 1 does not prove these), isolation and safety, assembly paths, sensor physics, and flashable firmware for every MCU.
+1. **`hardware-product-os:adversarial-hw-auditor`**: the project's own test suites and release freshness, DRC exclusions and xfails, datasheet limits and pinouts net by net (step 1 does not prove these), isolation and safety, assembly paths, sensor physics, and flashable firmware for every MCU. Also:
+   - each control followed from the printed label to the switch, the circuit value and the firmware action, in every operating mode;
+   - wiring and assembly guides compared with the datasheets of the terminals and of the devices they connect to: ratings, wire sizes, torque, terminal names, and whether each measurement can be done at that step.
 2. **`hardware-product-os:supply-chain-buyer`**: live stock, Basic/Extended counts, single-source and lifecycle risk, landed cost.
 3. **`hardware-product-os:compliance-legal`**: EU directives, mains/HV liability, licences, trademarks.
 4. **`hardware-product-os:finance-gtm-analyst`**: `product/economics.yaml` against the current BOM, with `VIABLE`, `MARGIN_RISK` or `REDESIGN_NEEDED`.
