@@ -63,6 +63,22 @@ class TestDecoupling(unittest.TestCase):
         ground = "- { part: D1, to: J1, max: 6.0, net: GND }"
         self.assertIn("GND", decoupling_audit.planned_distances(fps, ground)[0].detail)
 
+    def test_every_way_to_write_a_distance_is_checked(self) -> None:
+        fps = {"J1": footprint("J1", 0, ["VBUS", "GND"]), "D1": footprint("D1", 70, ["VBUS", "GND"])}
+        for rule, severity in (("{ to: J1, part: D1, max: 6.0 }", "FAIL"), ('{ part: D1, to: J1, max: 6, net: "GND" }', "FAIL"),
+                               ("{ part: D1, to: J1, max: 6.0, why: surge }", "FAIL"), ("{ part: D1, to: J1,\n        max: 6.0 }", "FAIL"),
+                               ("{ part: D1, to: J1, max: 6.0, net: GDN }", "FAIL"), ("{ part: D1, to: J1, max: 90, net: GDN }", "FAIL"),
+                               ("{ part: D1, to: J1, max: near }", "NOT CHECKED"), ("part: D1\n      to: J1\n      max: 6.0", "NOT CHECKED")):
+            plan = f"placement:\n  close:\n    - {rule}\n"
+            self.assertEqual([f.severity for f in decoupling_audit.planned_distances(fps, plan)], [severity], rule)
+        self.assertEqual(decoupling_audit.planned_distances(fps, "close:\n  # - { part: D1, to: J1, max: 6.0 }\n"), [])
+
+    def test_supply_pins_with_two_names_or_a_sign(self) -> None:
+        for name, severities in (("VDD/VDDA", ["FAIL"]), ("VCC+", ["FAIL"]), ("IN+", []), ("PA15/PA14-BOOT0", [])):
+            fps = {"U1": footprint("U1", 0, ["+3V3", "GND"]), "C1": footprint("C1", 60, ["+3V3", "GND"])}
+            found = decoupling_audit.distances(fps, {"U1": {"pins": {"1": name, "2": "VSS/VSSA"}}})
+            self.assertEqual([f.severity for f in found], severities, name)
+
     def test_every_shared_net_must_be_close(self) -> None:
         plan = "- { part: R1, to: U1, max: 2.0 }"
         far = FootprintInfo("R1", "L:F", "Top", 0.0, 0.0, 0.0, (PadInfo("1", 0.0, 0.0, 1.0, 1.0, "S+"), PadInfo("2", 9.0, 0.0, 1.0, 1.0, "S-")))

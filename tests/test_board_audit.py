@@ -33,10 +33,21 @@ def good() -> Parts:
 class TestAntennaBan(unittest.TestCase):
     def test_radio_module_without_its_copper_ban(self) -> None:
         """CellBridge's base had ground on three layers under the ESP32's antenna and passed DRC (2026-12-30)."""
-        board = '(kicad_pcb\n\t(footprint "{}"\n\t\t(zone (keepout (copperpour {}))))\n\t(zone (keepout (copperpour not_allowed)))\n)'
-        for name, pour, faults in (("RF_Module:ESP32-S3-WROOM-1", "allowed", 1), ("RF_Module:ESP32-S3-WROOM-1", "not_allowed", 0),
-                                   ("own:ESP32-C3-MINI-1", "allowed", 1), ("LED:WS2812B-MINI", "allowed", 0)):
-            self.assertEqual(len(board_audit.antenna_ban(board.format(name, pour))), faults, (name, pour))
+        board = ('(kicad_pcb\n{0}(layers\n{0}{0}(0 "F.Cu" signal)\n{0}{0}(4 "In1.Cu" signal)\n{0}{0}(2 "B.Cu" signal)\n{0})\n'
+                 '{0}(footprint "{1}"\n{0}{0}(zone (layers {2}) (keepout (copperpour {3}))))\n'
+                 '{0}(zone (layers "*.Cu") (keepout (copperpour not_allowed)))\n)')
+        everywhere, module = '"F.Cu" "In1.Cu" "B.Cu"', "RF_Module:ESP32-S3-WROOM-1"
+        for name, layers, pour, severities in (
+            (module, everywhere, "allowed", ["FAIL"]), (module, everywhere, "not_allowed", []), (module, '"*.Cu"', "not_allowed", []),
+            (module, '"F.Cu"', "not_allowed", ["FAIL"]), (module, '"F&B.Cu"', "not_allowed", ["FAIL"]),
+            (module, '"F&B.Cu" "In1.Cu"', "not_allowed", []),
+            ("own:ESP32-C3-MINI-1", everywhere, "allowed", ["FAIL"]), ("LED:WS2812B-MINI", everywhere, "allowed", []),
+            ("RF_Module:ESP32-S3-WROOM-1U", everywhere, "allowed", []), ("RF_Module:ESP32-WROOM-32UE", everywhere, "allowed", []),
+            ("RF_Module:HOPERF_RFM9XW_SMD", everywhere, "allowed", ["WARN"]), ("RF_Module:ESP-12E", everywhere, "allowed", ["WARN"]),
+        ):
+            for indent in ("\t", "  "):
+                found = board_audit.antenna_ban(board.format(indent, name, layers, pour))
+                self.assertEqual([f.severity for f in found], severities, (name, layers, pour))
 
 
 class TestBoardAudit(unittest.TestCase):

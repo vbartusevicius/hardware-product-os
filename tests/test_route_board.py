@@ -197,6 +197,24 @@ class TestRouteBoard(Sample):
         self.assertNotIn("main route", self.commands)  # the best one is finished, so it is not routed again
         self.assertIsNone(placement_record.problem(self.pcb, self.pcb))
 
+    def test_placement_that_misses_a_planned_distance_is_not_routed(self) -> None:
+        rule = "placement:\n  close:\n    - { part: R1, to: R2, max: 4.0, net: GND }\n"
+        self.use_many_placements({"s4.kicad_pcb": (0, 2), "s1.kicad_pcb": (0, 9), "s7.kicad_pcb": (0, 1)})
+        plan = placement_record.plan_path(self.repo, "v1", "main")
+        plan.write_text(plan.read_text(encoding="utf-8") + rule.replace("4.0", "3.1"), encoding="utf-8")
+        self.assertEqual(self.run_board(), 0, self.stderr)
+        self.assertEqual(self.commands.count("main route 1"), 2)
+        self.assertIn("(at 5.0 1.0)", self.pcb.read_text(encoding="utf-8"))
+
+        plan.write_text(rule.replace("4.0", "2.0"), encoding="utf-8")
+        record = placement_record.record_path(self.pcb)
+        record.unlink()
+        for option in ((), ("--record",)):
+            self.assertEqual(self.run_board(*option), 1)
+            self.assertIn("planned_distance_missed", self.stderr)
+            self.assertNotIn("main route", self.commands)
+            self.assertFalse(record.is_file())
+
     def test_project_step_after_placing_runs_before_routing(self) -> None:
         scripts = self.repo / "hardware/scripts"
         (scripts / self.placer).unlink()

@@ -228,7 +228,7 @@ def _is_hv_rail(net: str) -> bool:
 def _is_logic_rail(net: str) -> bool:
     u = net.upper()
     named = u.startswith(("P3V3", "3V3", "+3V3", "+3.3V", "VDD", "VCC", "P5V", "+5V", "P1V8", "+1V8")) or u.endswith("_3V3")
-    return named and not any(k in u for k in ("_EN", "_PG", "_FLT", "_SW", "_BST", "_FB", "_GATE"))
+    return named and not u.startswith(("EN_", "PG_")) and not any(k in u for k in ("_EN", "_PG", "_FLT", "_SW", "_BST", "_FB", "_GATE"))
 
 
 def _is_switched_rail(net: str) -> bool:

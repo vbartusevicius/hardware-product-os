@@ -21,7 +21,9 @@ from jlc_cpl_audit import FootprintInfo
 
 FAIL, NOT_CHECKED, WARN = "FAIL", "NOT CHECKED", "WARN"
 
-RADIO = re.compile(r"^RF_Module:|ESP32[\w-]*-(WROOM|MINI|WROVER)", re.I)
+# Espressif's names with a U (WROOM-1U, WROOM-32UE) have a socket for an external antenna instead.
+RADIO = re.compile(r"ESP(32[\w-]*)?-(WROOM|MINI|WROVER)(?![\w-]*U)", re.I)
+RADIO_LIBRARY = re.compile(r"^RF_Module:(?!ESP32[\w-]*\dUE?$)", re.I)
 PASSIVE = re.compile(r"^(R|C|L|FB|F)\d")
 POLARISED = re.compile(r"(^|:)(CP|D|LED)_|polari[sz]ed|tantal", re.I)
 # Copper that nobody fits a part on.
@@ -300,11 +302,28 @@ def audit(pcb: Path, bom: Path, stem: str, net: Path | None, layout: Path, repor
             *drc(pcb, report), *upside_down(fps), *antenna_ban(pcb.read_text(encoding="utf-8"))]
 
 
+def _pour_ban(block: str, copper: set[str]) -> bool:
+    """True if the rule areas of this footprint ban copper pours on all copper layers."""
+    banned: set[str] = set()
+    for zone in re.split(r"\(zone\b", block)[1:]:
+        if "(copperpour not_allowed)" in zone and (layers := re.search(r"\(layers? ([^)]*)\)", zone)):
+            for layer in re.findall(r"[^\s\"]+", layers[1]):
+                banned |= copper if layer == "*.Cu" else {"F.Cu", "B.Cu"} if layer == "F&B.Cu" else {layer}
+    return copper <= banned
+
+
 def antenna_ban(text: str) -> list[Finding]:
     """A radio module's footprint bans copper under its antenna. Without the ban a pour fills it, and DRC says nothing."""
-    without = {name for name, block in re.findall(r'\n\t\(footprint "([^"]+)"(.*?)(?=\n\t\(|\Z)', text, re.S)
-               if RADIO.search(name) and "(copperpour not_allowed)" not in block}
-    return [Finding(FAIL, "antenna_copper", f"the footprint no longer bans copper under the antenna: {_some(without)}")] if without else []
+    copper = {"F.Cu", "B.Cu", *re.findall(r'\(\d+ "([^"]+\.Cu)"', text)}
+    without = {name for block in jlc_cpl_audit.footprint_blocks(text)
+               if RADIO.search(name := block.split('"', 2)[1]) or RADIO_LIBRARY.search(name) if not _pour_ban(block, copper)}
+    known = {name for name in without if RADIO.search(name)}
+    out = []
+    if known:
+        out.append(Finding(FAIL, "antenna_copper", f"the footprint does not ban copper under the antenna on every layer: {_some(known)}"))
+    if without - known:
+        out.append(Finding(WARN, "antenna_copper", f"no copper ban in the footprint, confirm that the module has no built-in antenna: {_some(without - known)}"))
+    return out
 
 
 # --- several boards together -------------------------------------------------

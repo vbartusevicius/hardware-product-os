@@ -35,7 +35,7 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 
 @dataclass(frozen=True)
@@ -144,11 +144,8 @@ def _parse_sexpr_list(tokens: list[str], idx: int) -> tuple[list[Any], int]:
     return out, idx + 1
 
 
-def parse_kicad_pcb_footprints(pcb_path: Path) -> dict[str, FootprintInfo]:
-    """Extract all footprints, positions, angles, layers, and pad geometry from a .kicad_pcb file."""
-    text = pcb_path.read_text(encoding="utf-8")
-    fps: dict[str, FootprintInfo] = {}
-    # Extract each top-level (footprint ...) block cleanly without building a full board AST for tracks
+def footprint_blocks(text: str) -> Iterator[str]:
+    """Each top-level (footprint ...) block of a board, without building a full board AST for tracks."""
     pos = 0
     marker = "(footprint "
     while True:
@@ -178,8 +175,14 @@ def parse_kicad_pcb_footprints(pcb_path: Path) -> dict[str, FootprintInfo]:
                         i += 1
                         break
             i += 1
-        block = text[start:i]
+        yield text[start:i]
         pos = i
+
+
+def parse_kicad_pcb_footprints(pcb_path: Path) -> dict[str, FootprintInfo]:
+    """Extract all footprints, positions, angles, layers, and pad geometry from a .kicad_pcb file."""
+    fps: dict[str, FootprintInfo] = {}
+    for block in footprint_blocks(pcb_path.read_text(encoding="utf-8")):
         tokens = _tokenize_sexpr(block)
         node, _ = _parse_sexpr_list(tokens, 0)
         lib_id = str(node[1]) if len(node) > 1 else ""

@@ -12,13 +12,16 @@ import re
 from collections import defaultdict
 from typing import NamedTuple
 
-from board_audit import FAIL, GROUND, WARN, Finding, _some
+from board_audit import FAIL, GROUND, NOT_CHECKED, WARN, Finding, _some
 from jlc_cpl_audit import FootprintInfo
 
 CHIP = re.compile(r"^(U|IC|PS)\d")
 CAPACITOR, COIL = re.compile(r"^C\d"), re.compile(r"^L\d")
-SUPPLY_PIN = re.compile(r"^([ADP]?V(DD|CC)[A-Z0-9]*|P?VIN\d?|IN|V\+|VS\+?|VBAT|VM|3V3|5V)$", re.I)
-CLOSE = re.compile(r"\{\s*part:\s*(\w+)\s*,\s*to:\s*(\w+)\s*,\s*max:\s*([\d.]+)\s*(?:,\s*net:\s*([^\s}]+)\s*)?\}")
+SUPPLY_PIN = re.compile(r"^([ADP]?V(DD|CC)[A-Z0-9]*\+?|P?VIN\d?|IN|V\+|VS\+?|VBAT|VM|3V3|5V)$", re.I)
+COMMENT = re.compile(r"(^|\s)#.*")
+RULE_START = re.compile(r"\bpart[\"']?\s*:")
+RULE = re.compile(r"\{([^{}]*\bpart[\"']?\s*:[^{}]*)\}")
+FIELD = re.compile(r"""(\w+)["']?\s*:\s*("[^"]*"|'[^']*'|[^\s,]+)""")
 SWITCH_PIN = re.compile(r"^(SW|LX|PH|VSW)\d?$", re.I)
 
 
@@ -37,8 +40,9 @@ ROUNDING = 0.05  # mm
 
 
 def _pin_name(fp: FootprintInfo, part: dict, pad: str) -> str:
+    """The pin's name in the part record, without its other names: `VDD/VDDA` is `VDD`."""
     pin = part.get("pad_to_pin", {}).get(fp.lib_id.split(":")[-1], {}).get(pad, pad)
-    return part["pins"].get(pin, "") if pin else ""
+    return part["pins"].get(pin, "").split("/")[0] if pin else ""
 
 
 def distances(fps: dict[str, FootprintInfo], records: dict[str, dict]) -> list[Finding]:
@@ -86,15 +90,43 @@ def _gap(a: FootprintInfo, b: FootprintInfo, net: str) -> float:
                for ax, ay, aw, ah in _edges(a, net) for bx, by, bw, bh in _edges(b, net))
 
 
+class Rule(NamedTuple):
+    part: str
+    to: str
+    limit: float
+    net: str  # empty: every net the two parts share, except ground
+
+
+def _rules(plan: str) -> tuple[list[Rule], int]:
+    """The `placement.close` rules, and how many more there are that cannot be read here."""
+    text = "\n".join(COMMENT.sub("", line) for line in plan.splitlines())
+    rules = []
+    for body in RULE.findall(text):
+        fields = {key: value.strip("\"'") for key, value in FIELD.findall(body)}
+        try:
+            rules.append(Rule(fields["part"], fields["to"], float(fields["max"]), fields.get("net", "")))
+        except (KeyError, ValueError):
+            continue
+    return rules, len(RULE_START.findall(text)) - len(rules)
+
+
 def planned_distances(fps: dict[str, FootprintInfo], plan: str) -> list[Finding]:
     """`placement.close` of the layout plan, on every net the two parts share. The placer only tries to keep it."""
     missed = set()
-    for part, to, limit, only in CLOSE.findall(plan):
+    rules, unread = _rules(plan)
+    for part, to, limit, only in rules:
         if unknown := {part, to} - fps.keys():
             missed.add(f"{part} to {to}: {', '.join(sorted(unknown))} is not on the board")
             continue
         shared = {p.net for p in fps[part].pads} & {p.net for p in fps[to].pads}
-        for net in sorted(n for n in shared if (n == only if only else n and not GROUND.match(n))):
-            if (gap := _gap(fps[part], fps[to], net)) > float(limit) + ROUNDING:
-                missed.add(f"{part} to {to} on {net}: {gap:.1f} mm (plan {limit} mm)")
-    return [Finding(FAIL, "planned_distance_missed", _some(missed))] if missed else []
+        nets = sorted(n for n in shared if (n == only if only else n and not GROUND.match(n)))
+        if not nets:
+            missed.add(f"{part} to {to}: they do not share {f'the net {only}' if only else 'a net'}")
+        for net in nets:
+            if (gap := _gap(fps[part], fps[to], net)) > limit + ROUNDING:
+                missed.add(f"{part} to {to} on {net}: {gap:.1f} mm (plan {limit:g} mm)")
+    out = [Finding(FAIL, "planned_distance_missed", _some(missed))] if missed else []
+    if unread:
+        out.append(Finding(NOT_CHECKED, "planned_distance", f"{unread} rule(s) of placement.close cannot be read; "
+                                                            "write each as { part: C1, to: U1, max: 3.0 }"))
+    return out

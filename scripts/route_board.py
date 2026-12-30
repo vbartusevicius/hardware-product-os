@@ -36,6 +36,7 @@ from typing import NamedTuple
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import board_audit  # noqa: E402
+import decoupling_audit  # noqa: E402
 import drun  # noqa: E402
 import placement_record  # noqa: E402
 import schematic_erc_audit  # noqa: E402
@@ -45,11 +46,6 @@ LAYOUT_PY = placement_record.LAYOUT_PY
 # Has `place-board`: https://github.com/vbartusevicius/hardware-toolchains
 PLACER_IMAGE = os.environ.get("PLACER_IMAGE", "valentas/hardware-eda:2026.12.28.0550@sha256:73fb1e760da5558afc320d497a3703a81f62d82de3d7727b5a89cc86e1ffa140")
 PLACEMENTS, TRIALS = 12, 6
-
-
-class Effort(NamedTuple):
-    placements: int
-    trials: int  # how many of them are routed; 0 keeps the best one unrouted
 FINISH = ("python3 -c 'import sys; sys.path.insert(0, \"hardware/scripts\"); import layout, pcbnew; "
           "path = str(layout.stored_board_path(\"{board}\")); board = pcbnew.LoadBoard(path); "
           "plan = layout.load_plan(\"{board}\"); {step}; board.Save(path)'")
@@ -57,6 +53,11 @@ FINISH = ("python3 -c 'import sys; sys.path.insert(0, \"hardware/scripts\"); imp
 
 class StepFailed(Exception):
     pass
+
+
+class Effort(NamedTuple):
+    placements: int
+    trials: int  # how many of them are routed; 0 keeps the best one unrouted
 
 
 def eda(project: Path, variant: str, command: str) -> None:
@@ -121,10 +122,12 @@ def check_placement(project: Path, variant: str, pcb: Path, build: Path, refs: s
         problems.append(f"parts overlap:\n    {describe(overlaps)}")
     parts = parse_kicad_pcb_footprints(pcb)
     net = build / f"{pcb.stem}.net"
+    plan = placement_record.plan_path(project, variant, pcb.stem)
     found = [*(board_audit.netlist_parity(parts, net) if net.is_file() else []), *board_audit.two_pin_parts(parts),
-             *board_audit.upside_down(parts)]
+             *board_audit.upside_down(parts),
+             *decoupling_audit.planned_distances(parts, plan.read_text(encoding="utf-8") if plan.is_file() else "")]
     for f in found:
-        if f.severity == board_audit.WARN:
+        if f.severity != board_audit.FAIL:
             print(f"  {f.severity} {f.check}: {f.detail}")
     return problems + [f"{f.check}: {f.detail}" for f in found if f.severity == board_audit.FAIL and f.check != "parts_missing"]
 

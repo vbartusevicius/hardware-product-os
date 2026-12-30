@@ -893,6 +893,8 @@ class TestPluginAndHooks(unittest.TestCase):
                     found = {f.code: f.severity for f in schematic_erc_audit.audit_netlist(path)}
                 self.assertEqual(found.get("MISSING_SWD_DEBUG_ACCESS"), swd)
                 self.assertNotIn("MOSFET_GATE_MISSING_PULL", found)
+        for net, rail in (("ADAPT_3V3", True), ("EN_3V3", False), ("PG_3V3", False)):
+            self.assertEqual(schematic_erc_audit._is_logic_rail(net), rail, net)
 
 
 if __name__ == "__main__":
