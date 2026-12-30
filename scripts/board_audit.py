@@ -21,6 +21,7 @@ from jlc_cpl_audit import FootprintInfo
 
 FAIL, NOT_CHECKED, WARN = "FAIL", "NOT CHECKED", "WARN"
 
+RADIO = re.compile(r"^RF_Module:|ESP32[\w-]*-(WROOM|MINI|WROVER)", re.I)
 PASSIVE = re.compile(r"^(R|C|L|FB|F)\d")
 POLARISED = re.compile(r"(^|:)(CP|D|LED)_|polari[sz]ed|tantal", re.I)
 # Copper that nobody fits a part on.
@@ -296,7 +297,14 @@ def audit(pcb: Path, bom: Path, stem: str, net: Path | None, layout: Path, repor
         return [Finding(NOT_CHECKED, "board", f"{pcb.name} has no parts")]
     out = netlist_parity(fps, net) if net else [Finding(NOT_CHECKED, "netlist", f"no matching {stem}.net to compare the board with")]
     return [*out, *two_pin_parts(fps), *diode_shorts(fps, {r: v[0] for r, v in jlc_cpl_audit._load_bom(bom)[0].items()}), *unlisted_parts(fps, bom, stem), *stored_layout(pcb, layout),
-            *drc(pcb, report), *upside_down(fps)]
+            *drc(pcb, report), *upside_down(fps), *antenna_ban(pcb.read_text(encoding="utf-8"))]
+
+
+def antenna_ban(text: str) -> list[Finding]:
+    """A radio module's footprint bans copper under its antenna. Without the ban a pour fills it, and DRC says nothing."""
+    without = {name for name, block in re.findall(r'\n\t\(footprint "([^"]+)"(.*?)(?=\n\t\(|\Z)', text, re.S)
+               if RADIO.search(name) and "(copperpour not_allowed)" not in block}
+    return [Finding(FAIL, "antenna_copper", f"the footprint no longer bans copper under the antenna: {_some(without)}")] if without else []
 
 
 # --- several boards together -------------------------------------------------

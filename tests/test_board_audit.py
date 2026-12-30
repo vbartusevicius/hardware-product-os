@@ -30,6 +30,15 @@ def good() -> Parts:
     }
 
 
+class TestAntennaBan(unittest.TestCase):
+    def test_radio_module_without_its_copper_ban(self) -> None:
+        """CellBridge's base had ground on three layers under the ESP32's antenna and passed DRC (2026-12-30)."""
+        board = '(kicad_pcb\n\t(footprint "{}"\n\t\t(zone (keepout (copperpour {}))))\n\t(zone (keepout (copperpour not_allowed)))\n)'
+        for name, pour, faults in (("RF_Module:ESP32-S3-WROOM-1", "allowed", 1), ("RF_Module:ESP32-S3-WROOM-1", "not_allowed", 0),
+                                   ("own:ESP32-C3-MINI-1", "allowed", 1), ("LED:WS2812B-MINI", "allowed", 0)):
+            self.assertEqual(len(board_audit.antenna_ban(board.format(name, pour))), faults, (name, pour))
+
+
 class TestBoardAudit(unittest.TestCase):
     def setUp(self) -> None:
         tmp = tempfile.TemporaryDirectory()

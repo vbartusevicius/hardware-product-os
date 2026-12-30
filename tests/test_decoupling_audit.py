@@ -60,6 +60,8 @@ class TestDecoupling(unittest.TestCase):
             self.assertEqual(len(decoupling_audit.planned_distances(fps, plan)), faults, x)
         self.assertIn("D1 is not on the board", decoupling_audit.planned_distances({"J1": fps["J1"]}, plan)[0].detail)
         self.assertEqual(decoupling_audit.planned_distances(fps, "placement: {}\n"), [])
+        ground = "- { part: D1, to: J1, max: 6.0, net: GND }"
+        self.assertIn("GND", decoupling_audit.planned_distances(fps, ground)[0].detail)
 
     def test_every_shared_net_must_be_close(self) -> None:
         plan = "- { part: R1, to: U1, max: 2.0 }"

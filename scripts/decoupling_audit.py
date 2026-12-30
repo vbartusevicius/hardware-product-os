@@ -18,7 +18,7 @@ from jlc_cpl_audit import FootprintInfo
 CHIP = re.compile(r"^(U|IC|PS)\d")
 CAPACITOR, COIL = re.compile(r"^C\d"), re.compile(r"^L\d")
 SUPPLY_PIN = re.compile(r"^([ADP]?V(DD|CC)[A-Z0-9]*|P?VIN\d?|IN|V\+|VS\+?|VBAT|VM|3V3|5V)$", re.I)
-CLOSE = re.compile(r"\{\s*part:\s*(\w+)\s*,\s*to:\s*(\w+)\s*,\s*max:\s*([\d.]+)\s*\}")
+CLOSE = re.compile(r"\{\s*part:\s*(\w+)\s*,\s*to:\s*(\w+)\s*,\s*max:\s*([\d.]+)\s*(?:,\s*net:\s*([^\s}]+)\s*)?\}")
 SWITCH_PIN = re.compile(r"^(SW|LX|PH|VSW)\d?$", re.I)
 
 
@@ -89,12 +89,12 @@ def _gap(a: FootprintInfo, b: FootprintInfo, net: str) -> float:
 def planned_distances(fps: dict[str, FootprintInfo], plan: str) -> list[Finding]:
     """`placement.close` of the layout plan, on every net the two parts share. The placer only tries to keep it."""
     missed = set()
-    for part, to, limit in CLOSE.findall(plan):
+    for part, to, limit, only in CLOSE.findall(plan):
         if unknown := {part, to} - fps.keys():
             missed.add(f"{part} to {to}: {', '.join(sorted(unknown))} is not on the board")
             continue
         shared = {p.net for p in fps[part].pads} & {p.net for p in fps[to].pads}
-        for net in sorted(n for n in shared if n and not GROUND.match(n)):
+        for net in sorted(n for n in shared if (n == only if only else n and not GROUND.match(n))):
             if (gap := _gap(fps[part], fps[to], net)) > float(limit) + ROUNDING:
                 missed.add(f"{part} to {to} on {net}: {gap:.1f} mm (plan {limit} mm)")
     return [Finding(FAIL, "planned_distance_missed", _some(missed))] if missed else []
