@@ -1,0 +1,24 @@
+{
+ "lcsc": "C8326",
+ "part": "MMBT5401",
+ "polarised": true,
+ "pins": {
+  "1": "B",
+  "2": "E",
+  "3": "C"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "library_date": "2026-12-30",
+  "pads": [
+   ["1", 1.0, 0.95],
+   ["2", 1.0, -0.95],
+   ["3", -1.0, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C8326",
+  "sha256": "fd51383fe57d0d44a864dd9ad1f0b0c3574b0b833ab2b9c17a6cc924ce3968e8",
+  "pages": [1]
+ }
+}
