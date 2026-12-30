@@ -1,0 +1,39 @@
+{
+ "lcsc": "C5372518",
+ "part": "RS3007-5.0AYF3",
+ "polarised": true,
+ "pins": {
+  "1": "GND",
+  "2": "VOUT",
+  "3": "VIN"
+ },
+ "jlc": {
+  "package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+  "library_date": "2026-12-30",
+  "pads": [
+   [
+    "1",
+    1.235,
+    0.95
+   ],
+   [
+    "2",
+    1.235,
+    -0.95
+   ],
+   [
+    "3",
+    -1.235,
+    0.0
+   ]
+  ]
+ },
+ "datasheet": {
+  "source": "https://en.run-ic.com/upload/goods/20240702/202407021423082769.pdf",
+  "sha256": "5f26773ba53c399be3b6e6e22f45d87305c886e768dd87c090ff55f0144a550e",
+  "pages": [
+   6,
+   8
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "lcsc": "C10493",
+ "part": "Si2309CDS-T1-GE3",
+ "polarised": true,
+ "pins": {
+  "1": "G",
+  "2": "S",
+  "3": "D"
+ },
+ "jlc": {
+  "package": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+  "library_date": "2026-12-30",
+  "pads": [
+   ["1", 1.15, 0.95],
+   ["2", 1.15, -0.95],
+   ["3", -1.15, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://www.vishay.com/docs/68980/si2309cd.pdf",
+  "sha256": "feb0974dd371494fec838fecc864abe5c1e33002fd4082be5001a2899b04e045",
+  "pages": [
+   1
+  ]
+ }
+}
