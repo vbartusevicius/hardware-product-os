@@ -9,6 +9,7 @@ globs: "mechanical/**"
 - Run all CAD builds and tests inside the repository's pinned Docker `cad` container.
 - Never trust `heights.default` fallbacks or bounding-box guesses: every component height (including terminal release levers, screw heads, THT solder tails, and plug mating clearance) must trace to a datasheet drawing.
 - Verify **both** assembled fit AND collision-free insertion/assembly paths (sliding covers, overhanging terminal blocks, snap tongues, FFC fold direction Type A/B).
+- **Snap arms must stay free.** After moving an arm, hook or rib, measure on the finished solid that at least the print gap (0.6 mm) stays open beside every flexing part. Checking the slot constant proves nothing: a neighbouring rib can close the slot.
 - Every exported STL/STEP must be watertight and single-solid (`len(Solids()) == 1`, zero floating posts/tabs — verify with `${CLAUDE_PLUGIN_ROOT}/scripts/cad_audit.py`) with process-appropriate clearances: >= 0.2–0.3 mm FDM sliding clearance, >= 0.6 mm MJF/SLS print gap (`>= 6 mm` plate part spacing for JLC3DP), and `<= 2.5 %` snap-latch strain.
 - **Load-path & hole-direction proofs:** Every internal PCB must have real mounting holes and continuous rigid standoffs/bosses back to the chassis (zero floating PCBs). Always verify blind mounting holes and thinning recesses with explicit `isInside()` probes on both the target face and opposite wall (`Workplane("XZ")` normal is `-Y`!).
 - **Enclosed UI Elements (Buttons, LEDs, Buzzers):**
