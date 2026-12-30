@@ -1,0 +1,26 @@
+{
+ "lcsc": "C83152",
+ "part": "BAT46W-7-F",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SOD-123_L2.8-W1.8-LS3.7-RD",
+  "library_date": "2026-12-30",
+  "pads": [
+   ["1", -1.692, 0.0],
+   ["2", 1.692, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://www.diodes.com/assets/Datasheets/BAT46W.pdf",
+  "sha256": "39c66e968ed869aeeb685530385893f75a2e6d92aaff10073d3789d679762a32",
+  "pages": [
+   1,
+   2
+  ]
+ },
+ "notes": "The datasheet marks the cathode with a band and draws no pin numbers; the numbers are JLC's, whose footprint has the band at pad 1."
+}
