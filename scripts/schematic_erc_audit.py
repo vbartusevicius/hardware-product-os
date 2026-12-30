@@ -214,7 +214,7 @@ def _comp_text(c: CompInfo) -> str:
 
 def _is_gnd(net: str) -> bool:
     u = net.upper()
-    return u in {"GND", "AGND", "DGND", "PGND", "VSS", "GNDA", "GNDD", "0"} or u.endswith("_GND")
+    return u in {"GND", "AGND", "DGND", "PGND", "VSS", "GNDA", "GNDD", "SGND", "0"} or u.endswith("_GND")
 
 
 def _is_hv_rail(net: str) -> bool:
@@ -227,10 +227,8 @@ def _is_hv_rail(net: str) -> bool:
 
 def _is_logic_rail(net: str) -> bool:
     u = net.upper()
-    return any(
-        u.startswith(p)
-        for p in ("P3V3", "3V3", "+3V3", "+3.3V", "VDD", "VCC", "P5V", "+5V", "P1V8", "+1V8")
-    ) and not any(k in u for k in ("_EN", "_PG", "_FLT", "_SW", "_BST", "_FB", "_GATE"))
+    named = u.startswith(("P3V3", "3V3", "+3V3", "+3.3V", "VDD", "VCC", "P5V", "+5V", "P1V8", "+1V8")) or u.endswith("_3V3")
+    return named and not any(k in u for k in ("_EN", "_PG", "_FLT", "_SW", "_BST", "_FB", "_GATE"))
 
 
 def _is_switched_rail(net: str) -> bool:
@@ -622,10 +620,15 @@ def audit_netlist(path: Path, vbat_max: float = 28.0) -> list[Finding]:
         pins = comp_pins.get(ref, {})
         swd_nets = [n for n in pins.values() if "SWDIO" in n.upper() or "SWCLK" in n.upper()]
         if len(set(swd_nets)) < 2:
+            reachable = {n for n in pins.values() if any(m.startswith(("J", "TP")) for m, _ in nets.get(n, []))}
+            rom_boot = all(any(k in n.upper() for n in reachable) for k in ("BOOT0", "NRST", "SDA", "SCL"))
             findings.append(Finding(
-                "FAIL",
+                "WARN" if rom_boot else "FAIL",
                 "MISSING_SWD_DEBUG_ACCESS",
                 ref,
+                f"{ref} ({c.value}) has no SWDIO/SWCLK, but BOOT0, NRST and I2C reach a connector: it can be programmed "
+                "through the ROM bootloader and not debugged. Check that the firmware sets nBOOT_SEL before the first image."
+                if rom_boot else
                 f"ARM MCU {ref} ({c.value}) is missing SWDIO and/or SWCLK nets in the netlist (zero bring-up debug access).",
             ))
         else:

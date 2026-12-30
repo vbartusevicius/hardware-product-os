@@ -100,8 +100,11 @@ class TestHook(Sample):
             self.assertEqual(self.run_hook(command), 0, command)
 
     def test_projects_with_their_own_build_script_are_left_alone(self) -> None:
+        route = "python3 hardware/scripts/layout.py main route"
         (self.repo / "hardware" / "scripts" / self.placer).unlink()
-        self.assertEqual(self.run_hook("python3 hardware/scripts/layout.py main route"), 0)
+        self.assertEqual(self.run_hook(route), 2, "a stored placement needs a record without a placer too")
+        (self.repo / "hardware" / "scripts" / "layout.py").unlink()
+        self.assertEqual(self.run_hook(route), 0)
 
 
 class TestRouteBoard(Sample):
@@ -263,6 +266,19 @@ class TestRouteBoard(Sample):
         self.assertEqual(self.run_board("--record"), 0)
         self.assertEqual(self.commands, ["netlist", "drc"])
         self.assertEqual(self.pcb.read_text(encoding="utf-8"), old)
+
+    def test_without_a_placer_only_a_stored_placement_is_recorded_and_routed(self) -> None:
+        (self.repo / "hardware/scripts" / self.placer).unlink()
+        self.assertEqual(self.run_board(), 2)
+        self.pcb.write_text(pcb_text(self.placed), encoding="utf-8")
+        self.assertEqual(self.run_board("--record"), 0, self.stderr)
+        self.assertEqual(self.run_board("--replace"), 2)
+        self.assertEqual(self.commands, [])
+        self.assertEqual(self.run_board(), 0, self.stderr)
+        self.assertEqual(self.commands, ["netlist", "main sync", "drc", "main route", "main tidy-silk", "drc"])
+        self.netlist.append("R3")
+        self.assertEqual(self.run_board(), 1)
+        self.assertIn("R3", self.stderr)
 
 
 class TestCheck(Sample):

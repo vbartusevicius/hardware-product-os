@@ -40,6 +40,6 @@ If the project's plan lists every part, give the unlocked ones `x: 0, y: 0, rot:
 
 A passed run writes `<board>.placement.json` next to the stored layout. Commit it with the layout, and never write it by hand: a hook blocks routing without a matching record, and `/hardware-product-os:check` reports a released board without one as `NOT CHECKED`.
 
-CellBridge and Open Live Sonar place their boards inside their own build scripts, so this script does not run there. Use those build scripts, and keep the same order.
+CellBridge has finished boards and no placer: the script records and routes its stored placements but refuses `--replace`. Open Live Sonar places its boards inside its own build script, so this script does not run there. Use that build script, and keep the same order.
 
 After routing, run `/hardware-product-os:check`.

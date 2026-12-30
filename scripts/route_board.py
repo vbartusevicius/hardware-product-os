@@ -176,8 +176,8 @@ def place(project: Path, variant: str, board: str, pcb: Path, build: Path, refs:
     if pcb.is_file() and not replace:
         new = sorted(refs - set(parse_kicad_pcb_footprints(pcb)))
         if new and recipe["parts"] is None:
-            raise StepFailed(f"this project's placer cannot place single parts; new: {', '.join(new)}. "
-                             "Use --replace to place the whole board again")
+            again = "Place them in the stored layout first" if recipe["full"] is None else "Use --replace to place the whole board again"
+            raise StepFailed(f"this project cannot place single parts; new: {', '.join(new)}. {again}")
         if new and recipe["parts"]:
             eda(project, variant, f"{layout} {recipe['parts'].format(refs=' '.join(new))}")
         eda(project, variant, f"{layout} sync")
@@ -216,8 +216,10 @@ def place(project: Path, variant: str, board: str, pcb: Path, build: Path, refs:
 def run(project: Path, board: str, variant: str, *, replace: bool, record_only: bool, place_only: bool) -> None:
     recipe = placement_record.recipe(project)
     if recipe is None:
-        raise ValueError(f"{project.name} has no {LAYOUT_PY} with a known placer; use its own board build script")
+        raise ValueError(f"{project.name} has no {LAYOUT_PY}; use its own board build script")
     pcb = placement_record.layout_path(project, variant, board)
+    if recipe["full"] is None and (replace or not pcb.is_file()):
+        raise ValueError(f"{project.name} has no known placer, so only a stored placement can be recorded or routed")
     build = project / "hardware" / "build" / variant / board
     net = build / f"{board}.net"
     if record_only and not pcb.is_file():

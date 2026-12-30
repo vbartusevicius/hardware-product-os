@@ -27,9 +27,8 @@
   ]
  },
  "datasheet": {
-  "source": "https://jlcpcb.com/partdetail/C128810",
-  "sha256": "",
-  "pages": []
- },
- "notes": "Not verified: the NXP datasheet could not be downloaded."
+  "source": "NXP TJA1021 product data sheet, Rev. 7",
+  "sha256": "9f2eb17bc526cba2d7030615a9a8d71d0a69f15379c6e328f72efb83b1f9e3e3",
+  "pages": [4]
+ }
 }

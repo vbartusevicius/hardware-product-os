@@ -35,13 +35,15 @@ RECIPES = {
         "full": ["autoplace --write --all"], "parts": "autoplace --write {refs}", "trial": "1", "finish": None},
     "hardware/scripts/place_cpsat.py": {"full": ["autoplace"], "parts": None, "trial": "60 1", "finish": None},
 }
+# A project with layout.py but no placer: its stored placement can be checked, recorded and routed, not made.
+NO_PLACER = {"full": None, "parts": None, "trial": None, "finish": None}
 
 
 def recipe(project: Path) -> dict | None:
     """The placer commands of a project, or None if it does not use the shared layout.py flow."""
     if not (project / LAYOUT_PY).is_file():
         return None
-    return next((r for placer, r in RECIPES.items() if (project / placer).is_file()), None)
+    return next((r for placer, r in RECIPES.items() if (project / placer).is_file()), NO_PLACER)
 
 
 def active_variant(project: Path) -> str:

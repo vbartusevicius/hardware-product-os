@@ -871,6 +871,29 @@ class TestPluginAndHooks(unittest.TestCase):
             self.assertEqual(r_good.returncode, 0, r_good.stdout + r_good.stderr)
             self.assertEqual(json.loads(r_good.stdout)["fail_count"], 0)
 
+    def test_erc_accepts_rom_boot_access_and_local_rail_names(self) -> None:
+        sys.path.insert(0, str(PLUGIN_ROOT / "scripts"))
+        import schematic_erc_audit
+
+        def netlist(nets: dict[str, list[tuple[str, int]]]) -> str:
+            values = {"U1": "STM32G031F8P6", "Q1": "2N7002", "R1": "10k", "J1": "DOCK"}
+            parts = "".join(f'(comp (ref {r}) (value "{v}"))' for r, v in values.items())
+            body = "".join(f'(net (code {i}) (name {n}) ' + "".join(f"(node (ref {r}) (pin {p}))" for r, p in nodes) + ")"
+                           for i, (n, nodes) in enumerate(nets.items(), 1))
+            return f"(export (components {parts}) (nets {body}))"
+
+        dock = {"ADAPT_NRST": [("U1", 6), ("J1", 16)], "I2C_SDA": [("U1", 1), ("J1", 14)], "I2C_SCL": [("U1", 20), ("J1", 15)]}
+        boot = {"ADAPT_BOOT0": [("U1", 19), ("J1", 17)]}
+        for rail in ("SGND", "ADAPT_3V3"):
+            for extra, swd in ((boot, "WARN"), ({}, "FAIL")):
+                gate = {"BST_EN": [("U1", 11), ("Q1", 1), ("R1", 1)], rail: [("R1", 2), ("Q1", 2)]}
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / "a.net"
+                    path.write_text(netlist({**dock, **extra, **gate}), encoding="utf-8")
+                    found = {f.code: f.severity for f in schematic_erc_audit.audit_netlist(path)}
+                self.assertEqual(found.get("MISSING_SWD_DEBUG_ACCESS"), swd)
+                self.assertNotIn("MOSFET_GATE_MISSING_PULL", found)
+
 
 if __name__ == "__main__":
     unittest.main()
