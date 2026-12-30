@@ -18,9 +18,10 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/route_board.py" <project folder> <board> 
 | New board, or a few new parts on an existing one | nothing |
 | Place the whole board again | `--replace` (ask first: it discards the current placement and routing; the old layout is saved in `hardware/build/`) |
 | Look at the placement before routing | `--place-only` |
+| "no placement keeps the distances", or few candidates are left | `--placements 36` |
 | Existing board that has no placement record | `--record` (changes nothing on the board) |
 
-The script places the board 12 times, routes the 6 most promising placements and keeps the one with the fewest faults, then vias, then track length. That takes several minutes, so run it in the background.
+The script places the board 12 times, drops the placements that miss a distance of `placement.close`, routes the 6 most promising placements and keeps the one with the fewest faults, then vias, then track length. That takes several minutes, so run it in the background.
 
 ## Before a new board
 
@@ -40,6 +41,6 @@ If the project's plan lists every part, give the unlocked ones `x: 0, y: 0, rot:
 
 A passed run writes `<board>.placement.json` next to the stored layout. Commit it with the layout, and never write it by hand: a hook blocks routing without a matching record, and `/hardware-product-os:check` reports a released board without one as `NOT CHECKED`.
 
-CellBridge has finished boards and no placer: the script records and routes its stored placements but refuses `--replace`. Open Live Sonar places its boards inside its own build script, so this script does not run there. Use that build script, and keep the same order.
+CellBridge has no placer of its own: `--replace` needs a stored board that already holds every part. Open Live Sonar places its boards inside its own build script, so this script does not run there. Use that build script, and keep the same order.
 
 After routing, run `/hardware-product-os:check`.

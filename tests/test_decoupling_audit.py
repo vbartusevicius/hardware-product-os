@@ -52,6 +52,21 @@ class TestDecoupling(unittest.TestCase):
         fps = {"U1": footprint("U1", 0, ["+5V", "GND"]), "C1": footprint("C1", 30, ["+5V", "GND"])}
         self.assertEqual(len(decoupling_audit.distances(fps, {"U1": turned})), 1)
 
+    def test_distance_the_layout_plan_asks_for(self) -> None:
+        """CellBridge's USB surge diode lay 70 mm from its socket although the plan said 6 mm (2026-12-30)."""
+        plan = "placement:\n  close:\n    - { part: D1, to: J1, max: 6.0 }  # surge\n"
+        for x, faults in ((6.5, 0), (70, 1)):
+            fps = {"J1": footprint("J1", 0, ["VBUS", "GND"]), "D1": footprint("D1", x, ["VBUS", "GND"])}
+            self.assertEqual(len(decoupling_audit.planned_distances(fps, plan)), faults, x)
+        self.assertIn("D1 is not on the board", decoupling_audit.planned_distances({"J1": fps["J1"]}, plan)[0].detail)
+        self.assertEqual(decoupling_audit.planned_distances(fps, "placement: {}\n"), [])
+
+    def test_every_shared_net_must_be_close(self) -> None:
+        plan = "- { part: R1, to: U1, max: 2.0 }"
+        far = FootprintInfo("R1", "L:F", "Top", 0.0, 0.0, 0.0, (PadInfo("1", 0.0, 0.0, 1.0, 1.0, "S+"), PadInfo("2", 9.0, 0.0, 1.0, 1.0, "S-")))
+        fps = {"U1": footprint("U1", 0, ["S+", "S-"]), "R1": far}
+        self.assertIn("S-", decoupling_audit.planned_distances(fps, plan)[0].detail)
+
 
 if __name__ == "__main__":
     unittest.main()

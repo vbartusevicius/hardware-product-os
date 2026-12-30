@@ -204,7 +204,8 @@ def audit(pcb: Path, bom: Path, cpl: Path, board: str, wanted_axes: dict[str, di
     fps = jlc_cpl_audit.parse_kicad_pcb_footprints(pcb)
     parts = _placed_parts(fps, bom, cpl)
     return [*connector_directions(parts, text), *sensor_axes(parts, board, wanted_axes), *supply_tracks(parts, text),
-            *supply_widths(text, plan), *decoupling_audit.distances(fps, {ref: p.part for ref, p in parts.items()})]
+            *supply_widths(text, plan), *decoupling_audit.distances(fps, {ref: p.part for ref, p in parts.items()}),
+            *decoupling_audit.planned_distances(fps, plan.read_text(encoding="utf-8") if plan.is_file() else "")]
 
 
 def _is_label_of(label: str, net: str) -> bool:

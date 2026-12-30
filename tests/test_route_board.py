@@ -162,6 +162,7 @@ class TestRouteBoard(Sample):
                 self.pcb.write_text(pcb_text(self.placed), encoding="utf-8")
                 return
             self.commands.append("place-board")
+            self.seeds = args[args.index("--seeds") + 1]
             Path(args[1]).mkdir(parents=True, exist_ok=True)
             (Path(args[1]) / "candidates.json").write_text(json.dumps({"candidates": list(routed)}), encoding="utf-8")
 
@@ -180,6 +181,12 @@ class TestRouteBoard(Sample):
             patch = mock.patch.object(route_board, name, fake)
             patch.start()
             self.addCleanup(patch.stop)
+
+    def test_number_of_placements(self) -> None:
+        self.use_many_placements({"s1.kicad_pcb": (0, 9)})
+        for options, seeds in (((), 12), (("--placements", "36"), 36)):
+            self.assertEqual(self.run_board("--replace", *options), 0, self.stderr)
+            self.assertEqual(self.seeds, seeds)
 
     def test_best_routed_placement_is_kept(self) -> None:
         self.use_many_placements({"s4.kicad_pcb": (1, 2), "s1.kicad_pcb": (0, 9), "s7.kicad_pcb": (0, 5)})

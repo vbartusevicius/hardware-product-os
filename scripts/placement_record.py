@@ -34,6 +34,8 @@ RECIPES = {
     "hardware/scripts/resolve_overlaps.py": {
         "full": ["autoplace --write --all"], "parts": "autoplace --write {refs}", "trial": "1", "finish": None},
     "hardware/scripts/place_cpsat.py": {"full": ["autoplace"], "parts": None, "trial": "60 1", "finish": None},
+    # Only KiCadRoutingTools places here, starting from a stored board that holds every part.
+    "hardware/scripts/routing.py": {"full": [], "parts": None, "trial": "150", "finish": None},
 }
 # A project with layout.py but no placer: its stored placement can be checked, recorded and routed, not made.
 NO_PLACER = {"full": None, "parts": None, "trial": None, "finish": None}

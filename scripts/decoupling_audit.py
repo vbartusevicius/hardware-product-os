@@ -18,6 +18,7 @@ from jlc_cpl_audit import FootprintInfo
 CHIP = re.compile(r"^(U|IC|PS)\d")
 CAPACITOR, COIL = re.compile(r"^C\d"), re.compile(r"^L\d")
 SUPPLY_PIN = re.compile(r"^([ADP]?V(DD|CC)[A-Z0-9]*|P?VIN\d?|IN|V\+|VS\+?|VBAT|VM|3V3|5V)$", re.I)
+CLOSE = re.compile(r"\{\s*part:\s*(\w+)\s*,\s*to:\s*(\w+)\s*,\s*max:\s*([\d.]+)\s*\}")
 SWITCH_PIN = re.compile(r"^(SW|LX|PH|VSW)\d?$", re.I)
 
 
@@ -32,6 +33,7 @@ class Limit(NamedTuple):
 CONVERTER = Limit(6.0, 12.0)
 OTHER_CHIP = Limit(10.0, 20.0)
 SWITCH_NODE = Limit(10.0, 20.0)
+ROUNDING = 0.05  # mm
 
 
 def _pin_name(fp: FootprintInfo, part: dict, pad: str) -> str:
@@ -71,3 +73,28 @@ def distances(fps: dict[str, FootprintInfo], records: dict[str, dict]) -> list[F
                     severity = FAIL if distance > limit.fail else WARN
                     found[severity, check].add(f"{ref} {net}: nearest is {other}, {distance:.0f} mm (limit {limit.fail:.0f} mm)")
     return [Finding(severity, check, _some(texts)) for (severity, check), texts in found.items()]
+
+
+def _edges(fp: FootprintInfo, net: str) -> list[tuple[float, float, float, float]]:
+    """Middle and half size of each pad on this net; a part turned by other than 90 degrees counts as unturned."""
+    turned = round(fp.rot / 90) % 2 == 1
+    return [(*fp.pad_world_xy(p), *((p.sy / 2, p.sx / 2) if turned else (p.sx / 2, p.sy / 2))) for p in fp.pads if p.net == net]
+
+
+def _gap(a: FootprintInfo, b: FootprintInfo, net: str) -> float:
+    return min(math.hypot(max(abs(ax - bx) - aw - bw, 0), max(abs(ay - by) - ah - bh, 0))
+               for ax, ay, aw, ah in _edges(a, net) for bx, by, bw, bh in _edges(b, net))
+
+
+def planned_distances(fps: dict[str, FootprintInfo], plan: str) -> list[Finding]:
+    """`placement.close` of the layout plan, on every net the two parts share. The placer only tries to keep it."""
+    missed = set()
+    for part, to, limit in CLOSE.findall(plan):
+        if unknown := {part, to} - fps.keys():
+            missed.add(f"{part} to {to}: {', '.join(sorted(unknown))} is not on the board")
+            continue
+        shared = {p.net for p in fps[part].pads} & {p.net for p in fps[to].pads}
+        for net in sorted(n for n in shared if n and not GROUND.match(n)):
+            if (gap := _gap(fps[part], fps[to], net)) > float(limit) + ROUNDING:
+                missed.add(f"{part} to {to} on {net}: {gap:.1f} mm (plan {limit} mm)")
+    return [Finding(FAIL, "planned_distance_missed", _some(missed))] if missed else []

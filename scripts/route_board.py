@@ -31,6 +31,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -44,6 +45,11 @@ LAYOUT_PY = placement_record.LAYOUT_PY
 # Has `place-board`: https://github.com/vbartusevicius/hardware-toolchains
 PLACER_IMAGE = os.environ.get("PLACER_IMAGE", "valentas/hardware-eda:2026.12.28.0550@sha256:73fb1e760da5558afc320d497a3703a81f62d82de3d7727b5a89cc86e1ffa140")
 PLACEMENTS, TRIALS = 12, 6
+
+
+class Effort(NamedTuple):
+    placements: int
+    trials: int  # how many of them are routed; 0 keeps the best one unrouted
 FINISH = ("python3 -c 'import sys; sys.path.insert(0, \"hardware/scripts\"); import layout, pcbnew; "
           "path = str(layout.stored_board_path(\"{board}\")); board = pcbnew.LoadBoard(path); "
           "plan = layout.load_plan(\"{board}\"); {step}; board.Save(path)'")
@@ -124,11 +130,11 @@ def check_placement(project: Path, variant: str, pcb: Path, build: Path, refs: s
 
 
 def best_of_many(project: Path, variant: str, board: str, pcb: Path, build: Path, refs: set[str], recipe: dict,
-                 trials: int) -> tuple[str, bool]:
+                 effort: Effort) -> tuple[str, bool]:
     """Replace the placement of a complete board by the best of many. Returns the basis and whether it is routed."""
     out = build / "placer"
     place_board(project, pcb, out, "--plan", placement_record.plan_path(project, variant, board),
-                "--parts", build / "parts.json", "--seeds", PLACEMENTS, "--keep", max(trials, 1))
+                "--parts", build / "parts.json", "--seeds", effort.placements, "--keep", max(effort.trials, 1))
     names = json.loads((out / "candidates.json").read_text(encoding="utf-8"))["candidates"]
     layout = f"python3 {LAYOUT_PY} {board}"
     results = []
@@ -140,7 +146,7 @@ def best_of_many(project: Path, variant: str, board: str, pcb: Path, build: Path
             eda(project, variant, f"{layout} sync")
             if problems := check_placement(project, variant, pcb, build, refs):
                 raise StepFailed("; ".join(problems))
-            if not trials:
+            if not effort.trials:
                 return f"KiCadRoutingTools placed all parts, {name} by lowest cost", False
             try:
                 eda(project, variant, f"{layout} route {recipe['trial']}")
@@ -170,7 +176,7 @@ def best_of_many(project: Path, variant: str, board: str, pcb: Path, build: Path
 
 
 def place(project: Path, variant: str, board: str, pcb: Path, build: Path, refs: set[str], recipe: dict, replace: bool,
-          trials: int) -> tuple[str, bool]:
+          effort: Effort) -> tuple[str, bool]:
     """Place the parts that need it and store the board. Returns the basis for the record and whether it is routed."""
     layout = f"python3 {LAYOUT_PY} {board}"
     if pcb.is_file() and not replace:
@@ -203,7 +209,7 @@ def place(project: Path, variant: str, board: str, pcb: Path, build: Path, refs:
         eda(project, variant, f"{layout} sync")
         result = "the project's placer placed all parts", False
         if many:
-            result = best_of_many(project, variant, board, pcb, build, refs, recipe, trials)
+            result = best_of_many(project, variant, board, pcb, build, refs, recipe, effort)
     except BaseException:
         for f in saved:
             shutil.copy2(backup / f.name, f)
@@ -213,7 +219,8 @@ def place(project: Path, variant: str, board: str, pcb: Path, build: Path, refs:
     return result
 
 
-def run(project: Path, board: str, variant: str, *, replace: bool, record_only: bool, place_only: bool) -> None:
+def run(project: Path, board: str, variant: str, *, replace: bool, record_only: bool, place_only: bool,
+        placements: int = PLACEMENTS) -> None:
     recipe = placement_record.recipe(project)
     if recipe is None:
         raise ValueError(f"{project.name} has no {LAYOUT_PY}; use its own board build script")
@@ -242,7 +249,8 @@ def run(project: Path, board: str, variant: str, *, replace: bool, record_only: 
     basis, routed = "kept", False
     if not record_only:
         print("3. Placement", flush=True)
-        basis, routed = place(project, variant, board, pcb, build, refs, recipe, replace, 0 if place_only else TRIALS)
+        basis, routed = place(project, variant, board, pcb, build, refs, recipe, replace,
+                              Effort(placements, 0 if place_only else TRIALS))
 
     print("4. Placement check", flush=True)
     if problems := check_placement(project, variant, pcb, build, refs):
@@ -278,13 +286,16 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--replace", action="store_true", help="place every unlocked part again")
     mode.add_argument("--record", action="store_true", help="only check and record the stored placement")
     ap.add_argument("--place-only", action="store_true", help="stop before routing")
+    ap.add_argument("--placements", type=int, default=PLACEMENTS,
+                    help=f"how many placements to try (default {PLACEMENTS}); more when few keep the plan's distances")
     args = ap.parse_args(argv)
     project = args.project.resolve()
     variant = args.variant or placement_record.active_variant(project)
     try:
         if not variant:
             raise ValueError("no active_variant in product/state.yaml; give --variant")
-        run(project, args.board, variant, replace=args.replace, record_only=args.record, place_only=args.place_only)
+        run(project, args.board, variant, replace=args.replace, record_only=args.record, place_only=args.place_only,
+            placements=args.placements)
     except StepFailed as exc:
         print(f"STOPPED: {exc}", file=sys.stderr)
         return 1
