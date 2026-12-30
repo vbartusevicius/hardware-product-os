@@ -1,0 +1,57 @@
+"""CellBridge's base passed DRC and SPICE with converter input capacitors 40 mm away (2026-12-30)."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import decoupling_audit  # noqa: E402
+from jlc_cpl_audit import FootprintInfo, PadInfo  # noqa: E402
+
+BUCK = {"pins": {"1": "IN", "2": "GND", "3": "LX"}}
+LOGIC = {"pins": {"1": "VCC", "2": "GND", "3": "A"}}
+
+
+def footprint(ref: str, x: float, nets: list[str], lib_id: str = "L:F") -> FootprintInfo:
+    pads = tuple(PadInfo(str(n), 0.0, 0.0, 1.0, 1.0, net) for n, net in enumerate(nets, 1))
+    return FootprintInfo(ref, lib_id, "Top", x, 0.0, 0.0, pads)
+
+
+def checks(record: dict, capacitor_x: float, coil_x: float = 3.0, capacitor_nets: tuple[str, str] = ("+5V", "GND")) -> dict[str, str]:
+    fps = {fp.ref: fp for fp in (footprint("U1", 0, ["+5V", "GND", "SW"]), footprint("C1", capacitor_x, [*capacitor_nets]),
+                                 footprint("L1", coil_x, ["SW", "+3V3"]))}
+    return {f.check: f.severity for f in decoupling_audit.distances(fps, {"U1": record})}
+
+
+class TestDecoupling(unittest.TestCase):
+    def test_converter_input_capacitor(self) -> None:
+        self.assertEqual(checks(BUCK, 3), {})
+        self.assertEqual(checks(BUCK, 8), {"capacitor_far": "WARN"})
+        self.assertEqual(checks(BUCK, 40), {"capacitor_far": "FAIL"})
+
+    def test_other_chips_have_more_room(self) -> None:
+        self.assertEqual(checks(LOGIC, 8), {})
+        self.assertEqual(checks(LOGIC, 25), {"capacitor_far": "FAIL"})
+
+    def test_coil_of_a_converter(self) -> None:
+        self.assertEqual(checks(BUCK, 3, coil_x=36), {"coil_far": "FAIL"})
+
+    def test_capacitor_between_two_supplies_does_not_count(self) -> None:
+        fps = {"U1": footprint("U1", 0, ["+5V", "GND"]), "C1": footprint("C1", 1, ["+5V", "+3V3"]),
+               "C2": footprint("C2", 30, ["+5V", "GND"])}
+        found = decoupling_audit.distances(fps, {"U1": LOGIC})
+        self.assertEqual([f.severity for f in found], ["FAIL"])
+        self.assertIn("C2", found[0].detail)
+
+    def test_pad_numbers_of_the_projects_own_footprint(self) -> None:
+        turned = {"pins": {"1": "GND", "2": "VCC"}, "pad_to_pin": {"F": {"1": "2", "2": "1"}}}
+        fps = {"U1": footprint("U1", 0, ["+5V", "GND"]), "C1": footprint("C1", 30, ["+5V", "GND"])}
+        self.assertEqual(len(decoupling_audit.distances(fps, {"U1": turned})), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

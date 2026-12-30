@@ -368,7 +368,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"| {r['project']} | **{r['verdict']}** | {v.count(PASS)} / {v.count(FAIL)} / {v.count(NOT_CHECKED) + len(r['boards_without_release'])} |")
             print()
         print("\n".join(render(r) for r in results))
-        print("PASS covers part pads, rotation, placement, connector and sensor directions, supply track widths, connector pins named in documents, the listed schematic rules, and that the board, its netlist, "
+        print("PASS covers part pads, rotation, placement, connector and sensor directions, supply track widths, distances from chips to their capacitors and coils, connector pins named in documents, the listed schematic rules, and that the board, its netlist, "
               "panel and links agree. " + ("" if args.live else "DRC results are the stored reports, and 3D models and part heights were not checked; --live does both. ")
               + "It does not prove that the netlist itself uses the right pins, or that ratings are sufficient.")
     return {PASS: 0, FAIL: 1}.get(_worst([r["verdict"] for r in results]), 3)

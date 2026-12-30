@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check what pads cannot show: which way connectors open, where sensor axes point, what runs under a
-magnetic sensor, how wide the supply tracks really are, and whether the documents name the right connector pins.
+magnetic sensor, how wide the supply tracks really are, how far each chip is from its capacitor, and whether the documents name the right connector pins.
 
 The facts about a part come from its record (`mating`, `axes`, `keep_clear`, see parts/README.md). All of them are
 in the frame of JLC's footprint at rotation 0, Y down. `check_project.py` runs this on every released board.
@@ -14,6 +14,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import NamedTuple
 
+import decoupling_audit
 import jlc_cpl_audit
 from board_audit import FAIL, GROUND, NOT_CHECKED, SUPPLY, WARN, Finding, _pads, _some
 from jlc_cpl_audit import FootprintInfo
@@ -200,9 +201,10 @@ def spec_axes(repo: Path, variant: str) -> dict[str, dict[str, str]]:
 
 def audit(pcb: Path, bom: Path, cpl: Path, board: str, wanted_axes: dict[str, dict[str, str]], plan: Path) -> list[Finding]:
     text = pcb.read_text(encoding="utf-8")
-    parts = _placed_parts(jlc_cpl_audit.parse_kicad_pcb_footprints(pcb), bom, cpl)
+    fps = jlc_cpl_audit.parse_kicad_pcb_footprints(pcb)
+    parts = _placed_parts(fps, bom, cpl)
     return [*connector_directions(parts, text), *sensor_axes(parts, board, wanted_axes), *supply_tracks(parts, text),
-            *supply_widths(text, plan)]
+            *supply_widths(text, plan), *decoupling_audit.distances(fps, {ref: p.part for ref, p in parts.items()})]
 
 
 def _is_label_of(label: str, net: str) -> bool:
