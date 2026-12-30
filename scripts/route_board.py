@@ -44,7 +44,7 @@ from jlc_cpl_audit import parse_kicad_pcb_footprints  # noqa: E402
 
 LAYOUT_PY = placement_record.LAYOUT_PY
 # Has `place-board`: https://github.com/vbartusevicius/hardware-toolchains
-PLACER_IMAGE = os.environ.get("PLACER_IMAGE", "valentas/hardware-eda:2026.12.28.0550@sha256:73fb1e760da5558afc320d497a3703a81f62d82de3d7727b5a89cc86e1ffa140")
+PLACER_IMAGE = os.environ.get("PLACER_IMAGE", "valentas/hardware-eda:2026.12.30.1224@sha256:4659d09a0cff742e2020000f26d06af6802268174bd23a348efa43c7e33a22be")
 PLACEMENTS, TRIALS = 12, 6
 FINISH = ("python3 -c 'import sys; sys.path.insert(0, \"hardware/scripts\"); import layout, pcbnew; "
           "path = str(layout.stored_board_path(\"{board}\")); board = pcbnew.LoadBoard(path); "
