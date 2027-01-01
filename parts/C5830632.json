@@ -1,0 +1,22 @@
+{
+ "lcsc": "C5830632",
+ "part": "SX5A16_000F1010F30G",
+ "polarised": false,
+ "pins": {
+  "1": "terminal",
+  "2": "terminal"
+ },
+ "jlc": {
+  "package": "CRYSTAL-SMD_2P-L5.0-W3.2",
+  "library_date": "2027-01-01",
+  "pads": [
+   ["1", -1.95, 0.0],
+   ["2", 1.95, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C5830632",
+  "not_needed": "unpolarised two-terminal part; load capacitance, ESR and tolerance from JLCPCB data, no datasheet found",
+  "pages": []
+ }
+}
