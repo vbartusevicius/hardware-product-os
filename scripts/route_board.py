@@ -103,9 +103,10 @@ def placement_problems(pcb: Path, netlist_refs: set[str]) -> list[str]:
 
 def drc(project: Path, variant: str, pcb: Path, build: Path, name: str) -> dict:
     report = build / f"{name}.json"
-    report.unlink(missing_ok=True)
-    eda(project, variant, "kicad-cli pcb drc --format json --severity-error "
-        f"--output {report.relative_to(project)} {pcb.relative_to(project)} >/dev/null")
+    shared = report.relative_to(project)
+    # Deleted in the container: after a delete on the host, Docker's file sharing can lose the new file.
+    eda(project, variant, f"rm -f {shared} && kicad-cli pcb drc --format json --severity-error "
+        f"--output {shared} {pcb.relative_to(project)} >/dev/null")
     return json.loads(report.read_text(encoding="utf-8"))
 
 
