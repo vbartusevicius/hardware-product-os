@@ -101,7 +101,7 @@ Type `/hardware-product-os:<name>`.
 | `challenge-design` | Question the design and propose simpler or bolder alternatives |
 | `bom-cost-down` | Cut part, feeder-fee and assembly cost |
 | `procure-pilot` | Prepare one product's order files and carts |
-| `procure-portfolio` | Combine orders across products and compare suppliers in China and the EU |
+| `procure-portfolio` | Combine orders across products and compare suppliers in China and the EU; for hand soldering, one parts order with a file to upload per shop |
 | `bench-bringup` | Plan first power-up and tests, and record measurements |
 | `compliance-dossier` | Prepare CE, RED, EMC, RoHS and other EU paperwork |
 | `launch-gtm` | Set prices and prepare the sales launch |

@@ -26,7 +26,7 @@ These laws apply in every hardware product repository that uses the `hardware-pr
 | Changing a circuit, part, connector, or enclosure | `/hardware-product-os:design-change` |
 | Reducing BOM cost, Extended fees, or hand-fit labor | `/hardware-product-os:bom-cost-down` |
 | Preparing supplier carts, RFQs, or JLCPCB DFM preview | `/hardware-product-os:procure-pilot` |
-| Consolidating multi-product BOMs, China + EU quotes, and landed-cost optimization | `/hardware-product-os:procure-portfolio` |
+| Consolidating multi-product BOMs, China + EU quotes, and landed-cost optimization; one parts order for hand soldering | `/hardware-product-os:procure-portfolio` |
 | Bringing up real boards or designing EOL test jigs | `/hardware-product-os:bench-bringup` |
 | Preparing EU CE/RED/LVD/EMC/RoHS/WEEE/GPSR & licensing | `/hardware-product-os:compliance-dossier` |
 | Pricing, storefront, pilot sales, and GTM | `/hardware-product-os:launch-gtm` |

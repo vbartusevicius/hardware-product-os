@@ -27,7 +27,7 @@ FOOTPRINT_MISPARSE_RE = re.compile(r"^C(0402|0603|0805|1206|1210|1812|2010|2512)
 # Post-July-2026 EU customs & Lithuania VAT defaults
 DEFAULT_EU_VAT = 0.21
 EU_LOW_VALUE_FLAT_DUTY_EUR = 3.00  # per tariff category for non-EU parcels <= EUR 150
-EU_LOW_VALUE_HANDLING_EUR = 2.00
+EU_HANDLING_PER_LINE_EUR = 2.00  # since 2026-11-01, per customs line at any order value (EU 2026/2152)
 TARIC_DUTY_RATES = {
     "pcb": 0.00,          # HS 8534 00 - Bare printed circuits
     "pcba": 0.00,         # HS 8543 / 8473 / 8537 - Electronic assemblies (ITA duty-free)
@@ -305,13 +305,15 @@ def eu_landed_cost_eur(
     region: str = "CN_DDP",
     vat_rate: float = DEFAULT_EU_VAT,
     dhl_dap_brokerage_eur: float = 15.00,
-    tariff_categories_under_150: int = 1,
+    customs_lines: int = 1,
 ) -> dict[str, float]:
-    """Compute EU/Lithuania landed cost under post-July-2026 customs rules.
+    """Compute EU/Lithuania landed cost for a private buyer under post-July-2026 customs rules.
+
+    customs_lines is the number of tariff categories in the parcel, not the number of parts.
 
     Regions:
       - EU: Intra-EU (0% duty, 0 brokerage, VAT applied on goods + shipping)
-      - CN_DDP: China Delivered Duty Paid / IOSS (0 brokerage; TARIC duty or EUR 3+2 low-value rule)
+      - CN_DDP: China Delivered Duty Paid / IOSS (0 brokerage; TARIC duty above EUR 150, EUR 3 per line up to it)
       - CN_DAP: China Delivered At Place (adds carrier customs brokerage fee)
     """
     cif = subtotal_eur + shipping_eur
@@ -321,11 +323,10 @@ def eu_landed_cost_eur(
         brokerage = 0.0
     else:
         if subtotal_eur <= 150.0:
-            duty = EU_LOW_VALUE_FLAT_DUTY_EUR * max(tariff_categories_under_150, 1)
-            handling = EU_LOW_VALUE_HANDLING_EUR
+            duty = EU_LOW_VALUE_FLAT_DUTY_EUR * max(customs_lines, 1)
         else:
             duty = cif * TARIC_DUTY_RATES.get(category, 0.0)
-            handling = 0.0
+        handling = EU_HANDLING_PER_LINE_EUR * max(customs_lines, 1)
         brokerage = dhl_dap_brokerage_eur if region == "CN_DAP" else 0.0
 
     vat_base = cif + duty + handling

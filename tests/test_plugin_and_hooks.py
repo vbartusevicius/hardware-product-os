@@ -661,6 +661,11 @@ class TestPluginAndHooks(unittest.TestCase):
         self.assertEqual(cn_small["handling_eur"], 2.0)
         self.assertAlmostEqual(cn_big_3dp["duty_eur"], 14.30, places=2)
         self.assertEqual(cn_big_3dp["brokerage_eur"], 15.0)
+        parcels = [
+            portfolio_procure.eu_landed_cost_eur(goods, 0.0, category="components", customs_lines=12)
+            for goods in (150.0, 151.0)
+        ]
+        self.assertEqual([(p["duty_eur"], p["handling_eur"]) for p in parcels], [(36.0, 24.0), (0.0, 24.0)])
 
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
@@ -714,6 +719,74 @@ class TestPluginAndHooks(unittest.TestCase):
             self.assertIn("merged 1 duplicate LCSC row", warns)
             self.assertTrue((out_dir / "lcsc_combined_qty5.csv").is_file())
             self.assertTrue((out_dir / "external_consolidated_qty5.csv").is_file())
+
+    def test_hand_solder_order_covers_every_part_at_the_cheapest_quantity(self) -> None:
+        sys.path.insert(0, str(PLUGIN_ROOT / "scripts"))
+        import hand_solder_order as order  # type: ignore
+
+        resistor = order.Offer("R-10K", "10k", "Passives", 5000, 20, 20, ((20, 0.02), (100, 0.003)))
+        chip = order.Offer("CHIP", "IC", "ICs", 2, 1, 1, ((1, 4.0),))
+        self.assertEqual(order.cheapest_quantity(resistor, order.with_spares(resistor, 21)), 100)
+        self.assertEqual(order.with_spares(chip, 2), 2)
+        self.assertIsNone(order.cheapest_quantity(chip, 3))
+
+        offers = {"C10000": resistor, "C30000": chip, "C40000": chip}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repos = [root / "proj-a", root / "proj-b"]
+            for repo in repos:
+                release = repo / "hardware" / "releases" / "v1"
+                release.mkdir(parents=True)
+                (release / "order_lcsc.csv").write_text(
+                    "LCSC Part Number,Quantity,Manufacturer Part Number,Value,Footprint,Designators\n"
+                    "C10000,3,R,10k,R_0805,main:R1 main:R2 ui:R17\nC20000,1,OLD,IC,SOIC-8,main:U1\n"
+                    "C10000,2,R,jumper,,off-board:Cable (main J1)\n",
+                    encoding="utf-8",
+                )
+                (release / "order_elsewhere.csv").write_text(
+                    "Item,Quantity,Part\nKit,1,SCREEN + JACK\nSensor,1,SENSOR X\n", encoding="utf-8"
+                )
+            choices_path = root / "choices.csv"
+            header = "Part,Shop,Order number,Pieces per part,Unit EUR (est.),Reason\n"
+            replacements = "C20000,LCSC,C30000,1,,sold out\nSCREEN,DigiKey,LCD-1,1,5,\nSCREEN,LCSC,C40000,1,,jack\n"
+            choices_path.write_text(header + replacements, encoding="utf-8")
+
+            def build() -> dict:
+                return order.build_order(
+                    repos, 1, order.read_choices(choices_path), 0.9, 20.0, root / "out", offers.get
+                )
+
+            self.assertEqual(build()["problems"], ["no shop chosen: 2x SENSOR X"])
+            choices_path.write_text(header + replacements + "SENSOR,DigiKey,SENSOR-X,2,,\n", encoding="utf-8")
+            summary = build()
+            self.assertEqual(summary["problems"], [])
+            self.assertEqual(summary["lcsc_customs_categories"], ["ICs", "Passives"])
+            self.assertEqual(summary["lcsc"]["subtotal_eur"], 14.67)
+            self.assertEqual(summary["other_shops_eur_est"], {"DigiKey": 10.0})
+            self.assertEqual(summary["other_shops_without_price"], ["SENSOR-X"])
+            upload = (root / "out" / "upload_lcsc.csv").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(upload[1:], ["100,C10000,R-10K,10k", "2,C30000,CHIP,IC", "2,C40000,CHIP,IC"])
+            digikey = (root / "out" / "upload_digikey.csv").read_text(encoding="utf-8")
+            self.assertIn("SENSOR-X,4,proj-a;proj-b", digikey)
+
+            where_used = (root / "out" / "where_used.csv").read_text(encoding="utf-8")
+            self.assertIn("proj-a,ui,R17,1,10k,R_0805,R,C10000,LCSC,C10000,,", where_used)
+            self.assertIn("proj-b,,Kit,1,,,SCREEN + JACK,,DigiKey,LCD-1,,", where_used)
+            self.assertIn("proj-b,off-board,Cable (main J1),2,jumper,,R,C10000", where_used)
+            replacements_csv = (root / "out" / "replacements.csv").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(
+                replacements_csv[1:],
+                [f"{name},main,U1,1,IC,SOIC-8,OLD,C20000,LCSC,C30000,yes,sold out" for name in ("proj-a", "proj-b")],
+            )
+
+            offers["C30000"] = order.Offer("CHIP", "IC", "ICs", 1, 1, 1, ((1, 4.0),))
+            del offers["C40000"]
+            self.assertEqual(
+                build()["problems"], ["C30000 CHIP (IC): need 2, stock 1", "C40000 (SCREEN + JACK): not sold at LCSC"]
+            )
+            choices_path.write_text(header + "C99999,LCSC,C30000,1,,stale\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "C99999"):
+                build()
 
     def test_schematic_erc_audit_catches_all_8_blocker_classes(self) -> None:
         audit = PLUGIN_ROOT / "scripts" / "schematic_erc_audit.py"

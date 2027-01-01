@@ -1,7 +1,7 @@
 ---
 name: procure-portfolio
-description: Multi-product hardware procurement optimizer — consolidates Gerbers, BOMs, CPLs, STLs, STEPs, and external parts across multiple repos; runs live China + EU Playwright vendor quotes (JLCPCB, LCSC, PCBWay, AISLER, Eurocircuits, JLC3DP, JLCCNC, Craftcloud, TME); compares PCBA vs manual soldering with post-July-2026 EU VAT/customs/brokerage math. Stops strictly before payment.
-argument-hint: "<qty, e.g. 5> <repo1> <repo2> ..."
+description: Multi-product hardware procurement optimizer — consolidates Gerbers, BOMs, CPLs, STLs, STEPs, and external parts across multiple repos; runs live China + EU Playwright vendor quotes (JLCPCB, LCSC, PCBWay, AISLER, Eurocircuits, JLC3DP, JLCCNC, Craftcloud, TME); compares PCBA vs manual soldering with post-July-2026 EU VAT/customs/brokerage math; or, for hand soldering, merges the parts of all projects into one cheapest, complete order with a file to upload per shop (LCSC, DigiKey, Mouser). Stops strictly before payment.
+argument-hint: "[hand-solder] <qty, e.g. 5> <repo1> <repo2> ..."
 triggers:
   - user
 ---
@@ -9,6 +9,47 @@ triggers:
 Run a complete, evidence-backed **Multi-Product Hardware Procurement & Landed-Cost Optimization** across multiple hardware repositories for `$ARGUMENTS` (default qty `<= 5` per product).
 
 **Hard Safety Rule:** NEVER submit payment, confirm checkout, or send external RFQs/emails automatically. Always stop strictly before payment confirmation, and never self-certify a build — require `/hardware-product-os:check order` before spending.
+
+## Hand soldering: one parts order for all projects
+
+When the user solders the boards and only needs the parts, do this section instead of the steps below.
+
+1. Write a choices file, `choices.csv`. It says what replaces a part that LCSC does not have, and where to buy each part that LCSC does not sell:
+
+   | Column | Content |
+   | --- | --- |
+   | `Part` | the LCSC number, or the first words of the `Part` text in `order_elsewhere.csv` |
+   | `Shop` | `LCSC`, `DigiKey`, `Mouser`, `AliExpress`, `Local shops`, ... |
+   | `Order number` | what to order there |
+   | `Pieces per part` | empty = 1 |
+   | `Unit EUR (est.)` | the price without VAT, empty if unknown (LCSC prices are read live) |
+   | `Reason` | why this part may replace the original |
+
+   Several rows with the same `Part` split a kit over several shops.
+2. Build the order, with today's exchange rate. Run it for the number of sets wanted and for a few more, to show what extra sets cost:
+
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hand_solder_order.py" --sets <N> --choices choices.csv --usd-eur <rate> --out <dir> <repo1> <repo2> ...
+   ```
+
+   It picks the quantity with the lowest line total, adds spares of parts below USD 0.10, and writes `upload_<shop>.csv`, `lcsc_details.csv`, `summary.json`, `where_used.csv` (project, board and designator of every part) and `replacements.csv` (the same, only for replaced parts).
+3. Clear every line under `problems`; the order is incomplete until the script ends with exit code 0. A replacement keeps value, size, tolerance, voltage and current rating, and footprint. For a part that is not a plain resistor or capacitor, compare both datasheets. The user approves every replacement.
+4. Make it cheaper:
+   - Customs fees count tariff categories, not parts. Put everything LCSC sells in **one parcel above EUR 150**: no EUR 3 duty per category. Never split it.
+   - Put the rest in **one** DigiKey or Mouser order of EUR 75 or more: free shipping to Lithuania, customs included.
+   - Look in `lcsc_details.csv` for lines where a large minimum quantity costs more than another shop's single piece.
+   - LCSC can ship together with a JLCPCB order, which saves one shipping and one carrier fee.
+5. Save the files where the user keeps them, and report: cost per shop, replacements to approve, parts with little stock, parts without a confirmed price or stock, and parts with pads underneath that need a stencil, paste and a hot plate.
+
+| Shop | Where to upload | File |
+| --- | --- | --- |
+| LCSC | lcsc.com/bom | csv, xls, xlsx; below 4 MB, 800 lines |
+| DigiKey | myLists | csv, xls, xlsx; part number and quantity |
+| Mouser | BOM tool | csv, xls, xlsx; below 4 MB; part number and quantity |
+| Farnell | BOM tool | csv, xls, xlsx; below 2 MB, 1,000 lines |
+| TME | Quick Buy | paste or import `symbol, quantity` |
+
+DigiKey, TME and Farnell refuse automated price requests. Their prices and stock are `NOT CHECKED` until the user sees them in the cart.
 
 ## Steps
 
@@ -53,12 +94,12 @@ Open a visible browser window so the user can authenticate once across tabs, the
 | **JLC3DP & JLCCNC** | China | Exact STLs (MJF PA12, SLS PA12, FDM ASA) & STEPs (`SUS304`, `PTFE`, `Al 6061`) at Qty `N` + LT shipping. |
 | **Craftcloud** | **EU Aggregator** | Exact STLs in `LT, EUR` — compare EU FDM PETG / ASA / SLS PA12 / **UL94 V-0 PC-FR** with **0% EU plastic duty** and 2–3 day EU delivery. |
 | **TME Lithuania** | **EU (PL -> LT)** | Exact EU gross EUR stock/pricing + road courier (`EUR 5.90` net / `EUR 7.14` gross up to 15 kg, 2–3 days, zero customs). |
-| **Mouser EU / DigiKey EU / Specialty** | EU DDP | Consolidated `external_consolidated_qty<N>.csv` (free DDP shipping thresholds `>= EUR 50` Mouser / `>= EUR 50` DigiKey; specialty connectors/piezos/antennas). |
+| **Mouser EU / DigiKey EU / Specialty** | EU DDP | Consolidated `external_consolidated_qty<N>.csv` (free DDP shipping to Lithuania from `EUR 75` at both, checked 2027-01; specialty connectors/piezos/antennas). |
 
 ### 4. EU/Lithuania Landed-Cost Comparison (Post-July-2026 Rules)
 Compute exact landed EUR using `eu_landed_cost_eur()` from `${CLAUDE_PLUGIN_ROOT}/scripts/portfolio_procure.py`:
 - **Intra-EU (AISLER, Eurocircuits, TME, Craftcloud EU):** `0%` duty, `EUR 0` brokerage, `21%` LT VAT.
-- **China DDP / IOSS:** `0%` brokerage; `<= EUR 150` adds `EUR 3/category` flat duty + `EUR 2` handling + `21%` VAT; `> EUR 150` applies full TARIC (`0%` PCB/PCBA/ICs, **`6.5%` plastic 3D prints**, **`~2.7%` steel CNC**) + `21%` VAT.
+- **China DDP / IOSS:** `0%` brokerage; `<= EUR 150` adds `EUR 3/category` flat duty; `> EUR 150` applies full TARIC (`0%` PCB/PCBA/ICs, **`6.5%` plastic 3D prints**, **`~2.7%` steel CNC**). Both add `EUR 2` handling per customs line (private buyers, since 2026-11-01) + `21%` VAT. Pass the number of tariff categories as `customs_lines`.
 - **China DAP (DHL/FedEx unpaid):** adds `EUR 12–20` carrier customs brokerage per parcel — **always consolidate into minimum DDP parcels**.
 - Present side-by-side tables comparing:
   1. **Option A: Full/Hybrid PCBA** (best for fine-pitch QFN/LGA/0402 & multi-board panels).
