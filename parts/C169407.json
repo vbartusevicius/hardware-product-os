@@ -1,0 +1,25 @@
+{
+ "lcsc": "C169407",
+ "part": "US1JW",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SOD-123FL_L2.7-W1.8-LS3.8-RD",
+  "library_date": "2027-01-01",
+  "pads": [
+   ["1", -1.635, 0.0],
+   ["2", 1.635, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C169407",
+  "sha256": "d634797d779b605da75d324023fd0a53df824b0b3647c8a574caeeb32dd71504",
+  "pages": [
+   1,
+   3
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "lcsc": "C224048",
+ "part": "SMCJ30A",
+ "polarised": true,
+ "pins": {
+  "1": "cathode",
+  "2": "anode"
+ },
+ "jlc": {
+  "package": "SMC_L6.9-W5.9-LS7.9-RD",
+  "library_date": "2027-01-01",
+  "pads": [
+   ["1", -3.686, 0.0],
+   ["2", 3.686, 0.0]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C224048",
+  "sha256": "6e610db955ed876306999009c62b242f7de9bb05e2cd9717288a96586a5093ea",
+  "pages": [
+   1,
+   5,
+   6
+  ]
+ },
+ "notes": "The datasheet marks the cathode with a band and draws no pin numbers; JLC names the pins only 1 and 2, and its footprint draws the band and the bar of the diode symbol at pad 1."
+}

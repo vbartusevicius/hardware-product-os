@@ -1,0 +1,30 @@
+{
+ "lcsc": "C68269",
+ "part": "LT8301ES5#TRMPBF",
+ "polarised": true,
+ "pins": {
+  "1": "EN/UVLO",
+  "2": "GND",
+  "3": "RFB",
+  "4": "SW",
+  "5": "VIN"
+ },
+ "jlc": {
+  "package": "TSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL",
+  "library_date": "2027-01-01",
+  "pads": [
+   ["1", -0.95, 1.148],
+   ["2", 0.0, 1.148],
+   ["3", 0.95, 1.148],
+   ["4", 0.95, -1.148],
+   ["5", -0.95, -1.148]
+  ]
+ },
+ "datasheet": {
+  "source": "https://jlcpcb.com/partdetail/C68269",
+  "sha256": "63ee7a0f0b9c4621c299f668342432535c9a465f832ba406d1a5f4051857869c",
+  "pages": [
+   2
+  ]
+ }
+}
