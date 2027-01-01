@@ -751,9 +751,9 @@ class TestPluginAndHooks(unittest.TestCase):
             replacements = "C20000,LCSC,C30000,1,,sold out\nSCREEN,DigiKey,LCD-1,1,5,\nSCREEN,LCSC,C40000,1,,jack\n"
             choices_path.write_text(header + replacements, encoding="utf-8")
 
-            def build() -> dict:
+            def build(sets: int = 1) -> dict:
                 return order.build_order(
-                    repos, 1, order.read_choices(choices_path), 0.9, 20.0, root / "out", offers.get
+                    repos, sets, order.read_choices(choices_path), 0.9, 20.0, root / "out", offers.get
                 )
 
             self.assertEqual(build()["problems"], ["no shop chosen: 2x SENSOR X"])
@@ -768,6 +768,19 @@ class TestPluginAndHooks(unittest.TestCase):
             self.assertEqual(upload[1:], ["100,C10000,R-10K,10k", "2,C30000,CHIP,IC", "2,C40000,CHIP,IC"])
             digikey = (root / "out" / "upload_digikey.csv").read_text(encoding="utf-8")
             self.assertIn("SENSOR-X,4,proj-a;proj-b", digikey)
+
+            choices_path.write_text(
+                header.replace("Reason", "Reason,Minimum order")
+                + replacements.replace("\n", ",\n")
+                + "SENSOR,DigiKey,SENSOR-X,2,1,,10\n",
+                encoding="utf-8",
+            )
+            for sets, ordered in ((1, 10), (2, 10), (3, 12)):
+                offers["C30000"] = offers["C40000"] = order.Offer("CHIP", "IC", "ICs", 9, 1, 1, ((1, 4.0),))
+                summary = build(sets)
+                digikey = (root / "out" / "upload_digikey.csv").read_text(encoding="utf-8")
+                self.assertIn(f"SENSOR-X,{ordered},proj-a;proj-b", digikey)
+                self.assertEqual(summary["other_shops_eur_est"], {"DigiKey": 10.0 * sets + ordered})
 
             where_used = (root / "out" / "where_used.csv").read_text(encoding="utf-8")
             self.assertIn("proj-a,ui,R17,1,10k,R_0805,R,C10000,LCSC,C10000,,", where_used)

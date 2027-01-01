@@ -1,12 +1,14 @@
 ---
 name: procure-portfolio
 description: Multi-product hardware procurement optimizer — consolidates Gerbers, BOMs, CPLs, STLs, STEPs, and external parts across multiple repos; runs live China + EU Playwright vendor quotes (JLCPCB, LCSC, PCBWay, AISLER, Eurocircuits, JLC3DP, JLCCNC, Craftcloud, TME); compares PCBA vs manual soldering with post-July-2026 EU VAT/customs/brokerage math; or, for hand soldering, merges the parts of all projects into one cheapest, complete order with a file to upload per shop (LCSC, DigiKey, Mouser). Stops strictly before payment.
-argument-hint: "[hand-solder] <qty, e.g. 5> <repo1> <repo2> ..."
+argument-hint: "[hand-solder] <boards of each project, e.g. 2> <repo1> <repo2> ..."
 triggers:
   - user
 ---
 
-Run a complete, evidence-backed **Multi-Product Hardware Procurement & Landed-Cost Optimization** across multiple hardware repositories for `$ARGUMENTS` (default qty `<= 5` per product).
+Run a complete, evidence-backed **Multi-Product Hardware Procurement & Landed-Cost Optimization** across multiple hardware repositories for `$ARGUMENTS`.
+
+**Number of boards:** the number in the arguments is how many complete units of every project to build. Pass it as `--sets` (hand soldering) or `--qty` (all other steps), and name it in the report. Without a number, use 1 for hand soldering and 5 otherwise, and say so. Bare boards have their own minimum (5 at JLCPCB), so order parts for the number wanted, not for the spare boards.
 
 **Hard Safety Rule:** NEVER submit payment, confirm checkout, or send external RFQs/emails automatically. Always stop strictly before payment confirmation, and never self-certify a build — require `/hardware-product-os:check order` before spending.
 
@@ -24,9 +26,10 @@ When the user solders the boards and only needs the parts, do this section inste
    | `Pieces per part` | empty = 1 |
    | `Unit EUR (est.)` | the price without VAT, empty if unknown (LCSC prices are read live) |
    | `Reason` | why this part may replace the original |
+   | `Minimum order` | optional column: the smallest quantity the shop sells, for the whole order (LCSC minimums are read live) |
 
    Several rows with the same `Part` split a kit over several shops.
-2. Build the order, with today's exchange rate. Run it for the number of sets wanted and for a few more, to show what extra sets cost:
+2. Build the order, with today's exchange rate. `<N>` is the number of boards from the arguments. Run it once more for `N + 1`, to show what an extra set costs:
 
    ```bash
    python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hand_solder_order.py" --sets <N> --choices choices.csv --usd-eur <rate> --out <dir> <repo1> <repo2> ...

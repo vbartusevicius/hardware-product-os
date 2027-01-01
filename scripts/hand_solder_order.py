@@ -53,6 +53,7 @@ class Choice:
     pieces_per_part: int
     unit_eur: float
     reason: str
+    minimum: int = 1
 
 
 @dataclass
@@ -62,6 +63,11 @@ class Line:
     projects: set[str] = field(default_factory=set)
     used_for: list[str] = field(default_factory=list)
     unit_eur: float = 0.0
+    minimum: int = 1
+
+    @property
+    def ordered(self) -> int:
+        return max(self.needed, self.minimum)
 
 
 Lookup = Callable[[str], "Offer | None"]
@@ -127,11 +133,12 @@ def read_choices(path: Path | None) -> list[Choice]:
                 pieces_per_part=int(row["Pieces per part"] or 1),
                 unit_eur=float(row["Unit EUR (est.)"] or 0),
                 reason=row["Reason"].strip(),
+                minimum=int(row.get("Minimum order") or 1),
             )
             for row in reader
         ]
     for choice in choices:
-        if not (choice.part and choice.shop and choice.order_number and choice.pieces_per_part > 0):
+        if not (choice.part and choice.shop and choice.order_number and choice.pieces_per_part > 0 and choice.minimum > 0):
             raise ValueError(f"{path.name}: incomplete choice {choice}")
     return choices
 
@@ -150,6 +157,7 @@ def assign_shops(
         line.projects.update(projects.split(";"))
         line.used_for.append(used_for)
         line.unit_eur = max(line.unit_eur, choice.unit_eur)
+        line.minimum = max(line.minimum, choice.minimum)
 
     for row in lcsc_rows:
         code = row["LCSC Part Number"]
@@ -222,12 +230,12 @@ def write_lcsc(
 
 def write_other_shop(shop: str, lines: dict[str, Line], out_dir: Path) -> float:
     rows: list[list[object]] = [
-        [line.order_number, line.needed, ";".join(sorted(line.projects)), line.unit_eur or ""]
+        [line.order_number, line.ordered, ";".join(sorted(line.projects)), line.unit_eur or ""]
         for line in sorted(lines.values(), key=lambda item: item.order_number)
     ]
     name = re.sub(r"[^a-z0-9]+", "_", shop.lower()).strip("_")
     _write(out_dir / f"upload_{name}.csv", ["Part Number", "Quantity", "Customer Reference", "Unit EUR (est.)"], rows)
-    return sum(line.needed * line.unit_eur for line in lines.values())
+    return sum(line.ordered * line.unit_eur for line in lines.values())
 
 
 def choices_for(part: str, choices: list[Choice]) -> list[Choice]:
