@@ -54,6 +54,7 @@ class Choice:
     unit_eur: float
     reason: str
     minimum: int = 1
+    same_part: bool = False
 
 
 @dataclass
@@ -117,6 +118,13 @@ def cheapest_quantity(offer: Offer, wanted: int) -> int | None:
     return min(in_stock, key=lambda quantity: (quantity * unit_price(offer, quantity), quantity), default=None)
 
 
+def _yes(text: str, file_name: str) -> bool:
+    answer = text.strip().lower()
+    if answer not in ("", "yes"):
+        raise ValueError(f"{file_name}: 'Same part' is {text!r}, expected yes or empty")
+    return answer == "yes"
+
+
 def read_choices(path: Path | None) -> list[Choice]:
     if path is None:
         return []
@@ -134,6 +142,7 @@ def read_choices(path: Path | None) -> list[Choice]:
                 unit_eur=float(row["Unit EUR (est.)"] or 0),
                 reason=row["Reason"].strip(),
                 minimum=int(row.get("Minimum order") or 1),
+                same_part=_yes(row.get("Same part") or "", path.name),
             )
             for row in reader
         ]
@@ -257,7 +266,7 @@ def write_where_used(scans: list[ProjectScan], choices: list[Choice], out_dir: P
                 if not separator:
                     raise ValueError(f"{scan.name}: {code} has the position {position!r}, expected board:designator")
                 for choice in choices_for(code, choices):
-                    replaced = "yes" if choice.order_number != code else ""
+                    replaced = "" if choice.order_number == code else "same part, other shop" if choice.same_part else "yes"
                     rows.append(
                         [scan.name, board, designator, row["Quantity"] if off_board else 1, row["Value"], row["Footprint"], row["Manufacturer Part Number"],
                          code, choice.shop, choice.order_number, replaced, choice.reason]

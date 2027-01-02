@@ -27,6 +27,7 @@ When the user solders the boards and only needs the parts, do this section inste
    | `Unit EUR (est.)` | the price without VAT, empty if unknown (LCSC prices are read live) |
    | `Reason` | why this part may replace the original |
    | `Minimum order` | optional column: the smallest quantity the shop sells, for the whole order (LCSC minimums are read live) |
+   | `Same part` | optional column: `yes` when another shop sells the original part itself, so nothing is replaced |
 
    Several rows with the same `Part` split a kit over several shops.
 2. Build the order, with today's exchange rate. `<N>` is the number of boards from the arguments. Run it once more for `N + 1`, to show what an extra set costs:
@@ -35,7 +36,7 @@ When the user solders the boards and only needs the parts, do this section inste
    python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hand_solder_order.py" --sets <N> --choices choices.csv --usd-eur <rate> --out <dir> <repo1> <repo2> ...
    ```
 
-   It picks the quantity with the lowest line total, adds spares of parts below USD 0.10, and writes `upload_<shop>.csv`, `lcsc_details.csv`, `summary.json`, `where_used.csv` (project, board and designator of every part) and `replacements.csv` (the same, only for replaced parts).
+   It picks the quantity with the lowest line total, adds spares of parts below USD 0.10, and writes `upload_<shop>.csv`, `lcsc_details.csv`, `summary.json`, `where_used.csv` (project, board and designator of every part) and `replacements.csv` (the same, only for replaced parts and for original parts from another shop).
 3. Clear every line under `problems`; the order is incomplete until the script ends with exit code 0. A replacement keeps value, size, tolerance, voltage and current rating, and footprint. For a part that is not a plain resistor or capacitor, compare both datasheets. The user approves every replacement.
 4. Make it cheaper:
    - Customs fees count tariff categories, not parts. Put everything LCSC sells in **one parcel above EUR 150**: no EUR 3 duty per category. Never split it.

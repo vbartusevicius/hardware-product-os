@@ -792,6 +792,21 @@ class TestPluginAndHooks(unittest.TestCase):
                 [f"{name},main,U1,1,IC,SOIC-8,OLD,C20000,LCSC,C30000,yes,sold out" for name in ("proj-a", "proj-b")],
             )
 
+            same_part = "C20000,Mouser,81-OLD,1,2,sold out at LCSC,"
+            choices_path.write_text(
+                header.replace("Reason", "Reason,Same part") + same_part + "yes\nSCREEN,DigiKey,LCD-1,1,5,,\n",
+                encoding="utf-8",
+            )
+            build()
+            self.assertIn(
+                "proj-a,main,U1,1,IC,SOIC-8,OLD,C20000,Mouser,81-OLD,\"same part, other shop\",sold out at LCSC",
+                (root / "out" / "replacements.csv").read_text(encoding="utf-8"),
+            )
+            choices_path.write_text(header.replace("Reason", "Reason,Same part") + same_part + "no\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Same part"):
+                build()
+            choices_path.write_text(header + replacements + "SENSOR,DigiKey,SENSOR-X,2,,\n", encoding="utf-8")
+
             offers["C30000"] = order.Offer("CHIP", "IC", "ICs", 1, 1, 1, ((1, 4.0),))
             del offers["C40000"]
             self.assertEqual(
